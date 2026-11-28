@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plato — Complete Works (플라톤 전집)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e0d5;
+      --border-hover: #2c4a6e;
+      --text: #1f2328;
+      --text-muted: #5e6670;
+      --accent: #2c4a6e;
+      --accent-soft: #eef3f8;
+      --greek: #333840;
+      --num: #8c959f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 3px 10px rgba(44, 74, 110, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    header .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .search-box {
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(44, 74, 110, 0.12);
+    }
+
+    .sources {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 132px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .column {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 0.85rem;
+    }
+
+    .column.hidden {
+      display: none;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .column-header h2 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .column-header .ko-title {
+      margin-top: 0.15rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .column-header .count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .work-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .work-item.hidden {
+      display: none;
+    }
+
+    .work-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.62rem 0.72rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .work-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--num);
+      padding-top: 0.18rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .work-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .work-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .work-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .alt-name {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .work-tlg {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .work-grc {
+      margin-top: 0.15rem;
+      font-family: "Noto Serif", "Gentium Plus", "Palatino Linotype", "Times New Roman", serif;
+      font-size: 0.92rem;
+      color: var(--greek);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1080px) {
+      .columns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        padding: 1.5rem 0.95rem 2.5rem;
+      }
+      header h1 {
+        font-size: 1.55rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .columns-grid {
+        grid-template-columns: 1fr;
+      }
+      .source-label {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Plato — Complete Works</h1>
+          <p class="subtitle">Πλάτωνος Ἅπαντα · TLG 0059 · 총 36편</p>
+        </div>
+        <div class="search-box">
+          <input type="search" id="filterInput" placeholder="제목 / 그리스어 / TLG 검색..." aria-label="대화편 검색">
+        </div>
+      </div>
+
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059</a>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Edited Edition</span>
+          <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="columns-grid" id="catalogue">
+      <section class="column" id="early">
+        <div class="column-header">
+          <div>
+            <h2>Early Dialogues</h2>
+            <div class="ko-title">초기 대화편</div>
+          </div>
+          <span class="count">15</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="apology ἀπολογία σωκράτους tlg002 tlg0059.tlg002.perseus-grc2 apology.html">
+            <a class="work-card" href="tlg0059.tlg002.perseus-grc2%20Apology.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Apology</span>
+                  <span class="work-tlg">tlg002</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀπολογία Σωκράτους</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="crito κρίτων tlg003 tlg0059.tlg003.perseus-grc2 crito.html">
+            <a class="work-card" href="tlg0059.tlg003.perseus-grc2%20Crito.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Crito</span>
+                  <span class="work-tlg">tlg003</span>
+                </div>
+                <div class="work-grc" lang="grc">Κρίτων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="euthyphro εὐθύφρων tlg001 tlg0059.tlg001.perseus-grc1 euthyphro.html">
+            <a class="work-card" href="tlg0059.tlg001.perseus-grc1%20Euthyphro.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Euthyphro</span>
+                  <span class="work-tlg">tlg001</span>
+                </div>
+                <div class="work-grc" lang="grc">Εὐθύφρων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="ion ἴων tlg027 tlg0059.tlg027.perseus-grc2 ion.html">
+            <a class="work-card" href="tlg0059.tlg027.perseus-grc2%20Ion.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Ion</span>
+                  <span class="work-tlg">tlg027</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἴων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="laches λάχης tlg019 tlg0059.tlg019.perseus-grc2 laches.html">
+            <a class="work-card" href="tlg0059.tlg019.perseus-grc2%20Laches.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Laches</span>
+                  <span class="work-tlg">tlg019</span>
+                </div>
+                <div class="work-grc" lang="grc">Λάχης</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hippias major greater hippias ἱππίας μείζων tlg025 tlg0059.tlg025.perseus-grc2 greater hippias.html">
+            <a class="work-card" href="tlg0059.tlg025.perseus-grc2%20Greater%20Hippias.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hippias Major <span class="alt-name">/ Greater Hippias</span></span>
+                  <span class="work-tlg">tlg025</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἱππίας μείζων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hippias minor lesser hippias ἱππίας ἐλάττων tlg026 tlg0059.tlg026.perseus-grc2 lesser hippias.html">
+            <a class="work-card" href="tlg0059.tlg026.perseus-grc2%20Lesser%20Hippias.html">
+              <span class="work-num">07</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hippias Minor <span class="alt-name">/ Lesser Hippias</span></span>
+                  <span class="work-tlg">tlg026</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἱππίας ἐλάττων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="euthydemus εὐθύδημος tlg021 tlg0059.tlg021.perseus-grc2 euthydemus.html">
+            <a class="work-card" href="tlg0059.tlg021.perseus-grc2%20Euthydemus.html">
+              <span class="work-num">08</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Euthydemus</span>
+                  <span class="work-tlg">tlg021</span>
+                </div>
+                <div class="work-grc" lang="grc">Εὐθύδημος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="lysis λύσις tlg020 tlg0059.tlg020.perseus-grc2 lysis.html">
+            <a class="work-card" href="tlg0059.tlg020.perseus-grc2%20Lysis.html">
+              <span class="work-num">09</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Lysis</span>
+                  <span class="work-tlg">tlg020</span>
+                </div>
+                <div class="work-grc" lang="grc">Λύσις</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="charmides χαρμίδης tlg018 tlg0059.tlg018.perseus-grc2 charmides.html">
+            <a class="work-card" href="tlg0059.tlg018.perseus-grc2%20Charmides.html">
+              <span class="work-num">10</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Charmides</span>
+                  <span class="work-tlg">tlg018</span>
+                </div>
+                <div class="work-grc" lang="grc">Χαρμίδης</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="meno μένων tlg024 tlg0059.tlg024.perseus-grc2 meno.html">
+            <a class="work-card" href="tlg0059.tlg024.perseus-grc2%20Meno.html">
+              <span class="work-num">11</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Meno</span>
+                  <span class="work-tlg">tlg024</span>
+                </div>
+                <div class="work-grc" lang="grc">Μένων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="gorgias γοργίας tlg023 tlg0059.tlg023.perseus-grc2 gorgias.html">
+            <a class="work-card" href="tlg0059.tlg023.perseus-grc2%20Gorgias.html">
+              <span class="work-num">12</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Gorgias</span>
+                  <span class="work-tlg">tlg023</span>
+                </div>
+                <div class="work-grc" lang="grc">Γοργίας</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="protagoras πρωταγόρας tlg022 tlg0059.tlg022.perseus-grc2 protagoras.html">
+            <a class="work-card" href="tlg0059.tlg022.perseus-grc2%20Protagoras.html">
+              <span class="work-num">13</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Protagoras</span>
+                  <span class="work-tlg">tlg022</span>
+                </div>
+                <div class="work-grc" lang="grc">Πρωταγόρας</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="menexenus μενέξενος tlg028 tlg0059.tlg028.perseus-grc2 menexenus.html">
+            <a class="work-card" href="tlg0059.tlg028.perseus-grc2%20Menexenus.html">
+              <span class="work-num">14</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Menexenus</span>
+                  <span class="work-tlg">tlg028</span>
+                </div>
+                <div class="work-grc" lang="grc">Μενέξενος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="cratylus κρατύλος tlg005 tlg0059.tlg005.perseus-grc2 cratylus.html">
+            <a class="work-card" href="tlg0059.tlg005.perseus-grc2%20Cratylus.html">
+              <span class="work-num">15</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Cratylus</span>
+                  <span class="work-tlg">tlg005</span>
+                </div>
+                <div class="work-grc" lang="grc">Κρατύλος</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="middle">
+        <div class="column-header">
+          <div>
+            <h2>Middle Dialogues</h2>
+            <div class="ko-title">중기 대화편</div>
+          </div>
+          <span class="count">6</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="republic πολιτεία tlg030 tlg0059.tlg030.perseus-grc2 republic.html">
+            <a class="work-card" href="tlg0059.tlg030.perseus-grc2%20Republic.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Republic</span>
+                  <span class="work-tlg">tlg030</span>
+                </div>
+                <div class="work-grc" lang="grc">Πολιτεία</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="symposion symposium συμπόσιον tlg011 tlg0059.tlg011.perseus-grc2 symposium.html">
+            <a class="work-card" href="tlg0059.tlg011.perseus-grc2%20Symposium.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Symposion <span class="alt-name">/ Symposium</span></span>
+                  <span class="work-tlg">tlg011</span>
+                </div>
+                <div class="work-grc" lang="grc">Συμπόσιον</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="phaedo φαίδων tlg004 tlg0059.tlg004.perseus-grc2 phaedo.html">
+            <a class="work-card" href="tlg0059.tlg004.perseus-grc2%20Phaedo.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Phaedo</span>
+                  <span class="work-tlg">tlg004</span>
+                </div>
+                <div class="work-grc" lang="grc">Φαίδων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="phaedrus φαῖδρος tlg012 tlg0059.tlg012.perseus-grc2 phaedrus.html">
+            <a class="work-card" href="tlg0059.tlg012.perseus-grc2%20Phaedrus.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Phaedrus</span>
+                  <span class="work-tlg">tlg012</span>
+                </div>
+                <div class="work-grc" lang="grc">Φαῖδρος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="theaetetus θεαίτητος tlg006 tlg0059.tlg006.perseus-grc2 theaetetus.html">
+            <a class="work-card" href="tlg0059.tlg006.perseus-grc2%20Theaetetus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Theaetetus</span>
+                  <span class="work-tlg">tlg006</span>
+                </div>
+                <div class="work-grc" lang="grc">Θεαίτητος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="parmenides παρμενίδης tlg009 tlg0059.tlg009.perseus-grc2 parmenides.html">
+            <a class="work-card" href="tlg0059.tlg009.perseus-grc2%20Parmenides.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Parmenides</span>
+                  <span class="work-tlg">tlg009</span>
+                </div>
+                <div class="work-grc" lang="grc">Παρμενίδης</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="late">
+        <div class="column-header">
+          <div>
+            <h2>Late Dialogues</h2>
+            <div class="ko-title">후기 대화편</div>
+          </div>
+          <span class="count">6</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="politikos statesman πολιτικός tlg008 tlg0059.tlg008.perseus-grc2 statesman.html">
+            <a class="work-card" href="tlg0059.tlg008.perseus-grc2%20Statesman.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Politikos <span class="alt-name">/ Statesman</span></span>
+                  <span class="work-tlg">tlg008</span>
+                </div>
+                <div class="work-grc" lang="grc">Πολιτικός</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="nomoi laws νόμοι tlg034 tlg0059.tlg034.perseus-grc2 laws.html">
+            <a class="work-card" href="tlg0059.tlg034.perseus-grc2%20Laws.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Nomoi <span class="alt-name">/ Laws</span></span>
+                  <span class="work-tlg">tlg034</span>
+                </div>
+                <div class="work-grc" lang="grc">Νόμοι</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="timaeus τίμαιος tlg031 tlg0059.tlg031.perseus-grc2 timaeus.html">
+            <a class="work-card" href="tlg0059.tlg031.perseus-grc2%20Timaeus.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Timaeus</span>
+                  <span class="work-tlg">tlg031</span>
+                </div>
+                <div class="work-grc" lang="grc">Τίμαιος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="sophistes sophist σοφιστής tlg007 tlg0059.tlg007.perseus-grc2 sophist.html">
+            <a class="work-card" href="tlg0059.tlg007.perseus-grc2%20Sophist.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Sophistes <span class="alt-name">/ Sophist</span></span>
+                  <span class="work-tlg">tlg007</span>
+                </div>
+                <div class="work-grc" lang="grc">Σοφιστής</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="philebus φίληβος tlg010 tlg0059.tlg010.perseus-grc2 philebus.html">
+            <a class="work-card" href="tlg0059.tlg010.perseus-grc2%20Philebus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Philebus</span>
+                  <span class="work-tlg">tlg010</span>
+                </div>
+                <div class="work-grc" lang="grc">Φίληβος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="critias κριτίας tlg032 tlg0059.tlg032.perseus-grc2 critias.html">
+            <a class="work-card" href="tlg0059.tlg032.perseus-grc2%20Critias.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Critias</span>
+                  <span class="work-tlg">tlg032</span>
+                </div>
+                <div class="work-grc" lang="grc">Κριτίας</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="spurious">
+        <div class="column-header">
+          <div>
+            <h2>Spurious Works</h2>
+            <div class="ko-title">위작</div>
+          </div>
+          <span class="count">9</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="alcibiades 1 ἀλκιβιάδης αʹ tlg013 tlg0059.tlg013.perseus-grc2 alcibiades 1.html">
+            <a class="work-card" href="tlg0059.tlg013.perseus-grc2%20Alcibiades%201.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Alcibiades 1</span>
+                  <span class="work-tlg">tlg013</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀλκιβιάδης αʹ</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="alcibiades 2 ἀλκιβιάδης βʹ tlg014 tlg0059.tlg014.perseus-grc2 alcibiades 2.html">
+            <a class="work-card" href="tlg0059.tlg014.perseus-grc2%20Alcibiades%202.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Alcibiades 2</span>
+                  <span class="work-tlg">tlg014</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀλκιβιάδης βʹ</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="cleitophon κλειτοφῶν tlg029 tlg0059.tlg029.perseus-grc2 cleitophon.html">
+            <a class="work-card" href="tlg0059.tlg029.perseus-grc2%20Cleitophon.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Cleitophon</span>
+                  <span class="work-tlg">tlg029</span>
+                </div>
+                <div class="work-grc" lang="grc">Κλειτοφῶν</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="epinomis ἐπινομίς tlg035 tlg0059.tlg035.perseus-grc2 epinomis.html">
+            <a class="work-card" href="tlg0059.tlg035.perseus-grc2%20Epinomis.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Epinomis</span>
+                  <span class="work-tlg">tlg035</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐπινομίς</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hipparchus ἵππαρχος tlg015 tlg0059.tlg015.perseus-grc2 hipparchus.html">
+            <a class="work-card" href="tlg0059.tlg015.perseus-grc2%20Hipparchus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hipparchus</span>
+                  <span class="work-tlg">tlg015</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἵππαρχος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="letters ἐπιστολαί tlg036 tlg0059.tlg036.perseus-grc2 letters.html">
+            <a class="work-card" href="tlg0059.tlg036.perseus-grc2%20Letters.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Letters</span>
+                  <span class="work-tlg">tlg036</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐπιστολαί</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="lovers ἐρασταί tlg016 tlg0059.tlg016.perseus-grc2 lovers.html">
+            <a class="work-card" href="tlg0059.tlg016.perseus-grc2%20Lovers.html">
+              <span class="work-num">07</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Lovers</span>
+                  <span class="work-tlg">tlg016</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐρασταί</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="minos μίνως tlg033 tlg0059.tlg033.perseus-grc2 minos.html">
+            <a class="work-card" href="tlg0059.tlg033.perseus-grc2%20Minos.html">
+              <span class="work-num">08</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Minos</span>
+                  <span class="work-tlg">tlg033</span>
+                </div>
+                <div class="work-grc" lang="grc">Μίνως</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="theages θεάγης tlg017 tlg0059.tlg017.perseus-grc2 theages.html">
+            <a class="work-card" href="tlg0059.tlg017.perseus-grc2%20Theages.html">
+              <span class="work-num">09</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Theages</span>
+                  <span class="work-tlg">tlg017</span>
+                </div>
+                <div class="work-grc" lang="grc">Θεάγης</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      </div>
+      <p class="empty-msg" id="emptyMsg">검색 결과가 없습니다.</p>
+    </main>
+
+    <footer>
+      <span>Plato (TLG 0059) Greek Texts Index</span>
+      <span>
+        <a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL (tlg0059 @ 6d7829c)</a>
+        ·
+        <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">classicaholic/Plato-Dialogues</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById("filterInput");
+      const columns = Array.from(document.querySelectorAll("section.column"));
+      const emptyMsg = document.getElementById("emptyMsg");
+
+      input.addEventListener("input", function () {
+        const q = this.value.trim().toLowerCase();
+        let totalVisible = 0;
+
+        columns.forEach(function (col) {
+          const items = Array.from(col.querySelectorAll(".work-item"));
+          let visibleInCol = 0;
+
+          items.forEach(function (li) {
+            const text = li.getAttribute("data-search") || "";
+            const match = !q || text.includes(q);
+            li.classList.toggle("hidden", !match);
+            if (match) visibleInCol++;
+          });
+
+          col.classList.toggle("hidden", visibleInCol === 0);
+          totalVisible += visibleInCol;
+        });
+
+        emptyMsg.style.display = totalVisible === 0 ? "block" : "none";
+      });
+    })();
+  </script>
+</body>
+</html>
