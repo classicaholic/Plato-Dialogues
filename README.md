@@ -24,6 +24,20 @@ All 36 TEI XML files under `xml/` were first committed verbatim from the Perseus
 
 ---
 
+## Conversion Script (변환 스크립트)
+
+* **Script:** `<script_name>.py`
+
+Converts the TEI XML files in `xml/` into the formatted HTML reading editions in this repository, handling speaker attribution, nested dialogue color-coding, quotations, Stephanus milestones, and bilingual legends.
+
+`xml/` 폴더의 TEI XML 파일들을 HTML 읽기 판본으로 일괄 변환하는 Python 스크립트입니다. 화자 구분, 중첩 대화 색상 구분, 인용문 서식, 스테파누스 페이지 마커(`milestone`), 한·영 범례 출력 등의 규칙이 구현되어 있습니다.
+
+```bash
+python xml_to_html.py
+python xml_to_html.py filename.xml
+python xml_to_html.py ./ --audit
+```
+
 ## Repository Structure (저장소 구성)
 
 ```text
@@ -31,4 +45,5 @@ Plato-Dialogues/
 ├── index.html             # 4-column chronological index & search interface
 ├── tlg0059.*.html         # Formatted Ancient Greek HTML reading editions (36 works)
 ├── tlg0059/               # Source TEI XML files (Perseus import + Charmides revision)
+├── xml_to_html.py         # TEI XML → HTML batch conversion script
 └── README.md
