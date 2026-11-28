@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κλειτοφῶν</title>
+<style>
+  :root {
+    --bg: #fcfbf8;
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #656d76;
+    --border: #e2dfd7;
+    --accent: #1d4ed8;
+    --nested-speaker: #767676;
+    --nested-text: #858585;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Gentium Plus", "New Athena Unicode", "Palatino Linotype", "Noto Serif", "Times New Roman", serif;
+    line-height: 1.9;
+    font-size: 18px;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(252, 251, 248, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 13px;
+  }
+  .toolbar button {
+    border: 1px solid #c9c4b8;
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .toolbar button.active {
+    background: #111111;
+    color: #fff;
+    border-color: #111111;
+  }
+  .toolbar .title-mini {
+    font-weight: 700;
+    margin-right: auto;
+    color: #111;
+  }
+  .container {
+    max-width: 880px;
+    margin: 24px auto 80px;
+    padding: 36px 44px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .header-card, .legend-card {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: #faf9f5;
+  }
+  .header-card summary, .legend-card summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .meta-table th, .meta-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 8px;
+    border-top: 1px solid #ebe8e0;
+  }
+  .meta-table th { width: 150px; color: #525860; font-weight: 600; }
+  .meta-line { margin-bottom: 3px; }
+  .meta-line:last-child { margin-bottom: 0; }
+  .meta-tag { color: #6b7280; font-size: 0.88em; }
+  .rev-details { margin-top: 10px; }
+  .rev-details ul { margin: 6px 0 0 18px; padding: 0; }
+
+  /* 이중 언어 범례 */
+  .legend-lang-block {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ebe8e0;
+  }
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+  }
+  .legend-cit {
+    border-left: 3px solid #9ca3af;
+    padding-left: 6px;
+  }
+
+  /* 본문 기본 요소 */
+  .tei-head {
+    font-size: 1.35em;
+    margin: 1.4em 0 0.6em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .tei-p { margin: 0 0 1.15em; text-align: justify; }
+
+  .turn-break {
+    display: block;
+    height: 0.35em;
+  }
+  .para-break {
+    display: block;
+    height: 0.9em;
+  }
+  .tei-p > .turn-break:first-child,
+  .tei-div > .turn-break:first-child,
+  .tei-p > .para-break:first-child {
+    display: none;
+  }
+
+  /* 스테파누스 절 번호: 연한 파랑 */
+  .milestone {
+    font-family: ui-monospace, "Consolas", monospace;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #5b9bd5;
+    background: #f3f8ff;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 3px;
+    vertical-align: 1px;
+  }
+
+  /* 1차 발화·서술: 검정 / 중첩 화자 (): #767676 / 중첩 발화 본문: 밝은 회색(#858585) */
+  .said-l1 {
+    color: var(--ink);
+  }
+  .said-l2, .said-l2-inferred, .said-deep {
+    color: var(--nested-text);
+  }
+  /* 중첩 발화 내부의 서술자 삽입구 (ἦν δʼ ἐγώ, ἦ δʼ ὅς, ὁ Χαρμίδης, ἔφη ὁ Χαρμίδης 등) */
+  .inquit-l1 {
+    color: var(--ink);
+  }
+  .speaker-top {
+    font-weight: 700;
+    color: #000000;
+  }
+  .speaker-nested, .speaker-deep {
+    font-weight: 700;
+    color: var(--nested-speaker);
+  }
+  .speaker-self-inferred {
+    font-weight: 700;
+    color: var(--nested-speaker);
+    border-bottom: 1.5px dotted #9ca3af;
+  }
+  body.hide-inferred .speaker-self-inferred { display: none; }
+
+  /* 인용(1차·중첩 발화 공통): 배경 없이 들여쓰기 + 왼쪽 세로선, 출처(bibl)는 끝 같은 줄 */
+  .tei-cit,
+  .tei-quote.standalone {
+    display: block;
+    margin: 0.65em 0 0.65em 1.4em;
+    padding: 0.15em 0 0.15em 0.9em;
+    background: transparent;
+    border-left: 3px solid #9ca3af;
+  }
+  .tei-bibl {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.82em;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+  .verse-line {
+    display: inline;
+  }
+  .line-num {
+    font-size: 0.75em;
+    color: #8b949e;
+    margin-right: 4px;
+  }
+
+  body.hide-dashes .orig-dash { display: none; }
+
+  /* 비평·편집 태그 시각화 */
+  .tei-subst {
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 0 3px;
+    background: #f8fafc;
+  }
+  .tei-del {
+    color: #991b1b;
+    background: #fef2f2;
+    text-decoration: line-through;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-surplus {
+    color: #9a3412;
+    background: #fff7ed;
+    text-decoration: line-through wavy #ea580c;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-add {
+    color: #166534;
+    background: #f0fdf4;
+    border-bottom: 1.5px solid #22c55e;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-supplied {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-bottom: 1.5px dotted #3b82f6;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-restore {
+    background: #ecfeff;
+    border-bottom: 3px double #0891b2;
+    padding: 0 2px;
+  }
+  .tei-retrace {
+    background: #fefce8;
+    border-bottom: 1.5px solid #ca8a04;
+  }
+  .tei-choice {
+    border-bottom: 2px dotted #0d9488;
+    background: #f0fdfa;
+    cursor: pointer;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-choice .choice-orig { display: none; color: #b45309; background: #fffbeb; }
+  .tei-choice.flipped .choice-corr { display: none; }
+  .tei-choice.flipped .choice-orig { display: inline; }
+  body.global-orig .tei-choice:not(.flipped) .choice-corr { display: none; }
+  body.global-orig .tei-choice:not(.flipped) .choice-orig { display: inline; }
+  body.global-orig .tei-choice.flipped .choice-corr { display: inline; }
+  body.global-orig .tei-choice.flipped .choice-orig { display: none; }
+
+  .tei-gap, .tei-space, .tei-span-mark, .tei-metamark {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.78em;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 0 4px;
+    margin: 0 2px;
+  }
+  .tei-damage {
+    background: #fef9c3;
+    text-decoration: underline wavy #d97706;
+  }
+  .tei-unclear {
+    color: #4b5563;
+    border-bottom: 2px dotted #9ca3af;
+  }
+  .tei-app {
+    border-bottom: 2px dotted #9333ea;
+    background: #faf5ff;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-note-ref {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.72em;
+    vertical-align: super;
+    color: #b91c1c;
+    text-decoration: none;
+    margin-left: 1px;
+  }
+  .tei-pb, .tei-lb {
+    display: none;
+    font-size: 0.75em;
+    color: #9ca3af;
+    margin: 0 3px;
+  }
+  body.show-breaks .tei-pb, body.show-breaks .tei-lb { display: inline; }
+
+  /* 순수 읽기 모드 */
+  body.clean-mode .tei-del,
+  body.clean-mode .tei-surplus,
+  body.clean-mode .tei-note-ref,
+  body.clean-mode .tei-span-mark,
+  body.clean-mode .crit-br { display: none; }
+
+  body.clean-mode .tei-add,
+  body.clean-mode .tei-supplied,
+  body.clean-mode .tei-subst,
+  body.clean-mode .tei-choice,
+  body.clean-mode .tei-app,
+  body.clean-mode .tei-damage,
+  body.clean-mode .tei-unclear,
+  body.clean-mode .tei-restore,
+  body.clean-mode .tei-retrace {
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  body.hide-del .tei-del,
+  body.hide-del .tei-surplus { display: none; }
+
+  #floating-tip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 360px;
+    background: #1f2328;
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  }
+  #floating-tip.visible { opacity: 1; }
+
+  .footnotes {
+    margin-top: 42px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.86em;
+    color: #374151;
+  }
+  .fn-meta { color: #6b7280; font-size: 0.9em; }
+  .fn-back { text-decoration: none; color: var(--accent); margin-left: 4px; }
+
+  @media print {
+    .toolbar, #floating-tip { display: none !important; }
+    .container { box-shadow: none; border: none; padding: 0; margin: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="title-mini">Κλειτοφῶν</span>
+    <button onclick="toggleMode('clean-mode', this)">순수 읽기 / Clean</button>
+    <button onclick="toggleMode('hide-dashes', this)">줄표 숨김 / Hide —</button>
+    <button onclick="toggleMode('hide-inferred', this)">추정 화자 숨김 / Hide inferred</button>
+    <button onclick="toggleMode('hide-del', this)">삭제 숨김 / Hide del</button>
+    <button onclick="toggleMode('global-orig', this)">choice: sic/orig</button>
+    <button onclick="toggleMode('show-breaks', this)">pb/lb</button>
+  </div>
+
+  <main class="container">
+    <details class='header-card' open><summary>Header Metadata (teiHeader)</summary><table class='meta-table'><tr><th>Title</th><td>Κλειτοφῶν</td></tr><tr><th>Author</th><td>Plato</td></tr><tr><th>Editor</th><td>John Burnet</td></tr><tr><th>Sponsor</th><td>Perseus Project, Tufts University</td></tr><tr><th>Principal</th><td>Gregory Crane</td></tr><tr><th>Funder</th><td>The Annenberg CPB/Project</td></tr><tr><th>Responsibility</th><td><div class='meta-line'><strong>Prepared under the supervision of:</strong> Lisa Cerrato, William Merrill, Elli Mylonas, David Smith</div></td></tr><tr><th>Publication</th><td><div class='meta-line'><strong>Publisher:</strong> Trustees of Tufts University</div><div class='meta-line'><strong>Authority:</strong> Perseus Project</div><div class='meta-line'><strong>Place:</strong> Medford, MA</div><div class='meta-line'><strong>Date:</strong> 1996</div><div class='meta-line'><strong>Availability:</strong> Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license. Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</div></td></tr><tr><th>Source</th><td><div class='meta-line'>Plato Platonis Opera John Burnet Oxford Clarendon Press 1905 4 Internet Archive</div></td></tr><tr><th>Language</th><td>Greek (grc), English (eng)</td></tr><tr><th>Dialogue Mode</th><td>flat / dramatic</td></tr><tr><th>File</th><td>tlg0059.tlg029.perseus-grc2 Cleitophon.xml</td></tr></table><details class='rev-details'><summary>Revision History (5)</summary><ul><li><strong>2026-11-28 (ALEXANDREIA Press)</strong> Edited and converted TEI XML to HTML.</li><li><strong>2026-08-26 (Charles Pletcher)</strong> Add citeStructure refsDecl</li><li><strong>2017-07-20 (Lisa Cerrato)</strong> EpiDoc and CTS conversion.</li><li><strong>2014-07-01 (Stella Dee)</strong> split composite text and converted to unicode</li><li><strong>1992-07-01 (WPM)</strong> Tagged in conformance with Prose.e dtd.</li></ul></details></details>
+
+    <details class="legend-card">
+      <summary>Legend / 범례 (Hover for TEI attributes / 마우스를 올리면 상세 속성이 표시됩니다)</summary>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> Stephanus section</span>
+          <span><span class="speaker-top">[Speaker]</span> Primary speech / narration</span>
+          <span><span class="said-l2"><span class="speaker-nested">(Speaker)</span> Nested speech</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(Speaker)</span> Inferred nested speech (untagged)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> Narrator interjection (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> Inline quotation / term mention</span>
+          <span><span class="legend-cit">「Citation <span class="tei-bibl">(bibl)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> Deletion</span>
+          <span><span class="tei-surplus">{surplus}</span> Surplus</span>
+          <span><span class="tei-add">⟨add⟩</span> Addition</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> Editorial supply</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> Original / correction (click)</span>
+          <span><span class="tei-app">app</span> Apparatus variants</span>
+          <span><span class="tei-gap">[…gap]</span> Lacuna</span>
+          <span><span class="tei-damage">damage</span> Physical damage</span>
+          <span><span class="tei-unclear">unclear</span> Unclear reading</span>
+        </div>
+      </div>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> 스테파누스 절</span>
+          <span><span class="speaker-top">[화자]</span> 1차 발화·서술</span>
+          <span><span class="said-l2"><span class="speaker-nested">(화자)</span> 중첩 발화</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(화자)</span> 추정 중첩 발화 (태그 없음)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> 서술자 삽입구 (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> 문장 내 인용·용어 강조</span>
+          <span><span class="legend-cit">「인용문 <span class="tei-bibl">(출처)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> 삭제</span>
+          <span><span class="tei-surplus">{surplus}</span> 잉여</span>
+          <span><span class="tei-add">⟨add⟩</span> 추가</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> 편집자 보충</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> 원문·교정 전환 (클릭)</span>
+          <span><span class="tei-app">app</span> 사본 이독</span>
+          <span><span class="tei-gap">[…gap]</span> 결손</span>
+          <span><span class="tei-damage">damage</span> 훼손</span>
+          <span><span class="tei-unclear">unclear</span> 판독 불확실</span>
+        </div>
+      </div>
+    </details>
+
+    <article class="document-body">
+      
+		<section class='tei-div'>
+<section class='tei-div'>
+	
+
+	<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=406a)'>{406a}</span>  Κλειτοφῶντα τὸν Ἀριστωνύμου τις ἡμῖν διηγεῖτο ἔναγχος, ὅτι Λυσίᾳ διαλεγόμενος τὰς μὲν μετὰ Σωκράτους διατριβὰς ψέγοι, τὴν Θρασυμάχου δὲ συνουσίαν ὑπερεπαινοῖ.</span></p>
+
+
+	<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Κλειτόφων)'>[Κλειτόφων]</span> ὅστις, ὦ Σώκρατες, οὐκ ὀρθῶς ἀπεμνημόνευέ σοι τοὺς ἐμοὶ περὶ σοῦ γενομένους λόγους πρὸς Λυσίαν· τὰ μὲν γὰρ ἔγωγε οὐκ ἐπῄνουν σε, τὰ δὲ καὶ ἐπῄνουν. ἐπεὶ δὲ δῆλος εἶ μεμφόμενος μέν μοι, προσποιούμενος δὲ μηδὲν φροντίζειν, ἥδιστʼ ἄν σοι διεξέλθοιμι αὐτοὺς αὐτός, ἐπειδὴ καὶ μόνω τυγχάνομεν ὄντε, ἵνα ἧττόν με ἡγῇ πρὸς σὲ φαύλως ἔχειν. νῦν γὰρ ἴσως οὐκ ὀρθῶς ἀκήκοας, ὥστε φαίνῃ πρὸς ἐμὲ ἔχειν τραχυτέρως τοῦ δέοντος· εἰ δέ μοι δίδως παρρησίαν, ἥδιστα ἂν δεξαίμην καὶ ἐθέλω λέγειν.</span></p>
+ </section>
+
+			
+<section class='tei-div'>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=407a)'>{407a}</span>  ἀλλʼ αἰσχρὸν μὴν σοῦ γε ὠφελεῖν με προθυμουμένου μὴ ὑπομένειν· δῆλον γὰρ ὡς γνοὺς ὅπῃ χείρων εἰμὶ καὶ βελτίων, τὰ μὲν ἀσκήσω καὶ διώξομαι, τὰ δὲ φεύξομαι κατὰ κράτος.</span></p>
+
+
+	<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Κλειτόφων)'>[Κλειτόφων]</span> ἀκούοις ἄν. ἐγὼ γάρ, ὦ Σώκρατες, σοὶ συγγιγνόμενος πολλάκις ἐξεπληττόμην ἀκούων, καί μοι ἐδόκεις παρὰ τοὺς ἄλλους ἀνθρώπους κάλλιστα λέγειν, ὁπότε ἐπιτιμῶν τοῖς ἀνθρώποις, ὥσπερ ἐπὶ μηχανῆς τραγικῆς θεός, ὕμνεις <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=407b)'>{407b}</span>  λέγων· <span class='tei-q'>«ποῖ φέρεσθε, ὤνθρωποι; καὶ ἀγνοεῖτε οὐδὲν τῶν δεόντων πράττοντες, οἵτινες χρημάτων μὲν πέρι τὴν πᾶσαν σπουδὴν ἔχετε ὅπως ὑμῖν ἔσται, τῶν δʼ ὑέων οἷς ταῦτα παραδώσετε ὅπως ἐπιστήσονται χρῆσθαι δικαίως τούτοις, οὔτε διδασκάλους αὐτοῖς εὑρίσκετε τῆς δικαιοσύνης, εἴπερ μαθητόν<span class='orig-dash'>—</span>εἰ δὲ μελετητόν τε καὶ ἀσκητόν, οἵτινες ἐξασκήσουσιν καὶ ἐκμελετήσουσιν ἱκανῶς<span class='orig-dash'>—</span>οὐδέ γʼ ἔτι πρότερον ὑμᾶς αὐτοὺς οὕτως ἐθεραπεύσατε. ἀλλʼ ὁρῶντες γράμματα <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=407c)'>{407c}</span>  καὶ μουσικὴν καὶ γυμναστικὴν ὑμᾶς τε αὐτοὺς καὶ τοὺς παῖδας ὑμῶν ἱκανῶς μεμαθηκότας<span class='orig-dash'>—</span>ἃ δὴ παιδείαν ἀρετῆς εἶναι τελέαν ἡγεῖσθε<span class='orig-dash'>—</span>κἄπειτα οὐδὲν ἧττον κακοὺς γιγνομένους περὶ τὰ χρήματα, πῶς οὐ καταφρονεῖτε τῆς νῦν παιδεύσεως οὐδὲ ζητεῖτε οἵτινες ὑμᾶς παύσουσι ταύτης τῆς ἀμουσίας; καίτοι διά γε ταύτην τὴν πλημμέλειαν καὶ ῥᾳθυμίαν, ἀλλʼ οὐ διὰ τὴν ἐν τῷ ποδὶ πρὸς τὴν λύραν ἀμετρίαν, καὶ ἀδελφὸς ἀδελφῷ καὶ πόλεις πόλεσιν ἀμέτρως καὶ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=407d)'>{407d}</span>  ἀναρμόστως προσφερόμεναι στασιάζουσι καὶ πολεμοῦντες τὰ ἔσχατα δρῶσιν καὶ πάσχουσιν. ὑμεῖς δέ φατε οὐ διʼ ἀπαιδευσίαν οὐδὲ διʼ ἄγνοιαν ἀλλʼ ἑκόντας τοὺς ἀδίκους ἀδίκους εἶναι, πάλιν δʼ αὖ τολμᾶτε λέγειν ὡς αἰσχρὸν καὶ θεομισὲς ἡ ἀδικία· πῶς οὖν δή τις τό γε τοιοῦτον κακὸν ἑκὼν αἱροῖτʼ ἄν; Ἥττων ὃς ἂν ᾖ, φατέ, τῶν ἡδονῶν. οὐκοῦν καὶ τοῦτο ἀκούσιον, εἴπερ τὸ νικᾶν ἑκούσιον; ὥστε ἐκ παντὸς τρόπου τό γε ἀδικεῖν ἀκούσιον ὁ λόγος αἱρεῖ, καὶ δεῖν ἐπιμέλειαν τῆς <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=407e)'>{407e}</span>  νῦν πλείω ποιεῖσθαι πάντʼ ἄνδρα ἰδίᾳ θʼ ἅμα καὶ δημοσίᾳ συμπάσας τὰς πόλεις.»</span>
+	
+<span class='para-break'></span>ταῦτʼ οὖν, ὦ Σώκρατες, ἐγὼ ὅταν ἀκούω σοῦ θαμὰ λέγοντος, καὶ μάλα ἄγαμαι καὶ θαυμαστῶς ὡς ἐπαινῶ. καὶ ὁπόταν αὖ φῇς τὸ ἐφεξῆς τούτῳ, τοὺς ἀσκοῦντας μὲν τὰ σώματα, τῆς δὲ ψυχῆς ἠμεληκότας ἕτερόν τι πράττειν τοιοῦτον, τοῦ μὲν ἄρξοντος ἀμελεῖν, περὶ δὲ τὸ ἀρξόμενον ἐσπουδακέναι. καὶ ὅταν λέγῃς ὡς ὅτῳ τις μὴ ἐπίσταται χρῆσθαι, κρεῖττον ἐᾶν τὴν τούτου χρῆσιν· εἰ δή τις μὴ ἐπίσταται ὀφθαλμοῖς χρῆσθαι μηδὲ ὠσὶν μηδὲ σύμπαντι τῷ σώματι, τούτῳ μήτε ἀκούειν μήθʼ ὁρᾶν μήτʼ ἄλλην χρείαν μηδεμίαν χρῆσθαι τῷ σώματι κρεῖττον ἢ ὁπῃοῦν χρῆσθαι.  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=408a)'>{408a}</span>   καὶ δὴ καὶ περὶ τέχνην ὡσαύτως· ὅστις γὰρ δὴ μὴ ἐπίσταται τῇ ἑαυτοῦ λύρᾳ χρῆσθαι, δῆλον ὡς οὐδὲ τῇ τοῦ γείτονος, οὐδὲ ὅστις μὴ τῇ τῶν ἄλλων, οὐδὲ τῇ ἑαυτοῦ, οὐδʼ ἄλλῳ τῶν ὀργάνων οὐδὲ κτημάτων οὐδενί. καὶ τελευτᾷ δὴ καλῶς ὁ λόγος οὗτός σοι, ὡς ὅστις ψυχῇ μὴ ἐπίσταται χρῆσθαι, τούτῳ τὸ ἄγειν ἡσυχίαν τῇ ψυχῇ καὶ μὴ ζῆν κρεῖττον ἢ ζῆν πράττοντι καθʼ αὑτόν· εἰ δέ τις ἀνάγκη ζῆν εἴη, δούλῳ ἄμεινον <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=408b)'>{408b}</span>  ἢ ἐλευθέρῳ διάγειν τῷ τοιούτῳ τὸν βίον ἐστὶν ἄρα, καθάπερ πλοίου παραδόντι τὰ πηδάλια τῆς διανοίας ἄλλῳ, τῷ μαθόντι τὴν τῶν ἀνθρώπων κυβερνητικήν, ἣν δὴ σὺ πολιτικήν, ὦ Σώκρατες, ἐπονομάζεις πολλάκις, τὴν αὐτὴν δὴ ταύτην δικαστικήν τε καὶ δικαιοσύνην ὡς ἔστιν λέγων. τούτοις δὴ τοῖς λόγοις καὶ ἑτέροις τοιούτοις παμπόλλοις καὶ παγκάλως λεγομένοις, ὡς διδακτὸν ἀρετὴ καὶ πάντων ἑαυτοῦ δεῖ μάλιστα <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=408c)'>{408c}</span>  ἐπιμελεῖσθαι, σχεδὸν οὔτʼ ἀντεῖπον πώποτε οὔτʼ οἶμαι μήποτε ὕστερον ἀντείπω, προτρεπτικωτάτους τε ἡγοῦμαι καὶ ὠφελιμωτάτους, καὶ ἀτεχνῶς ὥσπερ καθεύδοντας ἐπεγείρειν ἡμᾶς. προσεῖχον δὴ τὸν νοῦν τὸ μετὰ ταῦτα ὡς ἀκουσόμενος, ἐπανερωτῶν οὔτι σὲ τὸ πρῶτον, ὦ Σώκρατες, ἀλλὰ τῶν ἡλικιωτῶν τε καὶ συνεπιθυμητῶν ἢ ἑταίρων σῶν, ἢ ὅπως δεῖ πρὸς σὲ περὶ αὐτῶν τὸ τοιοῦτον ὀνομάζειν. τούτων γὰρ τοὺς τὶ μάλιστα εἶναι δοξαζομένους ὑπὸ σοῦ πρώτους ἐπανηρώτων, πυνθανόμενος τίς ὁ μετὰ ταῦτʼ εἴη λόγος, καὶ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=408d)'>{408d}</span>  κατὰ σὲ τρόπον τινὰ ὑποτείνων αὐτοῖς, <span class='tei-q'>«ὦ βέλτιστοι,»</span> ἔφην, <span class='tei-q'>«ὑμεῖς, πῶς ποτε νῦν ἀποδεχόμεθα τὴν Σωκράτους προτροπὴν ἡμῶν ἐπʼ ἀρετήν; ὡς ὄντος μόνου τούτου, ἐπεξελθεῖν δὲ οὐκ ἔνι τῷ πράγματι καὶ λαβεῖν αὐτὸ τελέως, ἀλλʼ ἡμῖν παρὰ πάντα δὴ τὸν βίον ἔργον τοῦτʼ ἔσται, τοὺς μήπω προτετραμμένους προτρέπειν, καὶ ἐκείνους αὖ ἑτέρους; ἢ δεῖ τὸν Σωκράτη καὶ ἀλλήλους ἡμᾶς τὸ μετὰ τοῦτʼ ἐπανερωτᾶν, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=408e)'>{408e}</span>  ὁμολογήσαντας τοῦτʼ αὐτὸ ἀνθρώπῳ πρακτέον εἶναι, τί τοὐντεῦθεν; πῶς ἄρχεσθαι δεῖν φαμεν δικαιοσύνης πέρι μαθήσεως; ὥσπερ ἂν εἴ τις ἡμᾶς προύτρεπεν τοῦ σώματος ἐπιμέλειαν ποιεῖσθαι, μηδὲν προνοοῦντας ὁρῶν καθάπερ παῖδας ὡς ἔστιν τις γυμναστικὴ καὶ ἰατρική, κἄπειτα ὠνείδιζεν, λέγων ὡς αἰσχρὸν πυρῶν μὲν καὶ κριθῶν καὶ ἀμπέλων ἐπιμέλειαν πᾶσαν ποιεῖσθαι, καὶ ὅσα τοῦ σώματος ἕνεκα διαπονούμεθά τε καὶ κτώμεθα, τούτου δʼ αὐτοῦ μηδεμίαν τέχνην μηδὲ μηχανήν, ὅπως ὡς βέλτιστον ἔσται τὸ σῶμα, ἐξευρίσκειν, καὶ ταῦτα οὖσαν.»</span> <span class='tei-q'>«εἰ δʼ ἐπανηρόμεθα τὸν ταῦθʼ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=409a)'>{409a}</span>  ἡμᾶς προτρέποντα· λέγεις δὲ εἶναι τίνας ταύτας τὰς τέχνας; εἶπεν ἂν ἴσως ὅτι γυμναστικὴ καὶ ἰατρική. καὶ νῦν δὴ τίνα φαμὲν εἶναι τὴν ἐπὶ τῇ τῆς ψυχῆς ἀρετῇ τέχνην; λεγέσθω.»</span> ὁ δὴ δοκῶν αὐτῶν ἐρρωμενέστατος εἶναι πρὸς ταῦτα ἀποκρινόμενος εἶπέν μοι ταύτην τὴν τέχνην εἶναι ἥνπερ ἀκούεις σὺ λέγοντος, ἔφη, Σωκράτους, οὐκ ἄλλην ἢ δικαιοσύνην. εἰπόντος δʼ ἐμοῦ <span class='tei-q'>«μή μοι τὸ ὄνομα μόνον εἴπῃς, ἀλλὰ ὧδε. <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=409b)'>{409b}</span>  ἰατρική πού τις λέγεται τέχνη· ταύτης δʼ ἐστὶν διττὰ τὰ ἀποτελούμενα, τὸ μὲν ἰατροὺς ἀεὶ πρὸς τοῖς οὖσιν ἑτέρους ἐξεργάζεσθαι, τὸ δὲ ὑγίειαν· ἔστιν δὲ τούτων θάτερον οὐκέτι τέχνη, τῆς τέχνης δὲ τῆς διδασκούσης τε καὶ διδασκομένης ἔργον, ὃ δὴ λέγομεν ὑγίειαν. καὶ τεκτονικῆς δὲ κατὰ ταὐτὰ οἰκία τε καὶ τεκτονικὴ τὸ μὲν ἔργον, τὸ δὲ δίδαγμα. τῆς δὴ δικαιοσύνης ὡσαύτως τὸ μὲν δικαίους ἔστω ποιεῖν, καθάπερ ἐκεῖ τοὺς τεχνίτας ἑκάστους· τὸ δʼ ἕτερον, ὃ δύναται ποιεῖν <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=409c)'>{409c}</span>  ἡμῖν ἔργον ὁ δίκαιος, τί τοῦτό φαμεν; εἰπέ.»</span> οὗτος μέν, ὡς οἶμαι, τὸ συμφέρον ἀπεκρίνατο, ἄλλος δὲ τὸ δέον, ἕτερος δὲ τὸ ὠφέλιμον, ὁ δὲ τὸ λυσιτελοῦν. ἐπανῄειν δὴ ἐγὼ λέγων ὅτι <span class='tei-q'>«κἀκεῖ τά γε ὀνόματα ταῦτʼ ἐστὶν ἐν ἑκάστῃ τῶν τεχνῶν, ὀρθῶς πράττειν, λυσιτελοῦντα, ὠφέλιμα καὶ τἆλλα τὰ τοιαῦτα· ἀλλὰ πρὸς ὅτι ταῦτα πάντα τείνει, ἐρεῖ τὸ ἴδιον ἑκάστη ἡ τέχνη, οἷον ἡ τεκτονικὴ τὸ εὖ, τὸ καλῶς, τὸ δεόντως, ὥστε <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=409d)'>{409d}</span>  τὰ ξύλινα, φήσει, σκεύη γίγνεσθαι, ἃ δὴ οὐκ ἔστιν τέχνη. λεγέσθω δὴ καὶ τὸ τῆς δικαιοσύνης ὡσαύτως.»</span> τελευτῶν ἀπεκρίνατό τις ὦ Σώκρατές μοι τῶν σῶν ἑταίρων, ὃς δὴ κομψότατα ἔδοξεν εἰπεῖν, ὅτι τοῦτʼ εἴη τὸ τῆς δικαιοσύνης ἴδιον ἔργον, ὃ τῶν ἄλλων οὐδεμιᾶς, φιλίαν ἐν ταῖς πόλεσιν ποιεῖν. οὗτος δʼ αὖ ἐρωτώμενος τὴν φιλίαν ἀγαθόν τʼ ἔφη εἶναι καὶ οὐδέποτε κακόν, τὰς δὲ τῶν παίδων φιλίας καὶ τὰς τῶν θηρίων, ἃς ἡμεῖς τοῦτο τοὔνομα ἐπονομάζομεν, οὐκ ἀπεδέχετο εἶναι φιλίας ἐπανερωτώμενος· συνέβαινε γὰρ αὐτῷ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=409e)'>{409e}</span>  τὰ πλείω τὰς τοιαύτας βλαβερὰς ἢ ἀγαθὰς εἶναι. φεύγων δὴ τὸ τοιοῦτον οὐδὲ φιλίας ἔφη τὰς τοιαύτας εἶναι, ψευδῶς δὲ ὀνομάζειν αὐτὰς τοὺς οὕτως ὀνομάζοντας· τὴν δὲ ὄντως καὶ ἀληθῶς φιλίαν εἶναι σαφέστατα ὁμόνοιαν. τὴν δὲ ὁμόνοιαν ἐρωτώμενος εἰ ὁμοδοξίαν εἶναι λέγοι ἢ ἐπιστήμην, τὴν μὲν ὁμοδοξίαν ἠτίμαζεν· ἠναγκάζοντο γὰρ πολλαὶ καὶ βλαβεραὶ γίγνεσθαι ὁμοδοξίαι ἀνθρώπων, τὴν δὲ φιλίαν ἀγαθὸν ὡμολογήκει πάντως εἶναι καὶ δικαιοσύνης ἔργον, ὥστε ταὐτὸν ἔφησεν εἶναι ὁμόνοιαν <span class='tei-del' data-tip='del (삭제/제거)'><span class='crit-br'>[</span>καὶ<span class='crit-br'>]</span></span> ἐπιστήμην οὖσαν, ἀλλʼ οὐ δόξαν. ὅτε δὴ ἐνταῦθα ἦμεν τοῦ λόγου ἀποροῦντες, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=410a)'>{410a}</span>  οἱ παρόντες ἱκανοὶ ἦσαν ἐπιπλήττειν τε αὐτῷ καὶ λέγειν ὅτι περιδεδράμηκεν εἰς ταὐτὸν ὁ λόγος τοῖς πρώτοις, καὶ ἔλεγον ὅτι <span class='tei-q'>«καὶ ἡ ἰατρικὴ ὁμόνοιά τίς ἐστι καὶ ἅπασαι αἱ τέχναι, καὶ περὶ ὅτου εἰσὶν ἔχουσι λέγειν· τὴν δὲ ὑπὸ σοῦ λεγομένην δικαιοσύνην ἢ ὁμόνοιαν, ὅποι τείνουσά ἐστιν, διαπέφευγεν, καὶ ἄδηλον αὐτῆς ὅτι ποτʼ ἔστιν τὸ ἔργον.»</span><span class='para-break'></span>ταῦτα, ὦ Σώκρατες, ἐγὼ τελευτῶν καὶ σὲ αὐτὸν ἠρώτων, καὶ εἶπές μοι δικαιοσύνης εἶναι τοὺς μὲν ἐχθροὺς βλάπτειν, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=410b)'>{410b}</span>  τοὺς δὲ φίλους εὖ ποιεῖν. ὕστερον δὲ ἐφάνη βλάπτειν γε οὐδέποτε ὁ δίκαιος οὐδένα· πάντα γὰρ ἐπʼ ὠφελίᾳ πάντας δρᾶν. ταῦτα δὲ οὐχ ἅπαξ οὐδὲ δὶς ἀλλὰ πολὺν δὴ ὑπομείνας χρόνον <span class='tei-del' data-tip='del (삭제/제거)'><span class='crit-br'>[</span>καὶ<span class='crit-br'>]</span></span> λιπαρῶν ἀπείρηκα, νομίσας σε τὸ μὲν προτρέπειν εἰς ἀρετῆς ἐπιμέλειαν κάλλιστʼ ἀνθρώπων δρᾶν, δυοῖν δὲ θάτερον, ἢ τοσοῦτον μόνον δύνασθαι, μακρότερον δὲ οὐδέν, ὃ γένοιτʼ ἂν καὶ περὶ ἄλλην ἡντιναοῦν τέχνην, οἷον μὴ ὄντα κυβερνήτην καταμελετῆσαι τὸν ἔπαινον <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=410c)'>{410c}</span>  περὶ αὐτῆς, ὡς πολλοῦ τοῖς ἀνθρώποις ἀξία, καὶ περὶ τῶν ἄλλων τεχνῶν ὡσαύτως· ταὐτὸν δὴ καὶ σοί τις ἐπενέγκοι τάχʼ ἂν περὶ δικαιοσύνης, ὡς οὐ μᾶλλον ὄντι δικαιοσύνης ἐπιστήμονι, διότι καλῶς αὐτὴν ἐγκωμιάζεις. οὐ μὴν τό γε ἐμὸν οὕτως ἔχει· δυοῖν δὲ θάτερον, ἢ οὐκ εἰδέναι σε ἢ οὐκ ἐθέλειν αὐτῆς ἐμοὶ κοινωνεῖν. διὰ ταῦτα δὴ καὶ πρὸς Θρασύμαχον οἶμαι πορεύσομαι καὶ ἄλλοσε ὅποι δύναμαι, ἀπορῶν· ἐπεὶ εἴ γʼ ἐθέλεις σὺ τούτων μὲν ἤδη παύσασθαι <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=410d)'>{410d}</span>  πρὸς ἐμὲ τῶν λόγων τῶν προτρεπτικῶν, οἷον δέ, εἰ περὶ γυμναστικῆς προτετραμμένος ἦ τοῦ σώματος δεῖν μὴ ἀμελεῖν, τὸ ἐφεξῆς ἂν τῷ προτρεπτικῷ λόγῳ ἔλεγες οἷον τὸ σῶμά μου φύσει ὂν οἵας θεραπείας δεῖται, καὶ νῦν δὴ ταὐτὸν γιγνέσθω. θὲς τὸν Κλειτοφῶντα ὁμολογοῦντα ὡς ἔστιν καταγέλαστον τῶν μὲν ἄλλων ἐπιμέλειαν ποιεῖσθαι, ψυχῆς δέ, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=410e)'>{410e}</span>  ἧς ἕνεκα τἆλλα διαπονούμεθα, ταύτης ἠμεληκέναι· καὶ τἆλλα πάντα οἴου με νῦν οὕτως εἰρηκέναι τὰ τούτοις ἑξῆς, ἃ καὶ νυνδὴ διῆλθον. καί σου δεόμενος λέγω μηδαμῶς ἄλλως ποιεῖν, ἵνα μή, καθάπερ νῦν, τὰ μὲν ἐπαινῶ σε πρὸς Λυσίαν καὶ πρὸς τοὺς ἄλλους, τὰ δέ τι καὶ ψέγω. μὴ μὲν γὰρ προτετραμμένῳ σε ἀνθρώπῳ, ὦ Σώκρατες, ἄξιον εἶναι τοῦ παντὸς φήσω, προτετραμμένῳ δὲ σχεδὸν καὶ ἐμπόδιον τοῦ πρὸς τέλος ἀρετῆς ἐλθόντα εὐδαίμονα γενέσθαι.</span></p>
+</section>
+ 
+	
+</section>
+
+    </article>
+
+    
+  </main>
+
+  <div id="floating-tip"></div>
+
+  <script>
+    function toggleMode(cls, btn) {
+      document.body.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    const tipBox = document.getElementById("floating-tip");
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (!target) return;
+      tipBox.textContent = target.getAttribute("data-tip");
+      tipBox.classList.add("visible");
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (!tipBox.classList.contains("visible")) return;
+      const x = Math.min(e.clientX + 14, window.innerWidth - tipBox.offsetWidth - 16);
+      const y = Math.min(e.clientY + 18, window.innerHeight - tipBox.offsetHeight - 16);
+      tipBox.style.left = x + "px";
+      tipBox.style.top = y + "px";
+    });
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (target) tipBox.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>
