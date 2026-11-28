@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plato's Dialogues — Complete Works (플라톤 전집)</title>
+  <title>Plato’s Dialogues - Complete Works</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -73,7 +73,8 @@
     header .subtitle {
       margin: 0.25rem 0 0;
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
     }
 
     .search-box {
@@ -106,7 +107,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -120,7 +121,12 @@
     .source-label {
       font-weight: 600;
       color: var(--text);
-      min-width: 132px;
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
     }
 
     .sources a {
@@ -277,8 +283,47 @@
       font-size: 0.95rem;
     }
 
+    .source-list-details {
+      margin-top: 2rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-list-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .source-list-details ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .source-list-details li {
+      margin-bottom: 0.3rem;
+      break-inside: avoid;
+    }
+
+    .source-list-details a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    .source-list-details a:hover {
+      text-decoration: underline;
+    }
+
     footer {
-      margin-top: 2.5rem;
+      margin-top: 2rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
@@ -301,6 +346,12 @@
     @media (max-width: 1080px) {
       .columns-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .source-list-details ul {
+        columns: 1;
       }
     }
 
@@ -328,8 +379,8 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>Plato — Complete Works</h1>
-          <p class="subtitle">Πλάτωνος Ἅπαντα · TLG 0059 · 총 36편</p>
+          <h1>Plato’s Dialogues - Complete Works</h1>
+          <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
         </div>
         <div class="search-box">
           <input type="search" id="filterInput" placeholder="제목 / 그리스어 / TLG 검색..." aria-label="대화편 검색">
@@ -338,12 +389,16 @@
 
       <div class="sources">
         <div class="source-row">
-          <span class="source-label">Original Source</span>
-          <a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059</a>
+          <span class="source-label">Credit</span>
+          <span class="source-val">Plato, <em>Platonis Opera</em>, ed. John Burnet (Oxford: Clarendon Press, 1900–1907). Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
         </div>
         <div class="source-row">
-          <span class="source-label">Formatted Edition</span>
-          <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a>
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a></span>
         </div>
       </div>
     </header>
@@ -359,7 +414,7 @@
           <span class="count">15</span>
         </div>
         <ol class="work-list">
-          <li class="work-item" data-search="apology ἀπολογία σωκράτους tlg002 tlg0059.tlg002.perseus-grc2 apology.html">
+          <li class="work-item" data-search="apology ἀπολογία σωκράτους tlg002 tlg0059.tlg002.perseus-grc2 apology.xml">
             <a class="work-card" href="tlg0059.tlg002.perseus-grc2%20Apology.html">
               <span class="work-num">01</span>
               <div class="work-body">
@@ -371,7 +426,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="crito κρίτων tlg003 tlg0059.tlg003.perseus-grc2 crito.html">
+          <li class="work-item" data-search="crito κρίτων tlg003 tlg0059.tlg003.perseus-grc2 crito.xml">
             <a class="work-card" href="tlg0059.tlg003.perseus-grc2%20Crito.html">
               <span class="work-num">02</span>
               <div class="work-body">
@@ -383,7 +438,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="euthyphro εὐθύφρων tlg001 tlg0059.tlg001.perseus-grc1 euthyphro.html">
+          <li class="work-item" data-search="euthyphro εὐθύφρων tlg001 tlg0059.tlg001.perseus-grc1 euthyphro.xml">
             <a class="work-card" href="tlg0059.tlg001.perseus-grc1%20Euthyphro.html">
               <span class="work-num">03</span>
               <div class="work-body">
@@ -395,7 +450,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="ion ἴων tlg027 tlg0059.tlg027.perseus-grc2 ion.html">
+          <li class="work-item" data-search="ion ἴων tlg027 tlg0059.tlg027.perseus-grc2 ion.xml">
             <a class="work-card" href="tlg0059.tlg027.perseus-grc2%20Ion.html">
               <span class="work-num">04</span>
               <div class="work-body">
@@ -407,7 +462,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="laches λάχης tlg019 tlg0059.tlg019.perseus-grc2 laches.html">
+          <li class="work-item" data-search="laches λάχης tlg019 tlg0059.tlg019.perseus-grc2 laches.xml">
             <a class="work-card" href="tlg0059.tlg019.perseus-grc2%20Laches.html">
               <span class="work-num">05</span>
               <div class="work-body">
@@ -419,7 +474,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="hippias major greater hippias ἱππίας μείζων tlg025 tlg0059.tlg025.perseus-grc2 greater hippias.html">
+          <li class="work-item" data-search="hippias major greater hippias ἱππίας μείζων tlg025 tlg0059.tlg025.perseus-grc2 greater hippias.xml">
             <a class="work-card" href="tlg0059.tlg025.perseus-grc2%20Greater%20Hippias.html">
               <span class="work-num">06</span>
               <div class="work-body">
@@ -431,7 +486,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="hippias minor lesser hippias ἱππίας ἐλάττων tlg026 tlg0059.tlg026.perseus-grc2 lesser hippias.html">
+          <li class="work-item" data-search="hippias minor lesser hippias ἱππίας ἐλάττων tlg026 tlg0059.tlg026.perseus-grc2 lesser hippias.xml">
             <a class="work-card" href="tlg0059.tlg026.perseus-grc2%20Lesser%20Hippias.html">
               <span class="work-num">07</span>
               <div class="work-body">
@@ -443,7 +498,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="euthydemus εὐθύδημος tlg021 tlg0059.tlg021.perseus-grc2 euthydemus.html">
+          <li class="work-item" data-search="euthydemus εὐθύδημος tlg021 tlg0059.tlg021.perseus-grc2 euthydemus.xml">
             <a class="work-card" href="tlg0059.tlg021.perseus-grc2%20Euthydemus.html">
               <span class="work-num">08</span>
               <div class="work-body">
@@ -455,7 +510,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="lysis λύσις tlg020 tlg0059.tlg020.perseus-grc2 lysis.html">
+          <li class="work-item" data-search="lysis λύσις tlg020 tlg0059.tlg020.perseus-grc2 lysis.xml">
             <a class="work-card" href="tlg0059.tlg020.perseus-grc2%20Lysis.html">
               <span class="work-num">09</span>
               <div class="work-body">
@@ -467,7 +522,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="charmides χαρμίδης tlg018 tlg0059.tlg018.perseus-grc2 charmides.html">
+          <li class="work-item" data-search="charmides χαρμίδης tlg018 tlg0059.tlg018.perseus-grc2 charmides.xml">
             <a class="work-card" href="tlg0059.tlg018.perseus-grc2%20Charmides.html">
               <span class="work-num">10</span>
               <div class="work-body">
@@ -479,7 +534,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="meno μένων tlg024 tlg0059.tlg024.perseus-grc2 meno.html">
+          <li class="work-item" data-search="meno μένων tlg024 tlg0059.tlg024.perseus-grc2 meno.xml">
             <a class="work-card" href="tlg0059.tlg024.perseus-grc2%20Meno.html">
               <span class="work-num">11</span>
               <div class="work-body">
@@ -491,7 +546,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="gorgias γοργίας tlg023 tlg0059.tlg023.perseus-grc2 gorgias.html">
+          <li class="work-item" data-search="gorgias γοργίας tlg023 tlg0059.tlg023.perseus-grc2 gorgias.xml">
             <a class="work-card" href="tlg0059.tlg023.perseus-grc2%20Gorgias.html">
               <span class="work-num">12</span>
               <div class="work-body">
@@ -503,7 +558,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="protagoras πρωταγόρας tlg022 tlg0059.tlg022.perseus-grc2 protagoras.html">
+          <li class="work-item" data-search="protagoras πρωταγόρας tlg022 tlg0059.tlg022.perseus-grc2 protagoras.xml">
             <a class="work-card" href="tlg0059.tlg022.perseus-grc2%20Protagoras.html">
               <span class="work-num">13</span>
               <div class="work-body">
@@ -515,7 +570,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="menexenus μενέξενος tlg028 tlg0059.tlg028.perseus-grc2 menexenus.html">
+          <li class="work-item" data-search="menexenus μενέξενος tlg028 tlg0059.tlg028.perseus-grc2 menexenus.xml">
             <a class="work-card" href="tlg0059.tlg028.perseus-grc2%20Menexenus.html">
               <span class="work-num">14</span>
               <div class="work-body">
@@ -527,7 +582,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="cratylus κρατύλος tlg005 tlg0059.tlg005.perseus-grc2 cratylus.html">
+          <li class="work-item" data-search="cratylus κρατύλος tlg005 tlg0059.tlg005.perseus-grc2 cratylus.xml">
             <a class="work-card" href="tlg0059.tlg005.perseus-grc2%20Cratylus.html">
               <span class="work-num">15</span>
               <div class="work-body">
@@ -550,7 +605,7 @@
           <span class="count">6</span>
         </div>
         <ol class="work-list">
-          <li class="work-item" data-search="republic πολιτεία tlg030 tlg0059.tlg030.perseus-grc2 republic.html">
+          <li class="work-item" data-search="republic πολιτεία tlg030 tlg0059.tlg030.perseus-grc2 republic.xml">
             <a class="work-card" href="tlg0059.tlg030.perseus-grc2%20Republic.html">
               <span class="work-num">01</span>
               <div class="work-body">
@@ -562,7 +617,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="symposion symposium συμπόσιον tlg011 tlg0059.tlg011.perseus-grc2 symposium.html">
+          <li class="work-item" data-search="symposion symposium συμπόσιον tlg011 tlg0059.tlg011.perseus-grc2 symposium.xml">
             <a class="work-card" href="tlg0059.tlg011.perseus-grc2%20Symposium.html">
               <span class="work-num">02</span>
               <div class="work-body">
@@ -574,7 +629,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="phaedo φαίδων tlg004 tlg0059.tlg004.perseus-grc2 phaedo.html">
+          <li class="work-item" data-search="phaedo φαίδων tlg004 tlg0059.tlg004.perseus-grc2 phaedo.xml">
             <a class="work-card" href="tlg0059.tlg004.perseus-grc2%20Phaedo.html">
               <span class="work-num">03</span>
               <div class="work-body">
@@ -586,7 +641,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="phaedrus φαῖδρος tlg012 tlg0059.tlg012.perseus-grc2 phaedrus.html">
+          <li class="work-item" data-search="phaedrus φαῖδρος tlg012 tlg0059.tlg012.perseus-grc2 phaedrus.xml">
             <a class="work-card" href="tlg0059.tlg012.perseus-grc2%20Phaedrus.html">
               <span class="work-num">04</span>
               <div class="work-body">
@@ -598,7 +653,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="theaetetus θεαίτητος tlg006 tlg0059.tlg006.perseus-grc2 theaetetus.html">
+          <li class="work-item" data-search="theaetetus θεαίτητος tlg006 tlg0059.tlg006.perseus-grc2 theaetetus.xml">
             <a class="work-card" href="tlg0059.tlg006.perseus-grc2%20Theaetetus.html">
               <span class="work-num">05</span>
               <div class="work-body">
@@ -610,7 +665,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="parmenides παρμενίδης tlg009 tlg0059.tlg009.perseus-grc2 parmenides.html">
+          <li class="work-item" data-search="parmenides παρμενίδης tlg009 tlg0059.tlg009.perseus-grc2 parmenides.xml">
             <a class="work-card" href="tlg0059.tlg009.perseus-grc2%20Parmenides.html">
               <span class="work-num">06</span>
               <div class="work-body">
@@ -633,7 +688,7 @@
           <span class="count">6</span>
         </div>
         <ol class="work-list">
-          <li class="work-item" data-search="politikos statesman πολιτικός tlg008 tlg0059.tlg008.perseus-grc2 statesman.html">
+          <li class="work-item" data-search="politikos statesman πολιτικός tlg008 tlg0059.tlg008.perseus-grc2 statesman.xml">
             <a class="work-card" href="tlg0059.tlg008.perseus-grc2%20Statesman.html">
               <span class="work-num">01</span>
               <div class="work-body">
@@ -645,7 +700,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="nomoi laws νόμοι tlg034 tlg0059.tlg034.perseus-grc2 laws.html">
+          <li class="work-item" data-search="nomoi laws νόμοι tlg034 tlg0059.tlg034.perseus-grc2 laws.xml">
             <a class="work-card" href="tlg0059.tlg034.perseus-grc2%20Laws.html">
               <span class="work-num">02</span>
               <div class="work-body">
@@ -657,7 +712,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="timaeus τίμαιος tlg031 tlg0059.tlg031.perseus-grc2 timaeus.html">
+          <li class="work-item" data-search="timaeus τίμαιος tlg031 tlg0059.tlg031.perseus-grc2 timaeus.xml">
             <a class="work-card" href="tlg0059.tlg031.perseus-grc2%20Timaeus.html">
               <span class="work-num">03</span>
               <div class="work-body">
@@ -669,7 +724,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="sophistes sophist σοφιστής tlg007 tlg0059.tlg007.perseus-grc2 sophist.html">
+          <li class="work-item" data-search="sophistes sophist σοφιστής tlg007 tlg0059.tlg007.perseus-grc2 sophist.xml">
             <a class="work-card" href="tlg0059.tlg007.perseus-grc2%20Sophist.html">
               <span class="work-num">04</span>
               <div class="work-body">
@@ -681,7 +736,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="philebus φίληβος tlg010 tlg0059.tlg010.perseus-grc2 philebus.html">
+          <li class="work-item" data-search="philebus φίληβος tlg010 tlg0059.tlg010.perseus-grc2 philebus.xml">
             <a class="work-card" href="tlg0059.tlg010.perseus-grc2%20Philebus.html">
               <span class="work-num">05</span>
               <div class="work-body">
@@ -693,7 +748,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="critias κριτίας tlg032 tlg0059.tlg032.perseus-grc2 critias.html">
+          <li class="work-item" data-search="critias κριτίας tlg032 tlg0059.tlg032.perseus-grc2 critias.xml">
             <a class="work-card" href="tlg0059.tlg032.perseus-grc2%20Critias.html">
               <span class="work-num">06</span>
               <div class="work-body">
@@ -716,7 +771,7 @@
           <span class="count">9</span>
         </div>
         <ol class="work-list">
-          <li class="work-item" data-search="alcibiades 1 ἀλκιβιάδης αʹ tlg013 tlg0059.tlg013.perseus-grc2 alcibiades 1.html">
+          <li class="work-item" data-search="alcibiades 1 ἀλκιβιάδης αʹ tlg013 tlg0059.tlg013.perseus-grc2 alcibiades 1.xml">
             <a class="work-card" href="tlg0059.tlg013.perseus-grc2%20Alcibiades%201.html">
               <span class="work-num">01</span>
               <div class="work-body">
@@ -728,7 +783,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="alcibiades 2 ἀλκιβιάδης βʹ tlg014 tlg0059.tlg014.perseus-grc2 alcibiades 2.html">
+          <li class="work-item" data-search="alcibiades 2 ἀλκιβιάδης βʹ tlg014 tlg0059.tlg014.perseus-grc2 alcibiades 2.xml">
             <a class="work-card" href="tlg0059.tlg014.perseus-grc2%20Alcibiades%202.html">
               <span class="work-num">02</span>
               <div class="work-body">
@@ -740,7 +795,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="cleitophon κλειτοφῶν tlg029 tlg0059.tlg029.perseus-grc2 cleitophon.html">
+          <li class="work-item" data-search="cleitophon κλειτοφῶν tlg029 tlg0059.tlg029.perseus-grc2 cleitophon.xml">
             <a class="work-card" href="tlg0059.tlg029.perseus-grc2%20Cleitophon.html">
               <span class="work-num">03</span>
               <div class="work-body">
@@ -752,7 +807,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="epinomis ἐπινομίς tlg035 tlg0059.tlg035.perseus-grc2 epinomis.html">
+          <li class="work-item" data-search="epinomis ἐπινομίς tlg035 tlg0059.tlg035.perseus-grc2 epinomis.xml">
             <a class="work-card" href="tlg0059.tlg035.perseus-grc2%20Epinomis.html">
               <span class="work-num">04</span>
               <div class="work-body">
@@ -764,7 +819,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="hipparchus ἵππαρχος tlg015 tlg0059.tlg015.perseus-grc2 hipparchus.html">
+          <li class="work-item" data-search="hipparchus ἵππαρχος tlg015 tlg0059.tlg015.perseus-grc2 hipparchus.xml">
             <a class="work-card" href="tlg0059.tlg015.perseus-grc2%20Hipparchus.html">
               <span class="work-num">05</span>
               <div class="work-body">
@@ -776,7 +831,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="letters ἐπιστολαί tlg036 tlg0059.tlg036.perseus-grc2 letters.html">
+          <li class="work-item" data-search="letters ἐπιστολαί tlg036 tlg0059.tlg036.perseus-grc2 letters.xml">
             <a class="work-card" href="tlg0059.tlg036.perseus-grc2%20Letters.html">
               <span class="work-num">06</span>
               <div class="work-body">
@@ -788,7 +843,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="lovers ἐρασταί tlg016 tlg0059.tlg016.perseus-grc2 lovers.html">
+          <li class="work-item" data-search="lovers ἐρασταί tlg016 tlg0059.tlg016.perseus-grc2 lovers.xml">
             <a class="work-card" href="tlg0059.tlg016.perseus-grc2%20Lovers.html">
               <span class="work-num">07</span>
               <div class="work-body">
@@ -800,7 +855,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="minos μίνως tlg033 tlg0059.tlg033.perseus-grc2 minos.html">
+          <li class="work-item" data-search="minos μίνως tlg033 tlg0059.tlg033.perseus-grc2 minos.xml">
             <a class="work-card" href="tlg0059.tlg033.perseus-grc2%20Minos.html">
               <span class="work-num">08</span>
               <div class="work-body">
@@ -812,7 +867,7 @@
               </div>
             </a>
           </li>
-          <li class="work-item" data-search="theages θεάγης tlg017 tlg0059.tlg017.perseus-grc2 theages.html">
+          <li class="work-item" data-search="theages θεάγης tlg017 tlg0059.tlg017.perseus-grc2 theages.xml">
             <a class="work-card" href="tlg0059.tlg017.perseus-grc2%20Theages.html">
               <span class="work-num">09</span>
               <div class="work-body">
@@ -828,11 +883,55 @@
       </section>
       </div>
       <p class="empty-msg" id="emptyMsg">검색 결과가 없습니다.</p>
+
+      <details class="source-list-details">
+        <summary>Individual Perseus Source Texts (개별 원본 XML 출처 목록)</summary>
+        <ul>
+          <li><strong>Apology</strong> (<span lang="grc">Ἀπολογία Σωκράτους</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg002.perseus-grc2.xml</a></li>
+          <li><strong>Crito</strong> (<span lang="grc">Κρίτων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg003.perseus-grc2.xml</a></li>
+          <li><strong>Euthyphro</strong> (<span lang="grc">Εὐθύφρων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg001.perseus-grc1.xml</a></li>
+          <li><strong>Ion</strong> (<span lang="grc">Ἴων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg027/tlg0059.tlg027.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg027.perseus-grc2.xml</a></li>
+          <li><strong>Laches</strong> (<span lang="grc">Λάχης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg019.perseus-grc2.xml</a></li>
+          <li><strong>Hippias Major (Greater Hippias)</strong> (<span lang="grc">Ἱππίας μείζων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg025.perseus-grc2.xml</a></li>
+          <li><strong>Hippias Minor (Lesser Hippias)</strong> (<span lang="grc">Ἱππίας ἐλάττων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg026/tlg0059.tlg026.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg026.perseus-grc2.xml</a></li>
+          <li><strong>Euthydemus</strong> (<span lang="grc">Εὐθύδημος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg021/tlg0059.tlg021.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg021.perseus-grc2.xml</a></li>
+          <li><strong>Lysis</strong> (<span lang="grc">Λύσις</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg020/tlg0059.tlg020.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg020.perseus-grc2.xml</a></li>
+          <li><strong>Charmides</strong> (<span lang="grc">Χαρμίδης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg018/tlg0059.tlg018.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg018.perseus-grc2.xml</a></li>
+          <li><strong>Meno</strong> (<span lang="grc">Μένων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg024.perseus-grc2.xml</a></li>
+          <li><strong>Gorgias</strong> (<span lang="grc">Γοργίας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg023.perseus-grc2.xml</a></li>
+          <li><strong>Protagoras</strong> (<span lang="grc">Πρωταγόρας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg022.perseus-grc2.xml</a></li>
+          <li><strong>Menexenus</strong> (<span lang="grc">Μενέξενος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg028/tlg0059.tlg028.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg028.perseus-grc2.xml</a></li>
+          <li><strong>Cratylus</strong> (<span lang="grc">Κρατύλος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg005/tlg0059.tlg005.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg005.perseus-grc2.xml</a></li>
+          <li><strong>Republic</strong> (<span lang="grc">Πολιτεία</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg030.perseus-grc2.xml</a></li>
+          <li><strong>Symposion (Symposium)</strong> (<span lang="grc">Συμπόσιον</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg011.perseus-grc2.xml</a></li>
+          <li><strong>Phaedo</strong> (<span lang="grc">Φαίδων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg004.perseus-grc2.xml</a></li>
+          <li><strong>Phaedrus</strong> (<span lang="grc">Φαῖδρος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg012.perseus-grc2.xml</a></li>
+          <li><strong>Theaetetus</strong> (<span lang="grc">Θεαίτητος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg006.perseus-grc2.xml</a></li>
+          <li><strong>Parmenides</strong> (<span lang="grc">Παρμενίδης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg009.perseus-grc2.xml</a></li>
+          <li><strong>Politikos (Statesman)</strong> (<span lang="grc">Πολιτικός</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg008.perseus-grc2.xml</a></li>
+          <li><strong>Nomoi (Laws)</strong> (<span lang="grc">Νόμοι</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg034.perseus-grc2.xml</a></li>
+          <li><strong>Timaeus</strong> (<span lang="grc">Τίμαιος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg031/tlg0059.tlg031.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg031.perseus-grc2.xml</a></li>
+          <li><strong>Sophistes (Sophist)</strong> (<span lang="grc">Σοφιστής</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg007.perseus-grc2.xml</a></li>
+          <li><strong>Philebus</strong> (<span lang="grc">Φίληβος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg010/tlg0059.tlg010.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg010.perseus-grc2.xml</a></li>
+          <li><strong>Critias</strong> (<span lang="grc">Κριτίας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg032/tlg0059.tlg032.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg032.perseus-grc2.xml</a></li>
+          <li><strong>Alcibiades 1</strong> (<span lang="grc">Ἀλκιβιάδης αʹ</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg013.perseus-grc2.xml</a></li>
+          <li><strong>Alcibiades 2</strong> (<span lang="grc">Ἀλκιβιάδης βʹ</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg014/tlg0059.tlg014.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg014.perseus-grc2.xml</a></li>
+          <li><strong>Cleitophon</strong> (<span lang="grc">Κλειτοφῶν</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg029/tlg0059.tlg029.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg029.perseus-grc2.xml</a></li>
+          <li><strong>Epinomis</strong> (<span lang="grc">Ἐπινομίς</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg035/tlg0059.tlg035.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg035.perseus-grc2.xml</a></li>
+          <li><strong>Hipparchus</strong> (<span lang="grc">Ἵππαρχος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg015/tlg0059.tlg015.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg015.perseus-grc2.xml</a></li>
+          <li><strong>Letters</strong> (<span lang="grc">Ἐπιστολαί</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg036/tlg0059.tlg036.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg036.perseus-grc2.xml</a></li>
+          <li><strong>Lovers</strong> (<span lang="grc">Ἐρασταί</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg016/tlg0059.tlg016.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg016.perseus-grc2.xml</a></li>
+          <li><strong>Minos</strong> (<span lang="grc">Μίνως</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg033/tlg0059.tlg033.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg033.perseus-grc2.xml</a></li>
+          <li><strong>Theages</strong> (<span lang="grc">Θεάγης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg017/tlg0059.tlg017.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg017.perseus-grc2.xml</a></li>
+        </ul>
+      </details>
     </main>
 
     <footer>
-      <span>Plato (TLG 0059) Greek Texts Index</span>
+      <span>Plato’s Dialogues - Complete Works · TLG 0059 · Πλάτωνος Ἅπαντα</span>
       <span>
+        <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
+        ·
         <a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL (tlg0059 @ 6d7829c)</a>
         ·
         <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">classicaholic/Plato-Dialogues</a>

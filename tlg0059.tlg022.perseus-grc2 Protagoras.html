@@ -3,19 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Πρωταγόρας</title>
+<title>Πρωταγόρας — Plato’s Dialogues - Complete Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fcfbf8;
+    --bg: #faf9f6;
     --paper: #ffffff;
     --ink: #111111;
-    --muted: #656d76;
-    --border: #e2dfd7;
-    --accent: #1d4ed8;
+    --text: #1f2328;
+    --muted: #5e6670;
+    --border: #e4e0d5;
+    --accent: #2c4a6e;
+    --accent-soft: #eef3f8;
     --nested-speaker: #767676;
     --nested-text: #858585;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
@@ -23,52 +29,159 @@
     font-family: "Gentium Plus", "New Athena Unicode", "Palatino Linotype", "Noto Serif", "Times New Roman", serif;
     line-height: 1.9;
     font-size: 18px;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* index.html과 통일된 상단 사이트 헤더 */
+  .site-header-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 0;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .site-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.05rem;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+  .site-header h1 {
+    margin: 0;
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .site-header h1 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .site-header h1 a:hover {
+    color: var(--accent);
+  }
+  .site-header .subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+  }
+  .site-header .subtitle a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .site-header .subtitle a:hover {
+    text-decoration: underline;
+  }
+  .site-header .subtitle .crumb-sep {
+    margin: 0 0.35rem;
+    color: #9aa1a9;
+  }
+  .site-header .subtitle .crumb-current {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .sources {
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .source-label {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 128px;
+  }
+  .source-val {
+    flex: 1;
+    min-width: 200px;
+  }
+  .sources a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  /* 스크롤 시 상단 고정 툴바 */
   .toolbar {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(252, 251, 248, 0.96);
+    margin-top: 1rem;
+    background: rgba(250, 249, 246, 0.96);
     backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 10px 20px;
+    padding: 9px 20px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 13px;
+  }
+  .toolbar-inner {
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
   }
   .toolbar button {
     border: 1px solid #c9c4b8;
     background: #fff;
-    color: var(--ink);
-    padding: 5px 10px;
+    color: var(--text);
+    padding: 4px 10px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 12.5px;
+    font-family: inherit;
+    line-height: 1.4;
   }
   .toolbar button.active {
-    background: #111111;
+    background: var(--accent);
     color: #fff;
-    border-color: #111111;
+    border-color: var(--accent);
   }
   .toolbar .title-mini {
-    font-weight: 700;
+    font-family: "Noto Serif", Georgia, serif;
+    font-weight: 600;
     margin-right: auto;
-    color: #111;
+    color: var(--text);
   }
+
   .container {
     max-width: 880px;
-    margin: 24px auto 80px;
-    padding: 36px 44px;
+    margin: 22px auto 64px;
+    padding: 34px 44px;
     background: var(--paper);
     border: 1px solid var(--border);
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
   .header-card, .legend-card {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 13.5px;
     line-height: 1.6;
     border: 1px solid var(--border);
@@ -80,7 +193,7 @@
   .header-card summary, .legend-card summary {
     font-weight: 700;
     cursor: pointer;
-    color: #1f2328;
+    color: var(--text);
   }
   .meta-table {
     width: 100%;
@@ -202,8 +315,6 @@
     margin-right: 4px;
   }
 
-  body.hide-dashes .orig-dash { display: none; }
-
   /* 비평·편집 태그 시각화 */
   .tei-subst {
     border: 1px dashed #94a3b8;
@@ -258,10 +369,6 @@
   .tei-choice .choice-orig { display: none; color: #b45309; background: #fffbeb; }
   .tei-choice.flipped .choice-corr { display: none; }
   .tei-choice.flipped .choice-orig { display: inline; }
-  body.global-orig .tei-choice:not(.flipped) .choice-corr { display: none; }
-  body.global-orig .tei-choice:not(.flipped) .choice-orig { display: inline; }
-  body.global-orig .tei-choice.flipped .choice-corr { display: inline; }
-  body.global-orig .tei-choice.flipped .choice-orig { display: none; }
 
   .tei-gap, .tei-space, .tei-span-mark, .tei-metamark {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
@@ -301,7 +408,6 @@
     color: #9ca3af;
     margin: 0 3px;
   }
-  body.show-breaks .tei-pb, body.show-breaks .tei-lb { display: inline; }
 
   /* 순수 읽기 모드 */
   body.clean-mode .tei-del,
@@ -337,7 +443,7 @@
     color: #fff;
     padding: 7px 11px;
     border-radius: 6px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12.5px;
     line-height: 1.45;
     pointer-events: none;
@@ -357,21 +463,78 @@
   .fn-meta { color: #6b7280; font-size: 0.9em; }
   .fn-back { text-decoration: none; color: var(--accent); margin-left: 4px; }
 
+  .doc-footer {
+    max-width: 880px;
+    margin: 0 auto 48px;
+    padding: 1rem 1.25rem 0;
+    border-top: 1px solid var(--border);
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+  }
+  .doc-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .doc-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 680px) {
+    .site-header-wrap { padding: 1.25rem 1rem 0; }
+    .site-header h1 { font-size: 1.55rem; }
+    .container { margin: 14px 10px 44px; padding: 20px 18px; }
+    .source-label { min-width: auto; }
+  }
+
   @media print {
     .toolbar, #floating-tip { display: none !important; }
-    .container { box-shadow: none; border: none; padding: 0; margin: 0; }
+    .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; }
   }
 </style>
 </head>
 <body>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+          <p class="subtitle">
+            <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
+            <span class="crumb-sep">&gt;</span>
+            <span class="crumb-current">Πρωταγόρας</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val">Plato, <em>Πρωταγόρας</em>, in <em>Platonis Opera</em>, ed. John Burnet (Oxford: Clarendon Press, 1903). Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a></span>
+        </div>
+      </div>
+    </header>
+  </div>
+
   <div class="toolbar">
-    <span class="title-mini">Πρωταγόρας</span>
-    <button onclick="toggleMode('clean-mode', this)">순수 읽기 / Clean</button>
-    <button onclick="toggleMode('hide-dashes', this)">줄표 숨김 / Hide —</button>
-    <button onclick="toggleMode('hide-inferred', this)">추정 화자 숨김 / Hide inferred</button>
-    <button onclick="toggleMode('hide-del', this)">삭제 숨김 / Hide del</button>
-    <button onclick="toggleMode('global-orig', this)">choice: sic/orig</button>
-    <button onclick="toggleMode('show-breaks', this)">pb/lb</button>
+    <div class="toolbar-inner">
+      <span class="title-mini">Πρωταγόρας</span>
+      <button type="button" onclick="toggleMode('clean-mode', this)">순수 읽기 / Clean</button>
+      <button type="button" onclick="toggleMode('hide-inferred', this)">추정 화자 숨김 / Hide inferred</button>
+      <button type="button" onclick="toggleMode('hide-del', this)">삭제 숨김 / Hide del</button>
+    </div>
   </div>
 
   <main class="container">
@@ -766,6 +929,17 @@
 
     
   </main>
+
+  <footer class="doc-footer">
+    <a href="index.html">← Back to Index (Plato’s Dialogues - Complete Works)</a>
+    <span>
+      <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
+      ·
+      <a href="https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">PerseusDL (tlg022 @ 6d7829c)</a>
+      ·
+      <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">classicaholic/Plato-Dialogues</a>
+    </span>
+  </footer>
 
   <div id="floating-tip"></div>
 
