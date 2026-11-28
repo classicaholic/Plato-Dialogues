@@ -19,10 +19,8 @@ All 36 TEI XML files under `xml/` were first committed verbatim from the Perseus
 
 `xml/` 폴더의 36개 TEI XML 파일은 위 시점의 Perseus 원본을 그대로 1차 커밋한 뒤, 아래 **단일 파일 1건**만 별도 커밋으로 덮어써 변경 내역(Diff)을 투명하게 확인할 수 있도록 구성했습니다.
 
-* **Modified files:** `xml/tlg0059.tlg002.perseus-grc2.xml` *(Apology, tlg002)*
-                      `xml/tlg0059.tlg018.perseus-grc2.xml` *(Charmides, tlg018)*
-* **Summary of edits:** Apology: `Added speaker names and four ellipses for Meletus.`
-                        Charmides: `Added nested speaker names. Removed the typo '1' from '1 μετὰ τοῦ καλοῦ γίγνηται' in 163c`
+* **Modified files:** `xml/tlg0059.tlg002.perseus-grc2.xml` *(Apology)*, `xml/tlg0059.tlg018.perseus-grc2.xml` *(Charmides)*
+* **Summary of edits:** `Added (nested) speaker names, four ellipses for Meletus and removed the typo '1' from in 163c`
 
 ---
 
@@ -38,6 +36,7 @@ Converts the TEI XML files in `xml/` into the formatted HTML reading editions in
 python xml_to_html.py
 python xml_to_html.py filename.xml
 python xml_to_html.py ./ --audit
+python xml_to_html.py ./ -o destination_folder
 ```
 
 ## Repository Structure (저장소 구성)
@@ -46,6 +45,6 @@ python xml_to_html.py ./ --audit
 Plato-Dialogues/
 ├── index.html             # 4-column chronological index & search interface
 ├── tlg0059.*.html         # Formatted Ancient Greek HTML reading editions (36 works)
-├── tlg0059/               # Source TEI XML files (Perseus import + Charmides revision)
+├── tlg0059/               # Source TEI XML files (Perseus import + Apology/Charmides revision)
 ├── xml_to_html.py         # TEI XML → HTML batch conversion script
 └── README.md
