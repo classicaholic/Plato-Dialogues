@@ -15,12 +15,14 @@ Perseus Digital Library의 TEI XML 원전(TLG 0059)을 기반으로 플라톤 �
 * **Imported Revision (Permalink):** [commit `6d7829c`](https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059) (imported on 2026-11-28)
 
 ### Modifications to Source XML
-All 36 TEI XML files under `xml/` were first committed verbatim from the Perseus revision above. Only **one file** was subsequently edited in a dedicated commit so that every textual change remains transparently verifiable in the commit history:
+All 36 TEI XML files under `xml/` were first committed verbatim from the Perseus revision above. Only **two files** were subsequently edited in a dedicated commit so that every textual change remains transparently verifiable in the commit history:
 
 `xml/` 폴더의 36개 TEI XML 파일은 위 시점의 Perseus 원본을 그대로 1차 커밋한 뒤, 아래 **단일 파일 1건**만 별도 커밋으로 덮어써 변경 내역(Diff)을 투명하게 확인할 수 있도록 구성했습니다.
 
-* **Modified file:** `xml/tlg0059.tlg018.perseus-grc2.xml` *(Charmides, tlg018)*
-* **Summary of edits:** `Added nested speaker names. Removed the typo '1' from '1 μετὰ τοῦ καλοῦ γίγνηται' in 163c`
+* **Modified files:** `xml/tlg0059.tlg002.perseus-grc2.xml` *(Apology, tlg002)*
+                      `xml/tlg0059.tlg018.perseus-grc2.xml` *(Charmides, tlg018)*
+* **Summary of edits:** Apology: `Added speaker names and four ellipses for Meletus.`
+                        Charmides: `Added nested speaker names. Removed the typo '1' from '1 μετὰ τοῦ καλοῦ γίγνηται' in 163c`
 
 ---
 
