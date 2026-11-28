@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Πολιτεία — Plato’s Dialogues - Complete Works</title>
+<title>Πολιτεία — Plato’s Dialogues</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -125,7 +125,7 @@
   .toolbar {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 60;
     margin-top: 1rem;
     background: rgba(250, 249, 246, 0.96);
     backdrop-filter: blur(6px);
@@ -166,7 +166,9 @@
   }
   .toolbar .title-mini {
     font-family: "Noto Serif", Georgia, serif;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
     margin-right: auto;
     color: var(--text);
   }
@@ -227,6 +229,81 @@
   .legend-cit {
     border-left: 3px solid #9ca3af;
     padding-left: 6px;
+  }
+
+  /* 범례와 본문 사이의 섹션(Book / Speech / Letter) 빠른 이동 바 — 스크롤 시 상단 툴바 바로 아래 고정 */
+  .section-nav-bar {
+    position: sticky;
+    top: calc(var(--toolbar-h, 46px) - 1px);
+    z-index: 40;
+    margin: 0 -44px 22px;
+    padding: 9px 44px;
+    background: rgba(250, 249, 245, 0.97);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    transition: box-shadow 0.15s ease;
+  }
+  .section-nav-bar.is-stuck {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  }
+  .sec-nav-btn {
+    display: inline-block;
+    padding: 3px 8.5px;
+    border: 1px solid #d2cdc2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .sec-nav-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sec-nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* 본문 내 Book / Letter / Speech 구분 제목 */
+  .tei-book-div {
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .section-anchor-head,
+  .speech-anchor-head {
+    display: block;
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.28em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent);
+    margin: 1.8em 0 0.75em;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--border);
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .tei-book-div:first-of-type > .section-anchor-head,
+  .speech-anchor-head.is-first {
+    margin-top: 0.35em;
+  }
+  .speech-range {
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 0.45em;
   }
 
   /* 본문 기본 요소 */
@@ -487,12 +564,14 @@
   @media (max-width: 680px) {
     .site-header-wrap { padding: 1.25rem 1rem 0; }
     .site-header h1 { font-size: 1.55rem; }
+    .toolbar .title-mini { font-size: 1.08rem; }
     .container { margin: 14px 10px 44px; padding: 20px 18px; }
+    .section-nav-bar { margin: 0 -18px 18px; padding: 8px 18px; }
     .source-label { min-width: auto; }
   }
 
   @media print {
-    .toolbar, #floating-tip { display: none !important; }
+    .toolbar, .section-nav-bar, #floating-tip { display: none !important; }
     .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; }
   }
 </style>
@@ -502,7 +581,7 @@
     <header class="site-header">
       <div class="header-top">
         <div>
-          <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+          <h1><a href="index.html">Plato’s Dialogues</a></h1>
           <p class="subtitle">
             <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
             <span class="crumb-sep">&gt;</span>
@@ -585,13 +664,27 @@
         </div>
       </div>
     </details>
+    <nav class='section-nav-bar' id='sectionNavBar' aria-label='Section navigation'>
+      <a class='sec-nav-btn' href='#book-1' data-target='book-1'>Book 1</a>
+      <a class='sec-nav-btn' href='#book-2' data-target='book-2'>Book 2</a>
+      <a class='sec-nav-btn' href='#book-3' data-target='book-3'>Book 3</a>
+      <a class='sec-nav-btn' href='#book-4' data-target='book-4'>Book 4</a>
+      <a class='sec-nav-btn' href='#book-5' data-target='book-5'>Book 5</a>
+      <a class='sec-nav-btn' href='#book-6' data-target='book-6'>Book 6</a>
+      <a class='sec-nav-btn' href='#book-7' data-target='book-7'>Book 7</a>
+      <a class='sec-nav-btn' href='#book-8' data-target='book-8'>Book 8</a>
+      <a class='sec-nav-btn' href='#book-9' data-target='book-9'>Book 9</a>
+      <a class='sec-nav-btn' href='#book-10' data-target='book-10'>Book 10</a>
+    </nav>
 
     <article class="document-body">
       
             <section class='tei-div'>
             
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-1'>
+<h2 class='section-anchor-head'>Book 1</h2>
+ 
 
 <section class='tei-div'>
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=327a)'>{327a}</span>  
@@ -1135,9 +1228,11 @@
 </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-2'>
+<h2 class='section-anchor-head'>Book 2</h2>
+ 
 <section class='tei-div'>
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=357a)'>{357a}</span>  
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=357a)'>{357a}</span>  
         
 ἐγὼ μὲν οὖν ταῦτα εἰπὼν ᾤμην λόγου ἀπηλλάχθαι· τὸ δʼ ἦν ἄρα, ὡς ἔοικε, προοίμιον. ὁ γὰρ Γλαύκων ἀεί τε δὴ ἀνδρειότατος ὢν τυγχάνει πρὸς ἅπαντα, καὶ δὴ καὶ τότε τοῦ Θρασυμάχου τὴν ἀπόρρησιν οὐκ ἀπεδέξατο, ἀλλʼ ἔφη· ὦ Σώκρατες, πότερον ἡμᾶς βούλει δοκεῖν πεπεικέναι ἢ ὡς  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=357b)'>{357b}</span>  ἀληθῶς πεῖσαι ὅτι παντὶ τρόπῳ ἄμεινόν ἐστιν δίκαιον εἶναι ἢ ἄδικον;
 <span class='para-break'></span>ὡς ἀληθῶς, εἶπον, ἔγωγʼ ἂν ἑλοίμην, εἰ ἐπʼ ἐμοὶ εἴη.
@@ -1503,9 +1598,11 @@
 </section>
 
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-3'>
+<h2 class='section-anchor-head'>Book 3</h2>
+ 
 <section class='tei-div'>
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=386a)'>{386a}</span>  
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=386a)'>{386a}</span>  
 τὰ μὲν δὴ περὶ θεούς, ἦν δʼ ἐγώ, τοιαῦτʼ ἄττα, ὡς ἔοικεν, ἀκουστέον τε καὶ οὐκ ἀκουστέον εὐθὺς ἐκ παίδων τοῖς θεούς τε τιμήσουσιν καὶ γονέας τήν τε ἀλλήλων φιλίαν μὴ περὶ σμικροῦ ποιησομένοις.
 <span class='para-break'></span>καὶ οἶμαί γʼ, ἔφη, ὀρθῶς ἡμῖν φαίνεσθαι.
 <span class='para-break'></span>τί δὲ δὴ εἰ μέλλουσιν εἶναι ἀνδρεῖοι; ἆρα οὐ ταῦτά τε λεκτέον καὶ οἷα αὐτοὺς ποιῆσαι ἥκιστα τὸν θάνατον δεδιέναι;  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=386b)'>{386b}</span>  ἢ ἡγῇ τινά ποτʼ ἂν γενέσθαι ἀνδρεῖον ἔχοντα ἐν αὑτῷ τοῦτο τὸ δεῖμα;
@@ -2007,9 +2104,11 @@
 </section>
 
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-4'>
+<h2 class='section-anchor-head'>Book 4</h2>
+ 
 <section class='tei-div'>
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=419a)'>{419a}</span>       
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=419a)'>{419a}</span>       
 καὶ ὁ Ἀδείμαντος ὑπολαβών, τί οὖν, ἔφη, ὦ Σώκρατες, ἀπολογήσῃ, ἐάν τίς σε φῇ μὴ πάνυ τι εὐδαίμονας ποιεῖν τούτους τοὺς ἄνδρας, καὶ ταῦτα διʼ ἑαυτούς, ὧν ἔστι μὲν ἡ πόλις τῇ ἀληθείᾳ, οἱ δὲ μηδὲν ἀπολαύουσιν ἀγαθὸν τῆς πόλεως, οἷον ἄλλοι ἀγρούς τε κεκτημένοι καὶ οἰκίας οἰκοδομούμενοι καλὰς καὶ μεγάλας, καὶ ταύταις πρέπουσαν κατασκευὴν κτώμενοι, καὶ θυσίας θεοῖς ἰδίας θύοντες, καὶ ξενοδοκοῦντες, καὶ δὴ καὶ ἃ νυνδὴ σὺ ἔλεγες, χρυσόν τε καὶ ἄργυρον κεκτημένοι καὶ πάντα ὅσα νομίζεται τοῖς μέλλουσιν μακαρίοις εἶναι; ἀλλʼ ἀτεχνῶς, φαίη ἄν, ὥσπερ ἐπίκουροι μισθωτοὶ ἐν 
 <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=420a)'>{420a}</span> 
 τῇ πόλει φαίνονται καθῆσθαι οὐδὲν ἄλλο ἢ φρουροῦντες.
@@ -2514,10 +2613,12 @@
 </section>
 
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-5'>
+<h2 class='section-anchor-head'>Book 5</h2>
+ 
 <section class='tei-div'>
 
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=449a)'>{449a}</span>   
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=449a)'>{449a}</span>   
 ἀγαθὴν μὲν τοίνυν τὴν τοιαύτην πόλιν τε καὶ πολιτείαν καὶ ὀρθὴν καλῶ, καὶ ἄνδρα τὸν τοιοῦτον· κακὰς δὲ τὰς ἄλλας καὶ ἡμαρτημένας, εἴπερ αὕτη ὀρθή, περί τε πόλεων διοικήσεις καὶ περὶ ἰδιωτῶν ψυχῆς τρόπου κατασκευήν, ἐν τέτταρσι πονηρίας εἴδεσιν οὔσας.
 <span class='para-break'></span>ποίας δὴ ταύτας; ἔφη.
 <span class='para-break'></span>καὶ ἐγὼ μὲν ᾖα τὰς ἐφεξῆς ἐρῶν, ὥς μοι ἐφαίνοντο  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=449b)'>{449b}</span>  ἕκασται ἐξ ἀλλήλων μεταβαίνειν· ὁ δὲ Πολέμαρχος<span class='orig-dash'>—</span> σμικρὸν γὰρ ἀπωτέρω τοῦ Ἀδειμάντου καθῆστο<span class='orig-dash'>—</span>ἐκτείνας τὴν χεῖρα καὶ λαβόμενος τοῦ ἱματίου ἄνωθεν αὐτοῦ παρὰ τὸν ὦμον, ἐκεῖνόν τε προσηγάγετο καὶ προτείνας ἑαυτὸν ἔλεγεν ἄττα προσκεκυφώς, ὧν ἄλλο μὲν οὐδὲν κατηκούσαμεν, τόδε δέ· Ἀφήσομεν οὖν, ἔφη, ἢ τί δράσομεν;
@@ -3142,9 +3243,11 @@
 </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-6'>
+<h2 class='section-anchor-head'>Book 6</h2>
+ 
 <section class='tei-div'>
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=484a)'>{484a}</span> 
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=484a)'>{484a}</span> 
 οἱ μὲν δὴ φιλόσοφοι, ἦν δʼ ἐγώ, ὦ Γλαύκων, καὶ οἱ μὴ διὰ μακροῦ τινος διεξελθόντες λόγου μόγις πως ἀνεφάνησαν οἵ εἰσιν ἑκάτεροι.
 <span class='para-break'></span>ἴσως γάρ, ἔφη, διὰ βραχέος οὐ ῥᾴδιον.
 <span class='para-break'></span>οὐ φαίνεται, εἶπον· ἐμοὶ γοῦν ἔτι δοκεῖ ἂν βελτιόνως φανῆναι εἰ περὶ τούτου μόνου ἔδει ῥηθῆναι, καὶ μὴ πολλὰ τὰ λοιπὰ διελθεῖν μέλλοντι κατόψεσθαι τί διαφέρει βίος  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=484b)'>{484b}</span>  δίκαιος ἀδίκου.
@@ -3601,9 +3704,11 @@
 </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-7'>
+<h2 class='section-anchor-head'>Book 7</h2>
+ 
 <section class='tei-div'>
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=514a)'>{514a}</span>      
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=514a)'>{514a}</span>      
 μετὰ ταῦτα δή, εἶπον, ἀπείκασον τοιούτῳ πάθει τὴν ἡμετέραν φύσιν παιδείας τε πέρι καὶ ἀπαιδευσίας. ἰδὲ γὰρ ἀνθρώπους οἷον ἐν καταγείῳ οἰκήσει σπηλαιώδει, ἀναπεπταμένην πρὸς τὸ φῶς τὴν εἴσοδον ἐχούσῃ μακρὰν παρὰ πᾶν τὸ σπήλαιον, ἐν ταύτῃ ἐκ παίδων ὄντας ἐν δεσμοῖς καὶ τὰ σκέλη καὶ τοὺς αὐχένας, ὥστε μένειν τε αὐτοὺς εἴς τε τὸ  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=514b)'>{514b}</span>  πρόσθεν μόνον ὁρᾶν, κύκλῳ δὲ τὰς κεφαλὰς ὑπὸ τοῦ δεσμοῦ ἀδυνάτους περιάγειν, φῶς δὲ αὐτοῖς πυρὸς ἄνωθεν καὶ πόρρωθεν καόμενον ὄπισθεν αὐτῶν, μεταξὺ δὲ τοῦ πυρὸς καὶ τῶν δεσμωτῶν ἐπάνω ὁδόν, παρʼ ἣν ἰδὲ τειχίον παρῳκοδομημένον, ὥσπερ τοῖς θαυματοποιοῖς πρὸ τῶν ἀνθρώπων πρόκειται τὰ παραφράγματα, ὑπὲρ ὧν τὰ θαύματα δεικνύασιν.
 <span class='para-break'></span>ὁρῶ, ἔφη.
 <span class='para-break'></span>ὅρα τοίνυν παρὰ τοῦτο τὸ τειχίον φέροντας ἀνθρώπους  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=514c)'>{514c}</span>  σκεύη τε παντοδαπὰ ὑπερέχοντα τοῦ τειχίου καὶ ἀνδριάντας 
@@ -4038,9 +4143,11 @@
 </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-8'>
+<h2 class='section-anchor-head'>Book 8</h2>
+ 
 <section class='tei-div'>     
-    <p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=543a)'>{543a}</span> 
+    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=543a)'>{543a}</span> 
         
 εἶεν· ταῦτα μὲν δὴ ὡμολόγηται, ὦ Γλαύκων, τῇ μελλούσῃ ἄκρως οἰκεῖν πόλει κοινὰς μὲν γυναῖκας, κοινοὺς δὲ παῖδας εἶναι καὶ πᾶσαν παιδείαν, ὡσαύτως δὲ τὰ ἐπιτηδεύματα κοινὰ ἐν πολέμῳ τε καὶ εἰρήνῃ, βασιλέας δὲ αὐτῶν εἶναι τοὺς ἐν φιλοσοφίᾳ τε καὶ πρὸς τὸν πόλεμον γεγονότας ἀρίστους.
 <span class='para-break'></span>ὡμολόγηται, ἔφη.  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=543b)'>{543b}</span>   
@@ -4545,9 +4652,11 @@
     </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-9'>
+<h2 class='section-anchor-head'>Book 9</h2>
+ 
 <section class='tei-div'>     
-    <p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=571a)'>{571a}</span> 
+    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=571a)'>{571a}</span> 
         
 αὐτὸς δὴ λοιπός, ἦν δʼ ἐγώ, ὁ τυραννικὸς ἀνὴρ σκέψασθαι, πῶς τε μεθίσταται ἐκ δημοκρατικοῦ, γενόμενός τε ποῖός τίς ἐστιν καὶ τίνα τρόπον ζῇ, ἄθλιον ἢ μακάριον.
 <span class='para-break'></span>λοιπὸς γὰρ οὖν ἔτι οὗτος, ἔφη.
@@ -5009,9 +5118,11 @@
     </section>
  
 
-<section class='tei-div'> 
+<section class='tei-div tei-book-div' id='book-10'>
+<h2 class='section-anchor-head'>Book 10</h2>
+ 
 <section class='tei-div'>     
-<p class='tei-p'><span class='said-l1'><span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=595a)'>{595a}</span>        
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης, rend=merge)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=595a)'>{595a}</span>        
 καὶ μήν, ἦν δʼ ἐγώ, πολλὰ μὲν καὶ ἄλλα περὶ αὐτῆς ἐννοῶ, ὡς παντὸς ἄρα μᾶλλον ὀρθῶς ᾠκίζομεν τὴν πόλιν, οὐχ ἥκιστα δὲ ἐνθυμηθεὶς περὶ ποιήσεως λέγω.
 <span class='para-break'></span>τὸ ποῖον; ἔφη.
 <span class='para-break'></span>τὸ μηδαμῇ παραδέχεσθαι αὐτῆς ὅση μιμητική· παντὸς γὰρ μᾶλλον οὐ παραδεκτέα νῦν καὶ ἐναργέστερον, ὡς ἐμοὶ δοκεῖ, φαίνεται, ἐπειδὴ χωρὶς ἕκαστα διῄρηται τὰ τῆς ψυχῆς  <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=595b)'>{595b}</span>  εἴδη.
@@ -5411,7 +5522,7 @@
   </main>
 
   <footer class="doc-footer">
-    <a href="index.html">← Back to Index (Plato’s Dialogues - Complete Works)</a>
+    <a href="index.html">← Back to Index (Plato’s Dialogues)</a>
     <span>
       <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
       ·
@@ -5447,6 +5558,52 @@
       const target = e.target.closest("[data-tip]");
       if (target) tipBox.classList.remove("visible");
     });
+
+    const toolbarEl = document.querySelector(".toolbar");
+    const secNavEl = document.getElementById("sectionNavBar");
+
+    function syncStickyMetrics() {
+      const tbH = toolbarEl ? Math.round(toolbarEl.getBoundingClientRect().height) : 0;
+      const snH = secNavEl ? Math.round(secNavEl.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--toolbar-h", tbH + "px");
+      document.documentElement.style.setProperty("--sticky-offset", (tbH + snH) + "px");
+    }
+
+    syncStickyMetrics();
+    window.addEventListener("resize", syncStickyMetrics);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(syncStickyMetrics);
+      if (toolbarEl) ro.observe(toolbarEl);
+      if (secNavEl) ro.observe(secNavEl);
+    }
+
+    if (secNavEl) {
+      const navBtns = Array.from(secNavEl.querySelectorAll(".sec-nav-btn[data-target]"));
+      const targets = navBtns
+        .map((btn) => ({ btn, el: document.getElementById(btn.getAttribute("data-target")) }))
+        .filter((item) => item.el);
+
+      function updateActiveSection() {
+        const tbH = toolbarEl ? toolbarEl.getBoundingClientRect().height : 0;
+        const snRect = secNavEl.getBoundingClientRect();
+        secNavEl.classList.toggle("is-stuck", snRect.top <= tbH + 1);
+
+        const threshold = tbH + snRect.height + 28;
+        let current = targets[0] || null;
+        for (const item of targets) {
+          if (item.el.getBoundingClientRect().top <= threshold) {
+            current = item;
+          } else {
+            break;
+          }
+        }
+        navBtns.forEach((b) => b.classList.toggle("active", Boolean(current && b === current.btn)));
+      }
+
+      updateActiveSection();
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+    }
   </script>
 </body>
 </html>

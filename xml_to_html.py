@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v7)
+GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v10)
 - 단일 XML 파일 또는 폴더 전체 일괄 변환 지원 (+ index.html 목차 생성)
 - Perseus div 경계 rend="merge" 자동 병합 및 첫머리 중복 para-break 제거
 - 1차/중첩 발화 따옴표 제거 (명도 대비 + 화자 표기 + 중첩 내·외부 inquit 정확 처리)
@@ -23,7 +23,7 @@ from pathlib import Path
 # ----------------------------------------------------------------------
 # 사이트 공통 메타데이터 & Perseus 출처 설정
 # ----------------------------------------------------------------------
-SITE_TITLE = "Plato’s Dialogues - Complete Works"
+SITE_TITLE = "Plato’s Dialogues"
 SITE_SUBTITLE_PREFIX = "TLG 0059 · Πλάτωνος Ἅπαντα"
 PERSEUS_SITE_URL = "https://www.perseus.tufts.edu/"
 PERSEUS_REPO_BASE = "https://github.com/PerseusDL/canonical-greekLit"
@@ -35,6 +35,13 @@ PERSEUS_FOLDER_PERMALINK = (
 )
 THIS_REPO_URL = "https://github.com/classicaholic/Plato-Dialogues/"
 PERSEUS_FILE_ID_RE = re.compile(r"^(tlg0059\.(tlg\d+)\.perseus-grc\d+)")
+
+# Apology (tlg002) 3개 변론 구분점 (스테파누스 절 번호 -> (anchor_id, 버튼 라벨, 본문 범위 표기))
+APOLOGY_SPEECH_MILESTONES: dict[str, tuple[str, str, str]] = {
+    "17a": ("speech-1", "Speech 1", "17a–35d"),
+    "35e": ("speech-2", "Speech 2", "35e–38b"),
+    "38c": ("speech-3", "Speech 3", "38c–42a"),
+}
 
 # 4열 목차 구성 (TLG 작품 번호 기준 고정 순서)
 # 각 항목: (tlg_id, 표시 영문명, 병기 영문명 또는 None)
@@ -655,6 +662,15 @@ class TEIHTMLConverter:
         self.doc_title: str = xml_path.stem
         self.doc_author: str = ""
 
+        # Book / Letter / Speech 빠른 이동 바 상태
+        self.section_nav_items: list[dict[str, str]] = []
+        self.used_anchor_ids: set[str] = set()
+        self.emitted_speech_ids: set[str] = set()
+        tlg_work_id, _, _ = parse_perseus_file_info(xml_path.name)
+        self.is_apology: bool = (
+            tlg_work_id == "tlg002" or "apology" in xml_path.stem.lower()
+        )
+
         # 감사/진단 통계
         self.dialogue_mode: str = "flat / dramatic"
         self.nested_said_count: int = 0
@@ -695,6 +711,12 @@ class TEIHTMLConverter:
                 prev_p = child
                 continue
             if tag != "div":
+                continue
+
+            div_subtype = child.attrib.get("subtype", "").strip().lower()
+            div_type = child.attrib.get("type", "").strip().lower()
+            if div_subtype in ("book", "letter") or div_type in ("book", "letter"):
+                prev_p = None
                 continue
 
             div_leading_ms: list[ET.Element] = []
@@ -1739,6 +1761,20 @@ class TEIHTMLConverter:
             "<span class='turn-break'></span>",
             html_str,
         )
+
+        # 5) Speech 구분 제목 바로 앞의 중복 화자 표기 및 para-break / turn-break 정리
+        html_str = re.sub(
+            r"(?:<span class='(?:para|turn)-break'></span>\s*)*"
+            r"<span class='speaker-top'[^>]*>\[[^\]]+\]</span>\s*"
+            r"(?=<span class='speech-anchor-head[\s'])",
+            "",
+            html_str,
+        )
+        html_str = re.sub(
+            r"(?:<span class='(?:para|turn)-break'></span>\s*)+(?=<span class='speech-anchor-head[\s'])",
+            "",
+            html_str,
+        )
         return html_str
 
     def _find_first(self, parent: ET.Element, path_names: list[str]) -> ET.Element | None:
@@ -1974,6 +2010,19 @@ class TEIHTMLConverter:
 
         return strip_inner_edge_spaces("".join(parts))
 
+    def _make_unique_anchor(self, base: str) -> str:
+        slug = re.sub(r"[^a-z0-9_-]+", "-", base.lower()).strip("-") or "sec"
+        cand = slug
+        idx = 2
+        while cand in self.used_anchor_ids:
+            cand = f"{slug}-{idx}"
+            idx += 1
+        self.used_anchor_ids.add(cand)
+        return cand
+
+    def _register_section_nav(self, anchor_id: str, label: str, tip: str = "") -> None:
+        self.section_nav_items.append({"id": anchor_id, "label": label, "tip": tip})
+
     def render_children(
         self,
         elem: ET.Element,
@@ -1981,6 +2030,7 @@ class TEIHTMLConverter:
         skip_label: bool = False,
         in_quote: bool = False,
         strip_leading_dash: bool = False,
+        skip_first_head: bool = False,
     ) -> str:
         parts: list[str] = []
         children = list(elem)
@@ -2005,6 +2055,17 @@ class TEIHTMLConverter:
             ctag = local_name(child.tag)
 
             if skip_label and ctag == "label":
+                if child.tail:
+                    peek = self._peek_sentence_across_milestones(children, i + 1) if said_depth == 1 else ""
+                    self._append_text_segment(
+                        parts, child.tail, said_depth=said_depth, peek_after=peek, in_quote=in_quote
+                    )
+                prev_text = child.tail or ""
+                i += 1
+                continue
+
+            if skip_first_head and ctag == "head":
+                skip_first_head = False
                 if child.tail:
                     peek = self._peek_sentence_across_milestones(children, i + 1) if said_depth == 1 else ""
                     self._append_text_segment(
@@ -2170,17 +2231,48 @@ class TEIHTMLConverter:
     ) -> str:
         tag = local_name(elem.tag)
 
-        # ---- 1) milestone: page 버림, section 등 n은 {n} ----
+        # ---- 1) milestone: page 버림, section 등 n은 {n} (+ Apology Speech 1/2/3 표기) ----
         if tag == "milestone":
             unit = elem.attrib.get("unit", "").strip().lower()
             if unit == "para":
                 return "<span class='para-break'></span>"
             n_val = elem.attrib.get("n", "").strip()
-            if unit == "page" or not n_val:
+            if unit in ("page", "speech") or not n_val:
                 return ""
+            if self.is_apology and not re.fullmatch(r"\d+[a-e](?:[-–]\d*[a-e])?", n_val.lower()):
+                return ""
+            if unit == "book":
+                anchor_id = self._make_unique_anchor(f"book-{n_val}")
+                label = f"Book {n_val}"
+                self._register_section_nav(anchor_id, label)
+                return f"<span class='speech-anchor-head' id='{esc(anchor_id)}'>{esc(label)}</span>"
             self.current_stephanus = n_val
             tip = f"milestone ({format_attrs(elem)})"
-            return f"<span class='milestone' data-tip='{esc(tip)}'>{{{esc(n_val)}}}</span> "
+            ms_html = f"<span class='milestone' data-tip='{esc(tip)}'>{{{esc(n_val)}}}</span> "
+            if self.is_apology:
+                sp_info = APOLOGY_SPEECH_MILESTONES.get(n_val.lower())
+                if sp_info and sp_info[0] not in self.emitted_speech_ids:
+                    sp_id, sp_label, sp_range = sp_info
+                    is_first_speech = not self.emitted_speech_ids
+                    self.emitted_speech_ids.add(sp_id)
+                    self.used_anchor_ids.add(sp_id)
+                    self._register_section_nav(sp_id, sp_label, tip=sp_range)
+
+                    speaker = self.active_speaker_by_depth.get(1) or "Σωκράτης"
+                    self.last_speaker_by_depth[1] = speaker
+                    self._reset_deeper_speakers(1)
+
+                    first_cls = " is-first" if is_first_speech else ""
+                    sp_head = (
+                        f"<span class='speech-anchor-head{first_cls}' id='{esc(sp_id)}'>"
+                        f"{esc(sp_label)}</span>"
+                    )
+                    spk_html = (
+                        f"<span class='speaker-top' data-tip='speaker ({esc(speaker)})'>"
+                        f"[{esc(speaker)}]</span> "
+                    )
+                    return sp_head + spk_html + ms_html
+            return ms_html
 
         # ---- 2) said: 따옴표 없이 화자 표기 + 명도 대비로 구분 ----
         if tag == "said":
@@ -2517,10 +2609,42 @@ class TEIHTMLConverter:
             return f"<p class='tei-p'>{inner}</p>\n"
 
         if tag == "head":
-            inner = self.render_children(elem, said_depth=said_depth, in_quote=in_quote)
-            return f"<h2 class='tei-head'>{inner}</h2>\n"
+            return ""
 
         if tag == "div":
+            div_subtype = elem.attrib.get("subtype", "").strip().lower()
+            div_type = elem.attrib.get("type", "").strip().lower()
+            n_val = elem.attrib.get("n", "").strip()
+
+            kind = ""
+            if div_subtype == "book" or div_type == "book":
+                kind = "book"
+            elif div_subtype == "letter" or div_type == "letter":
+                kind = "letter"
+
+            if kind and n_val:
+                prefix = "Book" if kind == "book" else "Letter"
+                label = f"{prefix} {n_val}"
+                anchor_id = self._make_unique_anchor(f"{kind}-{n_val}")
+                self._register_section_nav(anchor_id, label)
+
+                # 새 Book/Letter 시작 시 화자 표시 상태 초기화
+                self.last_speaker_by_depth.clear()
+                self.after_nested_said = False
+                self.pending_dash_after_nested = False
+                self.after_para_milestone = False
+                self.in_inferred_nested_turn = False
+                self._reset_last_text_state()
+
+                heading_html = f"<h2 class='section-anchor-head'>{esc(label)}</h2>\n"
+
+                inner = self.render_children(
+                    elem,
+                    said_depth=said_depth,
+                    in_quote=in_quote,
+                )
+                return f"<section class='tei-div tei-book-div' id='{esc(anchor_id)}'>\n{heading_html}{inner}</section>\n"
+
             inner = self.render_children(elem, said_depth=said_depth, in_quote=in_quote)
             return f"<section class='tei-div'>{inner}</section>\n"
 
@@ -2649,6 +2773,23 @@ class TEIHTMLConverter:
             f"(<a href=\"{esc(PERSEUS_SITE_URL)}\" target=\"_blank\" rel=\"noopener noreferrer\">{esc(PERSEUS_SITE_URL)}</a>)."
         )
 
+    def build_section_nav_html(self) -> str:
+        """Book / Letter / Speech 빠른 이동 바 HTML 생성 (해당 구분이 있는 문서에만 출력)."""
+        if not self.section_nav_items:
+            return ""
+        btns: list[str] = []
+        for item in self.section_nav_items:
+            tip_attr = f" data-tip='{esc(item['tip'])}'" if item.get("tip") else ""
+            btns.append(
+                f"<a class='sec-nav-btn' href='#{esc(item['id'])}' "
+                f"data-target='{esc(item['id'])}'{tip_attr}>{esc(item['label'])}</a>"
+            )
+        return (
+            "\n    <nav class='section-nav-bar' id='sectionNavBar' aria-label='Section navigation'>\n"
+            "      " + "\n      ".join(btns) + "\n"
+            "    </nav>"
+        )
+
     def convert(self, index_href: str = "index.html") -> str:
         doc_title, header_html = self.extract_header()
         body_el = self._find_first(self.root, ["text", "body"])
@@ -2660,9 +2801,24 @@ class TEIHTMLConverter:
             initial_depth = 1
             self.active_speaker_by_depth[1] = self.unframed_narrator
 
+        if "Ἀπολογία" in doc_title:
+            self.is_apology = True
+
         body_html = self.render_children(body_el, said_depth=initial_depth)
         body_html = self._align_turn_breaks(body_html)
+
+        # Apology에 17a milestone이 없는 예외 XML 대비: Speech 1을 본문 선두에 보완
+        if self.is_apology and "speech-1" not in self.emitted_speech_ids and self.emitted_speech_ids:
+            self.emitted_speech_ids.add("speech-1")
+            self.section_nav_items.insert(0, {"id": "speech-1", "label": "Speech 1", "tip": "17a–35d"})
+            body_html = (
+                "<span class='speech-anchor-head is-first' id='speech-1'>Speech 1</span>"
+                "<span class='speaker-top' data-tip='speaker (Σωκράτης)'>[Σωκράτης]</span> "
+                + body_html
+            )
+
         footnotes_html = self.build_footnotes_html()
+        section_nav_html = self.build_section_nav_html()
 
         tlg_id, canonical_xml, perseus_url = self.get_perseus_source_info()
         citation_html = self.build_perseus_citation_html()
@@ -2681,6 +2837,7 @@ class TEIHTMLConverter:
             .replace("__PERSEUS_SITE_URL__", esc(PERSEUS_SITE_URL))
             .replace("__THIS_REPO_URL__", esc(THIS_REPO_URL))
             .replace("__HEADER__", header_html)
+            .replace("__SECTION_NAV__", section_nav_html)
             .replace("__BODY__", body_html)
             .replace("__FOOTNOTES__", footnotes_html)
         )
@@ -2813,7 +2970,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .toolbar {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 60;
     margin-top: 1rem;
     background: rgba(250, 249, 246, 0.96);
     backdrop-filter: blur(6px);
@@ -2854,7 +3011,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .toolbar .title-mini {
     font-family: "Noto Serif", Georgia, serif;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
     margin-right: auto;
     color: var(--text);
   }
@@ -2915,6 +3074,81 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .legend-cit {
     border-left: 3px solid #9ca3af;
     padding-left: 6px;
+  }
+
+  /* 범례와 본문 사이의 섹션(Book / Speech / Letter) 빠른 이동 바 — 스크롤 시 상단 툴바 바로 아래 고정 */
+  .section-nav-bar {
+    position: sticky;
+    top: calc(var(--toolbar-h, 46px) - 1px);
+    z-index: 40;
+    margin: 0 -44px 22px;
+    padding: 9px 44px;
+    background: rgba(250, 249, 245, 0.97);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    transition: box-shadow 0.15s ease;
+  }
+  .section-nav-bar.is-stuck {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  }
+  .sec-nav-btn {
+    display: inline-block;
+    padding: 3px 8.5px;
+    border: 1px solid #d2cdc2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .sec-nav-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sec-nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* 본문 내 Book / Letter / Speech 구분 제목 */
+  .tei-book-div {
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .section-anchor-head,
+  .speech-anchor-head {
+    display: block;
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.28em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent);
+    margin: 1.8em 0 0.75em;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--border);
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .tei-book-div:first-of-type > .section-anchor-head,
+  .speech-anchor-head.is-first {
+    margin-top: 0.35em;
+  }
+  .speech-range {
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 0.45em;
   }
 
   /* 본문 기본 요소 */
@@ -3175,12 +3409,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   @media (max-width: 680px) {
     .site-header-wrap { padding: 1.25rem 1rem 0; }
     .site-header h1 { font-size: 1.55rem; }
+    .toolbar .title-mini { font-size: 1.08rem; }
     .container { margin: 14px 10px 44px; padding: 20px 18px; }
+    .section-nav-bar { margin: 0 -18px 18px; padding: 8px 18px; }
     .source-label { min-width: auto; }
   }
 
   @media print {
-    .toolbar, #floating-tip { display: none !important; }
+    .toolbar, .section-nav-bar, #floating-tip { display: none !important; }
     .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; }
   }
 </style>
@@ -3272,7 +3508,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <span><span class="tei-unclear">unclear</span> 판독 불확실</span>
         </div>
       </div>
-    </details>
+    </details>__SECTION_NAV__
 
     <article class="document-body">
       __BODY__
@@ -3318,6 +3554,52 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const target = e.target.closest("[data-tip]");
       if (target) tipBox.classList.remove("visible");
     });
+
+    const toolbarEl = document.querySelector(".toolbar");
+    const secNavEl = document.getElementById("sectionNavBar");
+
+    function syncStickyMetrics() {
+      const tbH = toolbarEl ? Math.round(toolbarEl.getBoundingClientRect().height) : 0;
+      const snH = secNavEl ? Math.round(secNavEl.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--toolbar-h", tbH + "px");
+      document.documentElement.style.setProperty("--sticky-offset", (tbH + snH) + "px");
+    }
+
+    syncStickyMetrics();
+    window.addEventListener("resize", syncStickyMetrics);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(syncStickyMetrics);
+      if (toolbarEl) ro.observe(toolbarEl);
+      if (secNavEl) ro.observe(secNavEl);
+    }
+
+    if (secNavEl) {
+      const navBtns = Array.from(secNavEl.querySelectorAll(".sec-nav-btn[data-target]"));
+      const targets = navBtns
+        .map((btn) => ({ btn, el: document.getElementById(btn.getAttribute("data-target")) }))
+        .filter((item) => item.el);
+
+      function updateActiveSection() {
+        const tbH = toolbarEl ? toolbarEl.getBoundingClientRect().height : 0;
+        const snRect = secNavEl.getBoundingClientRect();
+        secNavEl.classList.toggle("is-stuck", snRect.top <= tbH + 1);
+
+        const threshold = tbH + snRect.height + 28;
+        let current = targets[0] || null;
+        for (const item of targets) {
+          if (item.el.getBoundingClientRect().top <= threshold) {
+            current = item;
+          } else {
+            break;
+          }
+        }
+        navBtns.forEach((b) => b.classList.toggle("active", Boolean(current && b === current.btn)));
+      }
+
+      updateActiveSection();
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+    }
   </script>
 </body>
 </html>
