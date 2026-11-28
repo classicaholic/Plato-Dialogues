@@ -30,5 +30,5 @@ All 36 TEI XML files under `xml/` were first committed verbatim from the Perseus
 Plato-Dialogues/
 ├── index.html             # 4-column chronological index & search interface
 ├── tlg0059.*.html         # Formatted Ancient Greek HTML reading editions (36 works)
-├── xml/                   # Source TEI XML files (Perseus import + Charmides revision)
+├── tlg0059/               # Source TEI XML files (Perseus import + Charmides revision)
 └── README.md
