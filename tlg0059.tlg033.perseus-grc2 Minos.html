@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Μίνως — Plato’s Dialogues</title>
+<title>Μίνως — Plato’s Dialogues - Complete Works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -164,12 +164,40 @@
     color: #fff;
     border-color: var(--accent);
   }
+  .toolbar-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .toolbar-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    flex-shrink: 0;
+  }
+  .toolbar-home:hover {
+    background: var(--accent-soft);
+    color: #1a3350;
+  }
+  .toolbar-crumb-sep {
+    color: #9aa1a9;
+    font-size: 0.95rem;
+    font-weight: 500;
+    user-select: none;
+    flex-shrink: 0;
+  }
   .toolbar .title-mini {
     font-family: "Noto Serif", Georgia, serif;
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.3;
-    margin-right: auto;
     color: var(--text);
   }
 
@@ -340,6 +368,55 @@
     border-radius: 4px;
     margin-right: 3px;
     vertical-align: 1px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 18px);
+  }
+  .milestone.milestone-target {
+    background: #dbeafe;
+    color: #1d4ed8;
+    box-shadow: 0 0 0 2px #93c5fd;
+  }
+
+  /* index.html 본문 검색에서 이동했을 때 하이라이트 & 미니 탐색 바 */
+  mark.search-hit {
+    background: #fef08a;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 28px);
+  }
+  mark.search-hit.current-hit {
+    background: #facc15;
+    box-shadow: 0 0 0 2px rgba(202, 138, 4, 0.45);
+  }
+  .search-jump-bar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: rgba(31, 35, 40, 0.94);
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .search-jump-bar button {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 5px;
+    padding: 2px 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .search-jump-bar button:hover {
+    background: rgba(255, 255, 255, 0.24);
   }
 
   /* 1차 발화·서술: 검정 / 중첩 화자 (): #767676 / 중첩 발화 본문: 밝은 회색(#858585) */
@@ -571,7 +648,7 @@
   }
 
   @media print {
-    .toolbar, .section-nav-bar, #floating-tip { display: none !important; }
+    .toolbar, .section-nav-bar, .search-jump-bar, #floating-tip { display: none !important; }
     .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; }
   }
 </style>
@@ -581,7 +658,7 @@
     <header class="site-header">
       <div class="header-top">
         <div>
-          <h1><a href="index.html">Plato’s Dialogues</a></h1>
+          <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
           <p class="subtitle">
             <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
             <span class="crumb-sep">&gt;</span>
@@ -609,7 +686,16 @@
 
   <div class="toolbar">
     <div class="toolbar-inner">
-      <span class="title-mini">Μίνως</span>
+      <div class="toolbar-title-group">
+        <a class="toolbar-home" href="index.html" title="Index (목록으로)" aria-label="목록으로 돌아가기">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </a>
+        <span class="toolbar-crumb-sep" aria-hidden="true">&gt;</span>
+        <span class="title-mini">Μίνως</span>
+      </div>
       <button type="button" onclick="toggleMode('clean-mode', this)">순수 읽기 / Clean</button>
       <button type="button" onclick="toggleMode('hide-inferred', this)">추정 화자 숨김 / Hide inferred</button>
       <button type="button" onclick="toggleMode('hide-del', this)">삭제 숨김 / Hide del</button>
@@ -617,7 +703,7 @@
   </div>
 
   <main class="container">
-    <details class='header-card' open><summary>Header Metadata (teiHeader)</summary><table class='meta-table'><tr><th>Title</th><td>Μίνως</td></tr><tr><th>Author</th><td>Plato</td></tr><tr><th>Editor</th><td>John Burnet</td></tr><tr><th>Sponsor</th><td>Perseus Project, Tufts University</td></tr><tr><th>Principal</th><td>Gregory Crane</td></tr><tr><th>Funder</th><td>The Annenberg CPB/Project</td></tr><tr><th>Responsibility</th><td><div class='meta-line'><strong>Prepared under the supervision of:</strong> Lisa Cerrato, William Merrill, Elli Mylonas, David Smith</div></td></tr><tr><th>Publication</th><td><div class='meta-line'><strong>Publisher:</strong> Trustees of Tufts University</div><div class='meta-line'><strong>Authority:</strong> Perseus Project</div><div class='meta-line'><strong>Place:</strong> Medford, MA</div><div class='meta-line'><strong>Date:</strong> 1996</div><div class='meta-line'><strong>Availability:</strong> Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license. Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</div></td></tr><tr><th>Source</th><td><div class='meta-line'>Plato Platonis Opera John Burnet Oxford Clarendon Press 1915 5.1 Internet Archive</div></td></tr><tr><th>Language</th><td>Greek (grc), English (eng)</td></tr><tr><th>Dialogue Mode</th><td>flat / dramatic</td></tr><tr><th>File</th><td>tlg0059.tlg033.perseus-grc2 Minos.xml</td></tr></table><details class='rev-details'><summary>Revision History (5)</summary><ul><li><strong>2026-11-29 (ALEXANDREIA Press)</strong> Edited and converted TEI XML to HTML.</li><li><strong>2026-08-26 (Charles Pletcher)</strong> Add citeStructure refsDecl</li><li><strong>2017-08-23 (Lisa Cerrato)</strong> EpiDoc and CTS conversion.</li><li><strong>2014-07-01 (Stella Dee)</strong> split composite text and converted to unicode</li><li><strong>1992-07-01 (WPM)</strong> Tagged in conformance with Prose.e dtd.</li></ul></details></details>
+    <details class='header-card' open><summary>Header Metadata (teiHeader)</summary><table class='meta-table'><tr><th>Title</th><td>Μίνως</td></tr><tr><th>Author</th><td>Plato</td></tr><tr><th>Editor</th><td>John Burnet</td></tr><tr><th>Sponsor</th><td>Perseus Project, Tufts University</td></tr><tr><th>Principal</th><td>Gregory Crane</td></tr><tr><th>Funder</th><td>The Annenberg CPB/Project</td></tr><tr><th>Responsibility</th><td><div class='meta-line'><strong>Prepared under the supervision of:</strong> Lisa Cerrato, William Merrill, Elli Mylonas, David Smith</div></td></tr><tr><th>Publication</th><td><div class='meta-line'><strong>Publisher:</strong> Trustees of Tufts University</div><div class='meta-line'><strong>Authority:</strong> Perseus Project</div><div class='meta-line'><strong>Place:</strong> Medford, MA</div><div class='meta-line'><strong>Date:</strong> 1996</div><div class='meta-line'><strong>Availability:</strong> Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license. Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</div></td></tr><tr><th>Source</th><td><div class='meta-line'>Plato Platonis Opera, John Burnet, Oxford, Clarendon Press (1915) Volume 5.1</div></td></tr><tr><th>Language</th><td>Greek</td></tr><tr><th>Participants</th><td>Σωκράτης, Ἑταῖρος</td></tr><tr><th>File</th><td>tlg0059.tlg033.perseus-grc2 Minos.xml</td></tr></table><details class='rev-details'><summary>Revision History (5)</summary><ul><li><strong>2026-11-29 (ALEXANDREIA Press)</strong> Edited and converted TEI XML to HTML.</li><li><strong>2026-08-26 (Charles Pletcher)</strong> Add citeStructure refsDecl</li><li><strong>2017-08-23 (Lisa Cerrato)</strong> EpiDoc and CTS conversion.</li><li><strong>2014-07-01 (Stella Dee)</strong> split composite text and converted to unicode</li><li><strong>1992-07-01 (WPM)</strong> Tagged in conformance with Prose.e dtd.</li></ul></details></details>
 
     <details class="legend-card">
       <summary>Legend / 범례 (Hover for TEI attributes / 마우스를 올리면 상세 속성이 표시됩니다)</summary>
@@ -670,19 +756,19 @@
             <section class='tei-div'>
 
 <section class='tei-div'>
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=313a)'>{313a}</span>  ὁ νόμος ἡμῖν τί ἐστιν;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' id='sec-313a' data-tip='milestone (unit=section, resp=Stephanus, n=313a)'>{313a}</span>  ὁ νόμος ἡμῖν τί ἐστιν;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ὁποῖον καὶ ἐρωτᾷς τῶν νόμων;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί δʼ; ἔστιν ὅτι διαφέρει νόμος νόμου κατʼ αὐτὸ τοῦτο, κατὰ τὸ νόμος εἶναι; σκόπει γὰρ δὴ ὃ τυγχάνω ἐρωτῶν σε. ἐρωτῶ γάρ, ὥσπερ εἰ ἀνηρόμην τί ἐστιν χρυσός, εἴ με ὡσαύτως ἀνήρου ὁποῖον καὶ λέγω χρυσόν, οἴομαί σε οὐκ ἂν ὀρθῶς ἐρέσθαι. οὐδὲν γάρ που διαφέρει οὔτε χρυσὸς <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=313b)'>{313b}</span>  χρυσοῦ οὔτε λίθος λίθου κατά γε τὸ λίθος εἶναι καὶ κατὰ τὸ χρυσός· οὕτω δὲ οὐδὲ νόμος που νόμου οὐδὲν διαφέρει, ἀλλὰ πάντες εἰσὶν ταὐτόν. νόμος γὰρ ἕκαστος αὐτῶν ἐστιν ὁμοίως, οὐχ ὁ μὲν μᾶλλον, ὁ δʼ ἧττον· τοῦτο δὴ αὐτὸ ἐρωτῶ, τὸ πᾶν τί ἐστιν νόμος. εἰ οὖν σοι πρόχειρον, εἰπέ.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί δʼ; ἔστιν ὅτι διαφέρει νόμος νόμου κατʼ αὐτὸ τοῦτο, κατὰ τὸ νόμος εἶναι; σκόπει γὰρ δὴ ὃ τυγχάνω ἐρωτῶν σε. ἐρωτῶ γάρ, ὥσπερ εἰ ἀνηρόμην τί ἐστιν χρυσός, εἴ με ὡσαύτως ἀνήρου ὁποῖον καὶ λέγω χρυσόν, οἴομαί σε οὐκ ἂν ὀρθῶς ἐρέσθαι. οὐδὲν γάρ που διαφέρει οὔτε χρυσὸς <span class='milestone' id='sec-313b' data-tip='milestone (unit=section, resp=Stephanus, n=313b)'>{313b}</span>  χρυσοῦ οὔτε λίθος λίθου κατά γε τὸ λίθος εἶναι καὶ κατὰ τὸ χρυσός· οὕτω δὲ οὐδὲ νόμος που νόμου οὐδὲν διαφέρει, ἀλλὰ πάντες εἰσὶν ταὐτόν. νόμος γὰρ ἕκαστος αὐτῶν ἐστιν ὁμοίως, οὐχ ὁ μὲν μᾶλλον, ὁ δʼ ἧττον· τοῦτο δὴ αὐτὸ ἐρωτῶ, τὸ πᾶν τί ἐστιν νόμος. εἰ οὖν σοι πρόχειρον, εἰπέ.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> τί οὖν ἄλλο νόμος εἴη ἄν, ὦ Σώκρατες, ἀλλʼ ἢ τὰ νομιζόμενα;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἦ καὶ λόγος σοι δοκεῖ εἶναι τὰ λεγόμενα, ἢ ὄψις τὰ ὁρώμενα, ἢ ἀκοὴ τὰ ἀκουόμενα; ἢ ἄλλο μὲν λόγος, ἄλλο <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=313c)'>{313c}</span>  δὲ τὰ λεγόμενα· καὶ ἄλλο μὲν ὄψις, ἄλλο δὲ τὰ ὁρώμενα· καὶ ἄλλο μὲν ἀκοή, ἄλλο δὲ τὰ ἀκουόμενα, καὶ ἄλλο δὴ νόμος, ἄλλο δὲ τὰ νομιζόμενα; οὕτως ἢ πῶς σοι δοκεῖ;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἦ καὶ λόγος σοι δοκεῖ εἶναι τὰ λεγόμενα, ἢ ὄψις τὰ ὁρώμενα, ἢ ἀκοὴ τὰ ἀκουόμενα; ἢ ἄλλο μὲν λόγος, ἄλλο <span class='milestone' id='sec-313c' data-tip='milestone (unit=section, resp=Stephanus, n=313c)'>{313c}</span>  δὲ τὰ λεγόμενα· καὶ ἄλλο μὲν ὄψις, ἄλλο δὲ τὰ ὁρώμενα· καὶ ἄλλο μὲν ἀκοή, ἄλλο δὲ τὰ ἀκουόμενα, καὶ ἄλλο δὴ νόμος, ἄλλο δὲ τὰ νομιζόμενα; οὕτως ἢ πῶς σοι δοκεῖ;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἄλλο μοι νῦν ἐφάνη.</span></p>
@@ -696,7 +782,7 @@
 
 
 <section class='tei-div'>
-    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί δῆτʼ ἂν εἴη νόμος; ἐπισκεψώμεθʼ αὐτὸ ὧδε. εἴ τις ἡμᾶς τὰ νυνδὴ λεγόμενα ἀνήρετο, <span class='tei-q'>«ἐπειδὴ ὄψει φατὲ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=314a)'>{314a}</span>  τὰ ὁρώμενα ὁρᾶσθαι, τίνι ὄντι τῇ ὄψει ὁρᾶται;»</span> ἀπεκρινάμεθʼ ἂν αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὀφθαλμῶν δηλούσῃ τὰ πράγματα· εἰ δʼ αὖ ἤρετο ἡμᾶς, <span class='tei-q'>«τί δέ; ἐπειδὴ ἀκοῇ τὰ ἀκουόμενα ἀκούεται, τίνι ὄντι τῇ ἀκοῇ;»</span> ἀπεκρινάμεθʼ ἂν αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὤτων δηλούσῃ ἡμῖν τὰς φωνάς. οὕτω τοίνυν καὶ εἰ ἀνέροιτο ἡμᾶς, <span class='tei-q'>«ἐπειδὴ νόμῳ τὰ νομιζόμενα νομίζεται, τίνι ὄντι τῷ νόμῳ νομίζεται; <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=314b)'>{314b}</span>  πότερον αἰσθήσει τινὶ ἢ δηλώσει, ὥσπερ τὰ μανθανόμενα μανθάνεται δηλούσῃ τῇ ἐπιστήμῃ, ἢ εὑρέσει τινί, ὥσπερ τὰ εὑρισκόμενα εὑρίσκεται, οἷον τὰ μὲν ὑγιεινὰ καὶ νοσώδη ἰατρικῇ, ἃ δὲ οἱ θεοὶ διανοοῦνται, ὥς φασιν οἱ μάντεις, μαντικῇ; ἡ γάρ που τέχνη ἡμῖν εὕρεσίς ἐστιν τῶν πραγμάτων· ἦ γάρ;»</span></span></p>
+    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί δῆτʼ ἂν εἴη νόμος; ἐπισκεψώμεθʼ αὐτὸ ὧδε. εἴ τις ἡμᾶς τὰ νυνδὴ λεγόμενα ἀνήρετο, <span class='tei-q'>«ἐπειδὴ ὄψει φατὲ <span class='milestone' id='sec-314a' data-tip='milestone (unit=section, resp=Stephanus, n=314a)'>{314a}</span>  τὰ ὁρώμενα ὁρᾶσθαι, τίνι ὄντι τῇ ὄψει ὁρᾶται;»</span> ἀπεκρινάμεθʼ ἂν αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὀφθαλμῶν δηλούσῃ τὰ πράγματα· εἰ δʼ αὖ ἤρετο ἡμᾶς, <span class='tei-q'>«τί δέ; ἐπειδὴ ἀκοῇ τὰ ἀκουόμενα ἀκούεται, τίνι ὄντι τῇ ἀκοῇ;»</span> ἀπεκρινάμεθʼ ἂν αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὤτων δηλούσῃ ἡμῖν τὰς φωνάς. οὕτω τοίνυν καὶ εἰ ἀνέροιτο ἡμᾶς, <span class='tei-q'>«ἐπειδὴ νόμῳ τὰ νομιζόμενα νομίζεται, τίνι ὄντι τῷ νόμῳ νομίζεται; <span class='milestone' id='sec-314b' data-tip='milestone (unit=section, resp=Stephanus, n=314b)'>{314b}</span>  πότερον αἰσθήσει τινὶ ἢ δηλώσει, ὥσπερ τὰ μανθανόμενα μανθάνεται δηλούσῃ τῇ ἐπιστήμῃ, ἢ εὑρέσει τινί, ὥσπερ τὰ εὑρισκόμενα εὑρίσκεται, οἷον τὰ μὲν ὑγιεινὰ καὶ νοσώδη ἰατρικῇ, ἃ δὲ οἱ θεοὶ διανοοῦνται, ὥς φασιν οἱ μάντεις, μαντικῇ; ἡ γάρ που τέχνη ἡμῖν εὕρεσίς ἐστιν τῶν πραγμάτων· ἦ γάρ;»</span></span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πάνυ γε.</span></p>
@@ -705,7 +791,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί οὖν ἂν τούτων ὑπολάβοιμεν μάλιστα τὸν νόμον εἶναι;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> τὰ δόγματα ταῦτα καὶ ψηφίσματα, ἔμοιγε δοκεῖ. τί γὰρ ἂν ἄλλο τις φαίη νόμον εἶναι; ὥστε κινδυνεύει, ὃ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=314c)'>{314c}</span>  σὺ ἐρωτᾷς, τὸ ὅλον τοῦτο, νόμος, δόγμα πόλεως εἶναι.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> τὰ δόγματα ταῦτα καὶ ψηφίσματα, ἔμοιγε δοκεῖ. τί γὰρ ἂν ἄλλο τις φαίη νόμον εἶναι; ὥστε κινδυνεύει, ὃ <span class='milestone' id='sec-314c' data-tip='milestone (unit=section, resp=Stephanus, n=314c)'>{314c}</span>  σὺ ἐρωτᾷς, τὸ ὅλον τοῦτο, νόμος, δόγμα πόλεως εἶναι.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> δόξαν, ὡς ἔοικε, λέγεις πολιτικὴν τὸν νόμον.</span></p>
@@ -738,7 +824,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=314d)'>{314d}</span>  ἄνομοι ἀνομίᾳ ἄνομοι;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ <span class='milestone' id='sec-314d' data-tip='milestone (unit=section, resp=Stephanus, n=314d)'>{314d}</span>  ἄνομοι ἀνομίᾳ ἄνομοι;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
@@ -780,7 +866,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πῶς δʼ οὔ;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν δόγμα ἔφαμεν εἶναι πόλεως τὸν νόμον; <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=314e)'>{314e}</span></span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν δόγμα ἔφαμεν εἶναι πόλεως τὸν νόμον; <span class='milestone' id='sec-314e' data-tip='milestone (unit=section, resp=Stephanus, n=314e)'>{314e}</span></span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔφαμεν γάρ.</span></p>
@@ -821,7 +907,7 @@
 
                 
 <section class='tei-div'>
- <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=315a)'>{315a}</span>  ναί.</span></p>
+ <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' id='sec-315a' data-tip='milestone (unit=section, resp=Stephanus, n=315a)'>{315a}</span>  ναί.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν ἡ ἀληθὴς δόξα τοῦ ὄντος ἐστὶν ἐξεύρεσις;</span></p>
@@ -836,13 +922,13 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πῶς οὖν, ὦ Σώκρατες, εἰ ὁ νόμος ἐστὶν τοῦ ὄντος ἐξεύρεσις, οὐκ ἀεὶ τοῖς αὐτοῖς νόμοις χρώμεθα περὶ τῶν αὐτῶν, εἰ τὰ ὄντα γε ἡμῖν ἐξηύρηται;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> βούλεται μὲν οὐδὲν ἧττον ὁ νόμος εἶναι τοῦ ὄντος ἐξεύρεσις· οἱ δʼ ἄρα μὴ τοῖς αὐτοῖς ἀεὶ νόμοις χρώμενοι <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=315b)'>{315b}</span>  ἄνθρωποι, ὡς δοκοῦμεν, οὐκ ἀεὶ δύνανται ἐξευρίσκειν ὃ βούλεται ὁ νόμος, τὸ ὄν. ἐπεὶ φέρε ἴδωμεν ἐὰν ἄρα ἡμῖν ἐνθένδε κατάδηλον γένηται εἴτε τοῖς αὐτοῖς ἀεὶ νόμοις χρώμεθα ἢ ἄλλοτε ἄλλοις, καὶ εἰ ἅπαντες τοῖς αὐτοῖς ἢ ἄλλοι ἄλλοις.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> βούλεται μὲν οὐδὲν ἧττον ὁ νόμος εἶναι τοῦ ὄντος ἐξεύρεσις· οἱ δʼ ἄρα μὴ τοῖς αὐτοῖς ἀεὶ νόμοις χρώμενοι <span class='milestone' id='sec-315b' data-tip='milestone (unit=section, resp=Stephanus, n=315b)'>{315b}</span>  ἄνθρωποι, ὡς δοκοῦμεν, οὐκ ἀεὶ δύνανται ἐξευρίσκειν ὃ βούλεται ὁ νόμος, τὸ ὄν. ἐπεὶ φέρε ἴδωμεν ἐὰν ἄρα ἡμῖν ἐνθένδε κατάδηλον γένηται εἴτε τοῖς αὐτοῖς ἀεὶ νόμοις χρώμεθα ἢ ἄλλοτε ἄλλοις, καὶ εἰ ἅπαντες τοῖς αὐτοῖς ἢ ἄλλοι ἄλλοις.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀλλὰ τοῦτό γε, ὦ Σώκρατες, οὐ χαλεπὸν γνῶναι, ὅτι οὔτε οἱ αὐτοὶ ἀεὶ τοῖς αὐτοῖς νόμοις χρῶνται ἄλλοι τε ἄλλοις. ἐπεὶ αὐτίκα ἡμῖν μὲν οὐ νόμος ἐστὶν ἀνθρώπους θύειν ἀλλʼ ἀνόσιον, Καρχηδόνιοι δὲ θύουσιν ὡς ὅσιον ὂν <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=315c)'>{315c}</span>  καὶ νόμιμον αὐτοῖς, καὶ ταῦτα ἔνιοι αὐτῶν καὶ τοὺς αὑτῶν ὑεῖς τῷ Κρόνῳ, ὡς ἴσως καὶ σὺ ἀκήκοας. καὶ μὴ ὅτι βάρβαροι ἄνθρωποι ἡμῶν ἄλλοις νόμοις χρῶνται, ἀλλὰ καὶ οἱ ἐν τῇ Λυκαίᾳ οὗτοι καὶ οἱ τοῦ Ἀθάμαντος ἔκγονοι οἵας θυσίας θύουσιν Ἕλληνες ὄντες. ὥσπερ καὶ ἡμᾶς αὐτοὺς οἶσθά που καὶ αὐτὸς ἀκούων οἵοις νόμοις ἐχρώμεθα πρὸ τοῦ περὶ τοὺς ἀποθανόντας, ἱερεῖά τε προσφάττοντες πρὸ τῆς ἐκφορᾶς τοῦ νεκροῦ καὶ ἐγχυτιστρίας μεταπεμπόμενοι· οἱ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=315d)'>{315d}</span>  δʼ αὖ ἐκείνων ἔτι πρότεροι αὐτοῦ καὶ ἔθαπτον ἐν τῇ οἰκίᾳ τοὺς ἀποθανόντας· ἡμεῖς δὲ τούτων οὐδὲν ποιοῦμεν. μυρία δʼ ἄν τις ἔχοι τοιαῦτα εἰπεῖν· πολλὴ γὰρ εὐρυχωρία τῆς ἀποδείξεως ὡς οὔτε ἡμεῖς ἡμῖν αὐτοῖς ἀεὶ κατὰ ταὐτὰ νομίζομεν οὔτε ἀλλήλοις οἱ ἄνθρωποι.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀλλὰ τοῦτό γε, ὦ Σώκρατες, οὐ χαλεπὸν γνῶναι, ὅτι οὔτε οἱ αὐτοὶ ἀεὶ τοῖς αὐτοῖς νόμοις χρῶνται ἄλλοι τε ἄλλοις. ἐπεὶ αὐτίκα ἡμῖν μὲν οὐ νόμος ἐστὶν ἀνθρώπους θύειν ἀλλʼ ἀνόσιον, Καρχηδόνιοι δὲ θύουσιν ὡς ὅσιον ὂν <span class='milestone' id='sec-315c' data-tip='milestone (unit=section, resp=Stephanus, n=315c)'>{315c}</span>  καὶ νόμιμον αὐτοῖς, καὶ ταῦτα ἔνιοι αὐτῶν καὶ τοὺς αὑτῶν ὑεῖς τῷ Κρόνῳ, ὡς ἴσως καὶ σὺ ἀκήκοας. καὶ μὴ ὅτι βάρβαροι ἄνθρωποι ἡμῶν ἄλλοις νόμοις χρῶνται, ἀλλὰ καὶ οἱ ἐν τῇ Λυκαίᾳ οὗτοι καὶ οἱ τοῦ Ἀθάμαντος ἔκγονοι οἵας θυσίας θύουσιν Ἕλληνες ὄντες. ὥσπερ καὶ ἡμᾶς αὐτοὺς οἶσθά που καὶ αὐτὸς ἀκούων οἵοις νόμοις ἐχρώμεθα πρὸ τοῦ περὶ τοὺς ἀποθανόντας, ἱερεῖά τε προσφάττοντες πρὸ τῆς ἐκφορᾶς τοῦ νεκροῦ καὶ ἐγχυτιστρίας μεταπεμπόμενοι· οἱ <span class='milestone' id='sec-315d' data-tip='milestone (unit=section, resp=Stephanus, n=315d)'>{315d}</span>  δʼ αὖ ἐκείνων ἔτι πρότεροι αὐτοῦ καὶ ἔθαπτον ἐν τῇ οἰκίᾳ τοὺς ἀποθανόντας· ἡμεῖς δὲ τούτων οὐδὲν ποιοῦμεν. μυρία δʼ ἄν τις ἔχοι τοιαῦτα εἰπεῖν· πολλὴ γὰρ εὐρυχωρία τῆς ἀποδείξεως ὡς οὔτε ἡμεῖς ἡμῖν αὐτοῖς ἀεὶ κατὰ ταὐτὰ νομίζομεν οὔτε ἀλλήλοις οἱ ἄνθρωποι.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐδέν τοι θαυμαστόν ἐστιν, ὦ βέλτιστε, εἰ σὺ μὲν ὀρθῶς λέγεις, ἐμὲ δὲ τοῦτο λέληθεν. ἀλλʼ ἕως ἂν σύ τε κατὰ σαυτὸν λέγῃς ἅ σοι δοκεῖ μακρῷ λόγῳ καὶ πάλιν ἐγώ, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=315e)'>{315e}</span>  οὐδὲν μή ποτε συμβῶμεν, ὡς ἐγὼ οἶμαι· ἐὰν δὲ κοινὸν τεθῇ τὸ σκέμμα, τάχʼ ἂν ὁμολογήσαιμεν. εἰ μὲν οὖν βούλει, πυνθανόμενός τι παρʼ ἐμοῦ κοινῇ μετʼ ἐμοῦ σκόπει· εἰ δʼ αὖ βούλει, ἀποκρινόμενος.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐδέν τοι θαυμαστόν ἐστιν, ὦ βέλτιστε, εἰ σὺ μὲν ὀρθῶς λέγεις, ἐμὲ δὲ τοῦτο λέληθεν. ἀλλʼ ἕως ἂν σύ τε κατὰ σαυτὸν λέγῃς ἅ σοι δοκεῖ μακρῷ λόγῳ καὶ πάλιν ἐγώ, <span class='milestone' id='sec-315e' data-tip='milestone (unit=section, resp=Stephanus, n=315e)'>{315e}</span>  οὐδὲν μή ποτε συμβῶμεν, ὡς ἐγὼ οἶμαι· ἐὰν δὲ κοινὸν τεθῇ τὸ σκέμμα, τάχʼ ἂν ὁμολογήσαιμεν. εἰ μὲν οὖν βούλει, πυνθανόμενός τι παρʼ ἐμοῦ κοινῇ μετʼ ἐμοῦ σκόπει· εἰ δʼ αὖ βούλει, ἀποκρινόμενος.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀλλʼ ἐθέλω, ὦ Σώκρατες, ἀποκρίνεσθαι ὅτι ἂν βούλῃ.</span></p>
@@ -853,7 +939,7 @@
 
 
 <section class='tei-div'>
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἐγὼ μὲν τά τε δίκαια δίκαια καὶ τὰ ἄδικα <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=316a)'>{316a}</span>  ἄδικα.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἐγὼ μὲν τά τε δίκαια δίκαια καὶ τὰ ἄδικα <span class='milestone' id='sec-316a' data-tip='milestone (unit=section, resp=Stephanus, n=316a)'>{316a}</span>  ἄδικα.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ παρὰ πᾶσιν οὕτως ὡς ἐνθάδε νομίζεται;</span></p>
@@ -886,7 +972,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τὰ μὲν καλά, ὡς ἔοικε, πανταχοῦ νομίζεται <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=316b)'>{316b}</span>  καλὰ καὶ τὰ αἰσχρὰ αἰσχρά, ἀλλʼ οὐ τὰ αἰσχρὰ καλὰ οὐδὲ τὰ καλὰ αἰσχρά.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τὰ μὲν καλά, ὡς ἔοικε, πανταχοῦ νομίζεται <span class='milestone' id='sec-316b' data-tip='milestone (unit=section, resp=Stephanus, n=316b)'>{316b}</span>  καλὰ καὶ τὰ αἰσχρὰ αἰσχρά, ἀλλʼ οὐ τὰ αἰσχρὰ καλὰ οὐδὲ τὰ καλὰ αἰσχρά.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὕτως.</span></p>
@@ -901,7 +987,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὃς ἂν ἄρα τοῦ ὄντος ἁμαρτάνῃ, τοῦ νομίμου ἁμαρτάνει.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὕτω μέν, ὦ Σώκρατες, ὡς σὺ λέγεις, καὶ φαίνεται ταῦτα νόμιμα καὶ ἡμῖν ἀεὶ καὶ τοῖς ἄλλοις· ἐπειδὰν δʼ ἐννοήσω <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=316c)'>{316c}</span>  ὅτι οὐδὲν παυόμεθα ἄνω κάτω μετατιθέμενοι τοὺς νόμους, οὐ δύναμαι πεισθῆναι.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὕτω μέν, ὦ Σώκρατες, ὡς σὺ λέγεις, καὶ φαίνεται ταῦτα νόμιμα καὶ ἡμῖν ἀεὶ καὶ τοῖς ἄλλοις· ἐπειδὰν δʼ ἐννοήσω <span class='milestone' id='sec-316c' data-tip='milestone (unit=section, resp=Stephanus, n=316c)'>{316c}</span>  ὅτι οὐδὲν παυόμεθα ἄνω κάτω μετατιθέμενοι τοὺς νόμους, οὐ δύναμαι πεισθῆναι.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἴσως γὰρ οὐκ ἐννοεῖς ταῦτα μεταπεττευόμενα ὅτι ταὐτά ἐστιν. ἀλλʼ ὧδε μετʼ ἐμοῦ αὐτὰ ἄθρει. ἤδη ποτὲ ἐνέτυχες συγγράμματι περὶ ὑγιείας τῶν καμνόντων;</span></p>
@@ -922,7 +1008,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φημί.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=316d)'>{316d}</span>  πότερον οὖν οἱ ἐπιστήμονες ταὐτὰ περὶ τῶν αὐτῶν νομίζουσιν ἢ ἄλλοι ἄλλα;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' id='sec-316d' data-tip='milestone (unit=section, resp=Stephanus, n=316d)'>{316d}</span>  πότερον οὖν οἱ ἐπιστήμονες ταὐτὰ περὶ τῶν αὐτῶν νομίζουσιν ἢ ἄλλοι ἄλλα;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ταὐτὰ ἔμοιγε δοκοῦσι.</span></p>
@@ -940,7 +1026,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί, καὶ ἀεί.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ οἱ ἰατροὶ συγγράφουσι περὶ ὑγιείας ἅπερ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=316e)'>{316e}</span>  καὶ νομίζουσιν εἶναι;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ οἱ ἰατροὶ συγγράφουσι περὶ ὑγιείας ἅπερ <span class='milestone' id='sec-316e' data-tip='milestone (unit=section, resp=Stephanus, n=316e)'>{316e}</span>  καὶ νομίζουσιν εἶναι;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
@@ -996,7 +1082,7 @@
 
 
 <section class='tei-div'>
-    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τῶν ἐπισταμένων, ὡς <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=317a)'>{317a}</span>  ἔοικεν, ὄψου σκευασίας ἄρχειν;</span></p>
+    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τῶν ἐπισταμένων, ὡς <span class='milestone' id='sec-317a' data-tip='milestone (unit=section, resp=Stephanus, n=317a)'>{317a}</span>  ἔοικεν, ὄψου σκευασίας ἄρχειν;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
@@ -1020,7 +1106,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὗτοι μὲν οὖν.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> πολιτικὰ ἄρα ταῦτα συγγράμματά ἐστιν, οὓς οἱ ἄνθρωποι νόμους καλοῦσι, βασιλέων τε καὶ ἀνδρῶν <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=317b)'>{317b}</span>  ἀγαθῶν συγγράμματα.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> πολιτικὰ ἄρα ταῦτα συγγράμματά ἐστιν, οὓς οἱ ἄνθρωποι νόμους καλοῦσι, βασιλέων τε καὶ ἀνδρῶν <span class='milestone' id='sec-317b' data-tip='milestone (unit=section, resp=Stephanus, n=317b)'>{317b}</span>  ἀγαθῶν συγγράμματα.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀληθῆ λέγεις.</span></p>
@@ -1047,7 +1133,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ ὃ μὲν ἂν ὀρθὸν ᾖ, νόμιμον αὐτὸ φήσομεν ἑκάστῳ εἶναι, ἢ τὸ ἰατρικὸν ἢ τὸ μαγειρικὸν ἢ τὸ κηπουρικόν;</span></p>
 
                 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=317c)'>{317c}</span>  ναί.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' id='sec-317c' data-tip='milestone (unit=section, resp=Stephanus, n=317c)'>{317c}</span>  ναί.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὃ δʼ ἂν μὴ ὀρθὸν ᾖ, οὐκέτι φήσομεν τοῦτο νόμιμον εἶναι;</span></p>
@@ -1068,7 +1154,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=317d)'>{317d}</span>  ὀρθῶς ἄρα ὡμολογήσαμεν νόμον εἶναι τοῦ ὄντος εὕρεσιν.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' id='sec-317d' data-tip='milestone (unit=section, resp=Stephanus, n=317d)'>{317d}</span>  ὀρθῶς ἄρα ὡμολογήσαμεν νόμον εἶναι τοῦ ὄντος εὕρεσιν.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φαίνεται.</span></p>
@@ -1095,7 +1181,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίς δὲ κρουμάτων ἐπὶ τὰ μέλη ἀγαθὸς νομεύς, καὶ τὰ ἄξια νεῖμαι; καὶ οἱ τίνος νόμοι ὀρθοί εἰσιν;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οἱ τοῦ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=317e)'>{317e}</span>  αὐλητοῦ καὶ τοῦ κιθαριστοῦ.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οἱ τοῦ <span class='milestone' id='sec-317e' data-tip='milestone (unit=section, resp=Stephanus, n=317e)'>{317e}</span>  αὐλητοῦ καὶ τοῦ κιθαριστοῦ.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὁ νομικώτατος ἄρα ἐν τούτοις, οὗτος αὐλητικώτατος.</span></p>
@@ -1121,7 +1207,7 @@
 
                 
 <section class='tei-div'>
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=318a)'>{318a}</span>  παιδοτρίβης.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' id='sec-318a' data-tip='milestone (unit=section, resp=Stephanus, n=318a)'>{318a}</span>  παιδοτρίβης.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὗτος τὴν ἀνθρωπείαν ἀγέλην τοῦ σώματος νέμειν κράτιστος;</span></p>
@@ -1154,7 +1240,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φημὶ δή.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=318b)'>{318b}</span>  καλῶς τοίνυν λέγεις. ἔχοις ἂν οὖν εἰπεῖν τίς τῶν παλαιῶν ἀγαθὸς γέγονεν ἐν τοῖς αὐλητικοῖς νόμοις νομοθέτης; ἴσως οὐκ ἐννοεῖς, ἀλλʼ ἐγὼ βούλει σε ὑπομνήσω;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' id='sec-318b' data-tip='milestone (unit=section, resp=Stephanus, n=318b)'>{318b}</span>  καλῶς τοίνυν λέγεις. ἔχοις ἂν οὖν εἰπεῖν τίς τῶν παλαιῶν ἀγαθὸς γέγονεν ἐν τοῖς αὐλητικοῖς νόμοις νομοθέτης; ἴσως οὐκ ἐννοεῖς, ἀλλʼ ἐγὼ βούλει σε ὑπομνήσω;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πάνυ μὲν οὖν.</span></p>
@@ -1166,7 +1252,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀληθῆ λέγεις.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τούτων δὴ καὶ τὰ αὐλήματα θειότατά ἐστι, καὶ μόνα κινεῖ καὶ ἐκφαίνει τοὺς τῶν θεῶν ἐν χρείᾳ ὄντας· καὶ ἔτι καὶ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=318c)'>{318c}</span>  νῦν μόνα λοιπά, ὡς θεῖα ὄντα.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τούτων δὴ καὶ τὰ αὐλήματα θειότατά ἐστι, καὶ μόνα κινεῖ καὶ ἐκφαίνει τοὺς τῶν θεῶν ἐν χρείᾳ ὄντας· καὶ ἔτι καὶ <span class='milestone' id='sec-318c' data-tip='milestone (unit=section, resp=Stephanus, n=318c)'>{318c}</span>  νῦν μόνα λοιπά, ὡς θεῖα ὄντα.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔστι ταῦτα.</span></p>
@@ -1184,7 +1270,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἆρα Λακεδαιμονίους λέγεις καὶ Λυκοῦργον τὸν νομοθέτην;</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἀλλὰ ταῦτά γε οὐδέπω ἴσως ἔτη τριακόσια ἢ ὀλίγῳ τούτων πλείω. ἀλλὰ τούτων τῶν νομίμων τὰ βέλτιστα πόθεν <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=318d)'>{318d}</span>  ἥκει; οἶσθα;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἀλλὰ ταῦτά γε οὐδέπω ἴσως ἔτη τριακόσια ἢ ὀλίγῳ τούτων πλείω. ἀλλὰ τούτων τῶν νομίμων τὰ βέλτιστα πόθεν <span class='milestone' id='sec-318d' data-tip='milestone (unit=section, resp=Stephanus, n=318d)'>{318d}</span>  ἥκει; οἶσθα;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φασί γε ἐκ Κρήτης.</span></p>
@@ -1205,7 +1291,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> Ἀττικόν, ὦ βέλτιστε, λέγεις μῦθον καὶ τραγικόν.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=318e)'>{318e}</span>  τί δέ; οὐ ταῦτα λέγεται περὶ Μίνω;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone' id='sec-318e' data-tip='milestone (unit=section, resp=Stephanus, n=318e)'>{318e}</span>  τί δέ; οὐ ταῦτα λέγεται περὶ Μίνω;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὔκουν ὑπό γε Ὁμήρου καὶ Ἡσιόδου· καίτοι γε πιθανώτεροί εἰσιν ἢ σύμπαντες οἱ τραγῳδοποιοί, ὧν σὺ ἀκούων ταῦτα λέγεις.</span></p>
@@ -1216,21 +1302,21 @@
 
 
 <section class='tei-div'>
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐγὼ δή σοι ἐρῶ, ἵνα μὴ καὶ σὺ ὥσπερ οἱ πολλοὶ ἀσεβῇς. οὐ γὰρ ἔσθʼ ὅτι τούτου ἀσεβέστερόν ἐστιν οὐδʼ ὅτι χρὴ μᾶλλον εὐλαβεῖσθαι, πλὴν εἰς θεοὺς καὶ λόγῳ καὶ ἔργῳ ἐξαμαρτάνειν, δεύτερον δὲ εἰς τοὺς θείους ἀνθρώπους· ἀλλὰ πάνυ πολλὴν χρὴ προμήθειαν ποιεῖσθαι ἀεί, ὅταν μέλλῃς <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=319a)'>{319a}</span>  ἄνδρα ψέξειν ἢ ἐπαινέσεσθαι, μὴ οὐκ ὀρθῶς εἴπῃς. τούτου καὶ ἕνεκα χρὴ μανθάνειν διαγιγνώσκειν χρηστοὺς καὶ πονηροὺς ἄνδρας. νεμεσᾷ γὰρ ὁ θεός, ὅταν τις ψέγῃ τὸν ἑαυτῷ ὅμοιον ἢ ἐπαινῇ τὸν ἑαυτῷ ἐναντίως ἔχοντα· ἔστι δʼ οὗτος ὁ ἀγαθός. μὴ γάρ τι οἴου λίθους μὲν εἶναι ἱεροὺς καὶ ξύλα καὶ ὄρνεα καὶ ὄφεις, ἀνθρώπους δὲ μή· ἀλλὰ πάντων τούτων ἱερώτατόν ἐστιν ἄνθρωπος ὁ ἀγαθός, καὶ μιαρώτατον ὁ πονηρός.
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐγὼ δή σοι ἐρῶ, ἵνα μὴ καὶ σὺ ὥσπερ οἱ πολλοὶ ἀσεβῇς. οὐ γὰρ ἔσθʼ ὅτι τούτου ἀσεβέστερόν ἐστιν οὐδʼ ὅτι χρὴ μᾶλλον εὐλαβεῖσθαι, πλὴν εἰς θεοὺς καὶ λόγῳ καὶ ἔργῳ ἐξαμαρτάνειν, δεύτερον δὲ εἰς τοὺς θείους ἀνθρώπους· ἀλλὰ πάνυ πολλὴν χρὴ προμήθειαν ποιεῖσθαι ἀεί, ὅταν μέλλῃς <span class='milestone' id='sec-319a' data-tip='milestone (unit=section, resp=Stephanus, n=319a)'>{319a}</span>  ἄνδρα ψέξειν ἢ ἐπαινέσεσθαι, μὴ οὐκ ὀρθῶς εἴπῃς. τούτου καὶ ἕνεκα χρὴ μανθάνειν διαγιγνώσκειν χρηστοὺς καὶ πονηροὺς ἄνδρας. νεμεσᾷ γὰρ ὁ θεός, ὅταν τις ψέγῃ τὸν ἑαυτῷ ὅμοιον ἢ ἐπαινῇ τὸν ἑαυτῷ ἐναντίως ἔχοντα· ἔστι δʼ οὗτος ὁ ἀγαθός. μὴ γάρ τι οἴου λίθους μὲν εἶναι ἱεροὺς καὶ ξύλα καὶ ὄρνεα καὶ ὄφεις, ἀνθρώπους δὲ μή· ἀλλὰ πάντων τούτων ἱερώτατόν ἐστιν ἄνθρωπος ὁ ἀγαθός, καὶ μιαρώτατον ὁ πονηρός.
     
-<span class='para-break'></span>ἤδη οὖν καὶ περὶ Μίνω, ὡς αὐτὸν Ὅμηρός τε καὶ Ἡσίοδος <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=319b)'>{319b}</span>  ἐγκωμιάζουσι, τούτου ἕνεκα φράσω, ἵνα μὴ ἄνθρωπος ὢν ἀνθρώπου εἰς ἥρω Διὸς ὑὸν λόγῳ ἐξαμαρτάνῃς. Ὅμηρος γὰρ περὶ Κρήτης λέγων ὅτι πολλοὶ ἄνθρωποι ἐν αὐτῇ εἰσιν καὶ ἐνενήκοντα πόληες, τῇσι δέ, φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ἔνι Κνωσὸς μεγάλη πόλις, ἔνθα τε Μίνως</span><br><span class='verse-line'>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής.</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 19.179)'>(Hom. Od. 19.179)</span></span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=319c)'>{319c}</span>  ἔστιν οὖν τοῦτο Ὁμήρου ἐγκώμιον εἰς Μίνων διὰ βραχέων εἰρημένον, οἷον οὐδʼ εἰς ἕνα τῶν ἡρώων ἐποίησεν Ὅμηρος. ὅτι μὲν γὰρ ὁ Ζεὺς σοφιστής ἐστιν καὶ ἡ τέχνη αὕτη παγκάλη ἐστί, πολλαχοῦ καὶ ἄλλοθι δηλοῖ, ἀτὰρ καὶ ἐνταῦθα. λέγει γὰρ τὸν Μίνων συγγίγνεσθαι ἐνάτῳ ἔτει τῷ Διὶ ἐν λόγοις καὶ φοιτᾶν παιδευθησόμενον ὡς ὑπὸ σοφιστοῦ ὄντος τοῦ Διός. ὅτι οὖν τοῦτο τὸ γέρας οὐκ ἔστιν ὅτῳ ἀπένειμεν Ὅμηρος τῶν ἡρώων, ὑπὸ Διὸς πεπαιδεῦσθαι, ἄλλῳ ἢ Μίνῳ, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=319d)'>{319d}</span>  τοῦτʼ ἔστιν ἔπαινος θαυμαστός. καὶ Ὀδυσσείας ἐν Νεκυίᾳ δικάζοντα χρυσοῦν σκῆπτρον ἔχοντα πεποίηκε τὸν Μίνων, οὐ τὸν Ῥαδάμανθυν· Ῥαδάμανθυν δὲ οὔτʼ ἐνταῦθα δικάζοντα πεποίηκεν οὔτε συγγιγνόμενον τῷ Διὶ οὐδαμοῦ. διὰ ταῦτά φημʼ ἐγὼ Μίνων ἁπάντων μάλιστα ὑπὸ Ὁμήρου ἐγκεκωμιάσθαι. τὸ γὰρ Διὸς ὄντα παῖδα μόνον ὑπὸ Διὸς πεπαιδεῦσθαι οὐκ ἔχει ὑπερβολὴν ἐπαίνου<span class='orig-dash'>—</span>τοῦτο γὰρ σημαίνει τὸ ἔπος τὸ<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής,</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 11.569)'>(Hom. Od. 11.569)</span></span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=319e)'>{319e}</span>  συνουσιαστὴν τοῦ Διὸς εἶναι τὸν Μίνων. οἱ γὰρ ὄαροι λόγοι εἰσίν, καὶ ὀαριστὴς συνουσιαστής ἐστιν ἐν λόγοις<span class='orig-dash'>—</span>ἐφοίτα οὖν διʼ ἐνάτου ἔτους εἰς τὸ τοῦ Διὸς ἄντρον ὁ Μίνως, τὰ μὲν μαθησόμενος, τὰ δὲ ἀποδειξόμενος ἃ τῇ προτέρᾳ ἐννεετηρίδι ἐμεμαθήκει παρὰ τοῦ Διός. εἰσὶν δὲ οἳ ὑπολαμβάνουσι τὸν ὀαριστὴν συμπότην καὶ συμπαιστὴν εἶναι τοῦ Διός, ἀλλὰ τῷδε ἄν τις τεκμηρίῳ χρῷτο ὅτι οὐδὲν λέγουσιν οἱ οὕτως <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=320a)'>{320a}</span>  ὑπολαμβάνοντες· πολλῶν γὰρ ὄντων ἀνθρώπων καὶ Ἑλλήνων καὶ βαρβάρων, οὐκ ἔστιν οἵτινες ἀπέχονται συμποσίων καὶ ταύτης τῆς παιδιᾶς, οὗ ἔστιν οἶνος, ἄλλοι ἢ Κρῆτες καὶ Λακεδαιμόνιοι δεύτεροι, μαθόντες παρὰ Κρητῶν. ἐν Κρήτῃ δὲ εἷς οὗτός ἐστι τῶν ἄλλων νόμων οὓς Μίνως ἔθηκε, μὴ συμπίνειν ἀλλήλοις εἰς μέθην. καίτοι δῆλον ὅτι ἃ ἐνόμιζεν καλὰ εἶναι, ταῦτα νόμιμα ἔθηκεν καὶ τοῖς αὑτοῦ πολίταις. <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=320b)'>{320b}</span>  οὐ γάρ που, ὥσπερ γε φαῦλος ἄνθρωπος, ὁ Μίνως ἐνόμιζεν μὲν ἕτερα, ἐποίει δὲ ἄλλα παρʼ ἃ ἐνόμιζεν· ἀλλὰ ἦν αὕτη ἡ συνουσία ὥσπερ ἐγὼ λέγω, διὰ λόγων ἐπὶ παιδείᾳ εἰς ἀρετήν. ὅθεν δὴ καὶ τοὺς νόμους τούτους ἔθηκε τοῖς αὑτοῦ πολίταις, διʼ οὓς ἥ τε Κρήτη τὸν πάντα χρόνον εὐδαιμονεῖ καὶ Λακεδαίμων, ἀφʼ οὗ ἤρξατο τούτοις χρῆσθαι, ἅτε θείοις οὖσιν.
+<span class='para-break'></span>ἤδη οὖν καὶ περὶ Μίνω, ὡς αὐτὸν Ὅμηρός τε καὶ Ἡσίοδος <span class='milestone' id='sec-319b' data-tip='milestone (unit=section, resp=Stephanus, n=319b)'>{319b}</span>  ἐγκωμιάζουσι, τούτου ἕνεκα φράσω, ἵνα μὴ ἄνθρωπος ὢν ἀνθρώπου εἰς ἥρω Διὸς ὑὸν λόγῳ ἐξαμαρτάνῃς. Ὅμηρος γὰρ περὶ Κρήτης λέγων ὅτι πολλοὶ ἄνθρωποι ἐν αὐτῇ εἰσιν καὶ ἐνενήκοντα πόληες, τῇσι δέ, φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ἔνι Κνωσὸς μεγάλη πόλις, ἔνθα τε Μίνως</span><br><span class='verse-line'>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής.</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 19.179)'>(Hom. Od. 19.179)</span></span> <span class='milestone' id='sec-319c' data-tip='milestone (unit=section, resp=Stephanus, n=319c)'>{319c}</span>  ἔστιν οὖν τοῦτο Ὁμήρου ἐγκώμιον εἰς Μίνων διὰ βραχέων εἰρημένον, οἷον οὐδʼ εἰς ἕνα τῶν ἡρώων ἐποίησεν Ὅμηρος. ὅτι μὲν γὰρ ὁ Ζεὺς σοφιστής ἐστιν καὶ ἡ τέχνη αὕτη παγκάλη ἐστί, πολλαχοῦ καὶ ἄλλοθι δηλοῖ, ἀτὰρ καὶ ἐνταῦθα. λέγει γὰρ τὸν Μίνων συγγίγνεσθαι ἐνάτῳ ἔτει τῷ Διὶ ἐν λόγοις καὶ φοιτᾶν παιδευθησόμενον ὡς ὑπὸ σοφιστοῦ ὄντος τοῦ Διός. ὅτι οὖν τοῦτο τὸ γέρας οὐκ ἔστιν ὅτῳ ἀπένειμεν Ὅμηρος τῶν ἡρώων, ὑπὸ Διὸς πεπαιδεῦσθαι, ἄλλῳ ἢ Μίνῳ, <span class='milestone' id='sec-319d' data-tip='milestone (unit=section, resp=Stephanus, n=319d)'>{319d}</span>  τοῦτʼ ἔστιν ἔπαινος θαυμαστός. καὶ Ὀδυσσείας ἐν Νεκυίᾳ δικάζοντα χρυσοῦν σκῆπτρον ἔχοντα πεποίηκε τὸν Μίνων, οὐ τὸν Ῥαδάμανθυν· Ῥαδάμανθυν δὲ οὔτʼ ἐνταῦθα δικάζοντα πεποίηκεν οὔτε συγγιγνόμενον τῷ Διὶ οὐδαμοῦ. διὰ ταῦτά φημʼ ἐγὼ Μίνων ἁπάντων μάλιστα ὑπὸ Ὁμήρου ἐγκεκωμιάσθαι. τὸ γὰρ Διὸς ὄντα παῖδα μόνον ὑπὸ Διὸς πεπαιδεῦσθαι οὐκ ἔχει ὑπερβολὴν ἐπαίνου<span class='orig-dash'>—</span>τοῦτο γὰρ σημαίνει τὸ ἔπος τὸ<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής,</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 11.569)'>(Hom. Od. 11.569)</span></span> <span class='milestone' id='sec-319e' data-tip='milestone (unit=section, resp=Stephanus, n=319e)'>{319e}</span>  συνουσιαστὴν τοῦ Διὸς εἶναι τὸν Μίνων. οἱ γὰρ ὄαροι λόγοι εἰσίν, καὶ ὀαριστὴς συνουσιαστής ἐστιν ἐν λόγοις<span class='orig-dash'>—</span>ἐφοίτα οὖν διʼ ἐνάτου ἔτους εἰς τὸ τοῦ Διὸς ἄντρον ὁ Μίνως, τὰ μὲν μαθησόμενος, τὰ δὲ ἀποδειξόμενος ἃ τῇ προτέρᾳ ἐννεετηρίδι ἐμεμαθήκει παρὰ τοῦ Διός. εἰσὶν δὲ οἳ ὑπολαμβάνουσι τὸν ὀαριστὴν συμπότην καὶ συμπαιστὴν εἶναι τοῦ Διός, ἀλλὰ τῷδε ἄν τις τεκμηρίῳ χρῷτο ὅτι οὐδὲν λέγουσιν οἱ οὕτως <span class='milestone' id='sec-320a' data-tip='milestone (unit=section, resp=Stephanus, n=320a)'>{320a}</span>  ὑπολαμβάνοντες· πολλῶν γὰρ ὄντων ἀνθρώπων καὶ Ἑλλήνων καὶ βαρβάρων, οὐκ ἔστιν οἵτινες ἀπέχονται συμποσίων καὶ ταύτης τῆς παιδιᾶς, οὗ ἔστιν οἶνος, ἄλλοι ἢ Κρῆτες καὶ Λακεδαιμόνιοι δεύτεροι, μαθόντες παρὰ Κρητῶν. ἐν Κρήτῃ δὲ εἷς οὗτός ἐστι τῶν ἄλλων νόμων οὓς Μίνως ἔθηκε, μὴ συμπίνειν ἀλλήλοις εἰς μέθην. καίτοι δῆλον ὅτι ἃ ἐνόμιζεν καλὰ εἶναι, ταῦτα νόμιμα ἔθηκεν καὶ τοῖς αὑτοῦ πολίταις. <span class='milestone' id='sec-320b' data-tip='milestone (unit=section, resp=Stephanus, n=320b)'>{320b}</span>  οὐ γάρ που, ὥσπερ γε φαῦλος ἄνθρωπος, ὁ Μίνως ἐνόμιζεν μὲν ἕτερα, ἐποίει δὲ ἄλλα παρʼ ἃ ἐνόμιζεν· ἀλλὰ ἦν αὕτη ἡ συνουσία ὥσπερ ἐγὼ λέγω, διὰ λόγων ἐπὶ παιδείᾳ εἰς ἀρετήν. ὅθεν δὴ καὶ τοὺς νόμους τούτους ἔθηκε τοῖς αὑτοῦ πολίταις, διʼ οὓς ἥ τε Κρήτη τὸν πάντα χρόνον εὐδαιμονεῖ καὶ Λακεδαίμων, ἀφʼ οὗ ἤρξατο τούτοις χρῆσθαι, ἅτε θείοις οὖσιν.
 
-<span class='para-break'></span>Ῥαδάμανθυς δὲ ἀγαθὸς μὲν ἦν ἀνήρ· ἐπεπαίδευτο γὰρ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=320c)'>{320c}</span>  ὑπὸ τοῦ Μίνω. ἐπεπαίδευτο μέντοι οὐχ ὅλην τὴν βασιλικὴν τέχνην, ἀλλʼ ὑπηρεσίαν τῇ βασιλικῇ, ὅσον ἐπιστατεῖν ἐν τοῖς δικαστηρίοις· ὅθεν καὶ δικαστὴς ἀγαθὸς ἐλέχθη εἶναι. νομοφύλακι γὰρ αὐτῷ ἐχρῆτο ὁ Μίνως κατὰ τὸ ἄστυ, τὰ δὲ κατὰ τὴν ἄλλην Κρήτην τῷ Τάλῳ. ὁ γὰρ Τάλως τρὶς περιῄει τοῦ ἐνιαυτοῦ κατὰ τὰς κώμας, φυλάττων τοὺς νόμους ἐν αὐταῖς, ἐν χαλκοῖς γραμματείοις ἔχων γεγραμμένους τοὺς νόμους, ὅθεν χαλκοῦς ἐκλήθη. εἴρηκε δὲ καὶ Ἡσίοδος ἀδελφὰ <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=320d)'>{320d}</span>  τούτων εἰς τὸν Μίνων. μνησθεὶς γὰρ αὐτοῦ τοῦ ὀνόματος φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ὃς βασιλεύτατος γένετο θνητῶν βασιλήων,</span><br><span class='verse-line'>καὶ πλείστων ἤνασσε περικτιόνων ἀνθρώπων,</span><br><span class='verse-line'>Ζηνὸς ἔχων σκῆπτρον· τῷ καὶ πολέων βασίλευεν.</span> <span class='tei-bibl' data-tip='bibl (n=Hes. Fr. 144)'>(Hes. fr. 144)</span></span> καὶ οὗτος λέγει τὸ τοῦ Διὸς σκῆπτρον οὐδὲν ἄλλο ἢ τὴν παιδείαν τὴν τοῦ Διός, ᾗ εὔθυνε τὴν Κρήτην.</span></p>
+<span class='para-break'></span>Ῥαδάμανθυς δὲ ἀγαθὸς μὲν ἦν ἀνήρ· ἐπεπαίδευτο γὰρ <span class='milestone' id='sec-320c' data-tip='milestone (unit=section, resp=Stephanus, n=320c)'>{320c}</span>  ὑπὸ τοῦ Μίνω. ἐπεπαίδευτο μέντοι οὐχ ὅλην τὴν βασιλικὴν τέχνην, ἀλλʼ ὑπηρεσίαν τῇ βασιλικῇ, ὅσον ἐπιστατεῖν ἐν τοῖς δικαστηρίοις· ὅθεν καὶ δικαστὴς ἀγαθὸς ἐλέχθη εἶναι. νομοφύλακι γὰρ αὐτῷ ἐχρῆτο ὁ Μίνως κατὰ τὸ ἄστυ, τὰ δὲ κατὰ τὴν ἄλλην Κρήτην τῷ Τάλῳ. ὁ γὰρ Τάλως τρὶς περιῄει τοῦ ἐνιαυτοῦ κατὰ τὰς κώμας, φυλάττων τοὺς νόμους ἐν αὐταῖς, ἐν χαλκοῖς γραμματείοις ἔχων γεγραμμένους τοὺς νόμους, ὅθεν χαλκοῦς ἐκλήθη. εἴρηκε δὲ καὶ Ἡσίοδος ἀδελφὰ <span class='milestone' id='sec-320d' data-tip='milestone (unit=section, resp=Stephanus, n=320d)'>{320d}</span>  τούτων εἰς τὸν Μίνων. μνησθεὶς γὰρ αὐτοῦ τοῦ ὀνόματος φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'>ὃς βασιλεύτατος γένετο θνητῶν βασιλήων,</span><br><span class='verse-line'>καὶ πλείστων ἤνασσε περικτιόνων ἀνθρώπων,</span><br><span class='verse-line'>Ζηνὸς ἔχων σκῆπτρον· τῷ καὶ πολέων βασίλευεν.</span> <span class='tei-bibl' data-tip='bibl (n=Hes. Fr. 144)'>(Hes. Fr. 144)</span></span> καὶ οὗτος λέγει τὸ τοῦ Διὸς σκῆπτρον οὐδὲν ἄλλο ἢ τὴν παιδείαν τὴν τοῦ Διός, ᾗ εὔθυνε τὴν Κρήτην.</span></p>
 </section>
  
                 
 <section class='tei-div'>
-    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> διὰ τί οὖν ποτε, ὦ Σώκρατες, αὕτη ἡ φήμη κατεσκέδασται <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=320e)'>{320e}</span>  τοῦ Μίνω ὡς ἀπαιδεύτου τινὸς καὶ χαλεποῦ ὄντος;</span></p>
+    <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> διὰ τί οὖν ποτε, ὦ Σώκρατες, αὕτη ἡ φήμη κατεσκέδασται <span class='milestone' id='sec-320e' data-tip='milestone (unit=section, resp=Stephanus, n=320e)'>{320e}</span>  τοῦ Μίνω ὡς ἀπαιδεύτου τινὸς καὶ χαλεποῦ ὄντος;</span></p>
 </section>
 
 
 <section class='tei-div'>
- <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> διʼ ὃ καὶ σύ, ὦ βέλτιστε, ἐὰν σωφρονῇς, εὐλαβήσῃ, καὶ ἄλλος πᾶς ἀνὴρ ὅτῳ μέλει τοῦ εὐδόκιμον εἶναι, μηδέποτε ἀπεχθάνεσθαι ἀνδρὶ ποιητικῷ μηδενί. οἱ γὰρ ποιηταὶ μέγα δύνανται εἰς δόξαν, ἐφʼ ὁπότερα ἂν ποιῶσιν εἰς τοὺς ἀνθρώπους, ἢ εὐλογοῦντες ἢ κακηγοροῦντες. ὃ δὴ καὶ ἐξήμαρτεν ὁ Μίνως, πολεμήσας τῇδε τῇ πόλει, ἐν ᾗ ἄλλη τε πολλὴ σοφία ἐστὶ καὶ ποιηταὶ παντοδαποὶ τῆς τε ἄλλης ποιήσεως <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=321a)'>{321a}</span>  καὶ τραγῳδίας. ἡ δὲ τραγῳδία ἐστὶν παλαιὸν ἐνθάδε, οὐχ ὡς οἴονται ἀπὸ Θέσπιδος ἀρξαμένη οὐδʼ ἀπὸ Φρυνίχου, ἀλλʼ εἰ θέλεις ἐννοῆσαι, πάνυ παλαιὸν αὐτὸ εὑρήσεις ὂν τῆσδε τῆς πόλεως εὕρημα. ἔστιν δὲ τῆς ποιήσεως δημοτερπέστατόν τε καὶ ψυχαγωγικώτατον ἡ τραγῳδία· ἐν ᾗ δὴ καὶ ἐντείνοντες ἡμεῖς τὸν Μίνων τιμωρούμεθα ἀνθʼ ὧν ἡμᾶς ἠνάγκασε τοὺς δασμοὺς τελεῖν ἐκείνους. τοῦτο οὖν ἐξήμαρτεν ὁ Μίνως, ἀπεχθόμενος ἡμῖν, ὅθεν δή, ὃ σὺ ἐρωτᾷς, κακοδοξότερος <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=321b)'>{321b}</span>  γέγονεν. ἐπεὶ ὅτι γε ἀγαθὸς ἦν καὶ νόμιμος, ὅπερ καὶ ἐν τοῖς πρόσθεν ἐλέγομεν, νομεὺς ἀγαθός, τοῦτο μέγιστον σημεῖον, ὅτι ἀκίνητοι αὐτοῦ οἱ νόμοι εἰσίν, ἅτε τοῦ ὄντος περὶ πόλεως οἰκήσεως ἐξευρόντος εὖ τὴν ἀλήθειαν.</span></p>
+ <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> διʼ ὃ καὶ σύ, ὦ βέλτιστε, ἐὰν σωφρονῇς, εὐλαβήσῃ, καὶ ἄλλος πᾶς ἀνὴρ ὅτῳ μέλει τοῦ εὐδόκιμον εἶναι, μηδέποτε ἀπεχθάνεσθαι ἀνδρὶ ποιητικῷ μηδενί. οἱ γὰρ ποιηταὶ μέγα δύνανται εἰς δόξαν, ἐφʼ ὁπότερα ἂν ποιῶσιν εἰς τοὺς ἀνθρώπους, ἢ εὐλογοῦντες ἢ κακηγοροῦντες. ὃ δὴ καὶ ἐξήμαρτεν ὁ Μίνως, πολεμήσας τῇδε τῇ πόλει, ἐν ᾗ ἄλλη τε πολλὴ σοφία ἐστὶ καὶ ποιηταὶ παντοδαποὶ τῆς τε ἄλλης ποιήσεως <span class='milestone' id='sec-321a' data-tip='milestone (unit=section, resp=Stephanus, n=321a)'>{321a}</span>  καὶ τραγῳδίας. ἡ δὲ τραγῳδία ἐστὶν παλαιὸν ἐνθάδε, οὐχ ὡς οἴονται ἀπὸ Θέσπιδος ἀρξαμένη οὐδʼ ἀπὸ Φρυνίχου, ἀλλʼ εἰ θέλεις ἐννοῆσαι, πάνυ παλαιὸν αὐτὸ εὑρήσεις ὂν τῆσδε τῆς πόλεως εὕρημα. ἔστιν δὲ τῆς ποιήσεως δημοτερπέστατόν τε καὶ ψυχαγωγικώτατον ἡ τραγῳδία· ἐν ᾗ δὴ καὶ ἐντείνοντες ἡμεῖς τὸν Μίνων τιμωρούμεθα ἀνθʼ ὧν ἡμᾶς ἠνάγκασε τοὺς δασμοὺς τελεῖν ἐκείνους. τοῦτο οὖν ἐξήμαρτεν ὁ Μίνως, ἀπεχθόμενος ἡμῖν, ὅθεν δή, ὃ σὺ ἐρωτᾷς, κακοδοξότερος <span class='milestone' id='sec-321b' data-tip='milestone (unit=section, resp=Stephanus, n=321b)'>{321b}</span>  γέγονεν. ἐπεὶ ὅτι γε ἀγαθὸς ἦν καὶ νόμιμος, ὅπερ καὶ ἐν τοῖς πρόσθεν ἐλέγομεν, νομεὺς ἀγαθός, τοῦτο μέγιστον σημεῖον, ὅτι ἀκίνητοι αὐτοῦ οἱ νόμοι εἰσίν, ἅτε τοῦ ὄντος περὶ πόλεως οἰκήσεως ἐξευρόντος εὖ τὴν ἀλήθειαν.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> δοκεῖς μοι, ὦ Σώκρατες, εἰκότα τὸν λόγον εἰρηκέναι.</span></p>
@@ -1242,7 +1328,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φαίνονται.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὗτοι ἄρα τῶν παλαιῶν ἄριστοι νομοθέται γεγόνασιν, <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=321c)'>{321c}</span>  νομῆς τε καὶ ποιμένες ἀνδρῶν, ὥσπερ καὶ Ὅμηρος ἔφη ποιμένα λαῶν εἶναι τὸν ἀγαθὸν στρατηγόν.</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὗτοι ἄρα τῶν παλαιῶν ἄριστοι νομοθέται γεγόνασιν, <span class='milestone' id='sec-321c' data-tip='milestone (unit=section, resp=Stephanus, n=321c)'>{321c}</span>  νομῆς τε καὶ ποιμένες ἀνδρῶν, ὥσπερ καὶ Ὅμηρος ἔφη ποιμένα λαῶν εἶναι τὸν ἀγαθὸν στρατηγόν.</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πάνυ μὲν οὖν.</span></p>
@@ -1254,7 +1340,7 @@
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ὀρθῶς γε.</span></p>
 
 
-<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' data-tip='milestone (unit=section, resp=Stephanus, n=321d)'>{321d}</span>  εἰ οὖν δὴ μετὰ τοῦτο ἔροιτο ἡμᾶς, <span class='tei-q'>«τί δὲ δή ποτε ἐκεῖνά ἐστιν, <span class='tei-add' data-tip='add (추가/보충)'><span class='crit-br'>⟨</span>ἃ<span class='crit-br'>⟩</span></span> ὁ ἀγαθὸς νομοθέτης τε καὶ νομεὺς διανέμων ἐπὶ τὴν ψυχὴν βελτίω αὐτὴν ποιεῖ;»</span> τί ἂν ἀποκρινάμενοι οὐκ ἂν αἰσχυνθεῖμεν καὶ ὑπὲρ ἡμῶν αὐτῶν καὶ τῆς ἡλικίας αὑτῶν;</span></p>
+<p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone' id='sec-321d' data-tip='milestone (unit=section, resp=Stephanus, n=321d)'>{321d}</span>  εἰ οὖν δὴ μετὰ τοῦτο ἔροιτο ἡμᾶς, <span class='tei-q'>«τί δὲ δή ποτε ἐκεῖνά ἐστιν, <span class='tei-add' data-tip='add (추가/보충)'><span class='crit-br'>⟨</span>ἃ<span class='crit-br'>⟩</span></span> ὁ ἀγαθὸς νομοθέτης τε καὶ νομεὺς διανέμων ἐπὶ τὴν ψυχὴν βελτίω αὐτὴν ποιεῖ;»</span> τί ἂν ἀποκρινάμενοι οὐκ ἂν αἰσχυνθεῖμεν καὶ ὑπὲρ ἡμῶν αὐτῶν καὶ τῆς ἡλικίας αὑτῶν;</span></p>
 
 
 <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐκέτι τοῦτʼ ἔχω εἰπεῖν.</span></p>
@@ -1272,7 +1358,7 @@
   </main>
 
   <footer class="doc-footer">
-    <a href="index.html">← Back to Index (Plato’s Dialogues)</a>
+    <a href="index.html">← Back to Index (Plato’s Dialogues - Complete Works)</a>
     <span>
       <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
       ·
@@ -1354,6 +1440,206 @@
       window.addEventListener("scroll", updateActiveSection, { passive: true });
       window.addEventListener("resize", updateActiveSection);
     }
+
+    /* index.html 전집 본문 검색에서 ?q=...&exact=...&word=...#sec-... 로 진입 시 자동 하이라이트 */
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawQuery = (params.get("q") || "").trim();
+      const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+
+      if (hashId) {
+        const anchorEl = document.getElementById(hashId);
+        if (anchorEl && anchorEl.classList.contains("milestone")) {
+          anchorEl.classList.add("milestone-target");
+        }
+      }
+      if (!rawQuery) return;
+
+      const exact = params.get("exact") === "1";
+      const wholeWord = params.get("word") === "1";
+      const WORD_CHAR_RE = /[A-Za-z0-9\u0370-\u03FF\u1F00-\u1FFF]/;
+      const APOSTROPHE_RE = /[\u02BC'\u2019\u1FBD\u1FBF]/;
+
+      function buildNormWithMap(str, isExact) {
+        const src = isExact ? str.normalize("NFC") : str;
+        let norm = "";
+        const map = [];
+        let lastSpace = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (/\s/.test(ch)) {
+            if (!lastSpace) {
+              norm += " ";
+              map.push(i);
+              lastSpace = true;
+            }
+            continue;
+          }
+          if (isExact) {
+            lastSpace = false;
+            const mapped = APOSTROPHE_RE.test(ch) ? "\u02BC" : ch.toLowerCase();
+            norm += mapped;
+            map.push(i);
+          } else {
+            if (APOSTROPHE_RE.test(ch)) continue;
+            const decomp = ch.normalize("NFD");
+            for (let k = 0; k < decomp.length; k++) {
+              const code = decomp.charCodeAt(k);
+              if (code >= 0x0300 && code <= 0x036F) continue;
+              let c = decomp[k].toLowerCase();
+              if (c === "\u03C2") c = "\u03C3";
+              norm += c;
+              map.push(i);
+              lastSpace = false;
+            }
+          }
+        }
+        return { src, norm, map };
+      }
+
+      const normQuery = buildNormWithMap(rawQuery, exact).norm.trim();
+      if (!normQuery) return;
+
+      const SKIP_SELECTOR = ".milestone, .speaker-top, .speaker-nested, .speaker-deep, .speaker-self-inferred, .tei-del, .tei-surplus, .choice-orig, .tei-note-ref, .tei-span-mark, .tei-pb, .tei-lb, .section-anchor-head, .speech-anchor-head, .line-num, .crit-br";
+      const docBody = document.querySelector(".document-body");
+      if (!docBody) return;
+
+      const walker = document.createTreeWalker(docBody, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const parent = node.parentElement;
+          if (parent && parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+
+      const textNodes = [];
+      let curNode;
+      while ((curNode = walker.nextNode())) textNodes.push(curNode);
+
+      const marks = [];
+      for (const node of textNodes) {
+        const { src, norm, map } = buildNormWithMap(node.nodeValue, exact);
+        const ranges = [];
+        let pos = 0;
+        while ((pos = norm.indexOf(normQuery, pos)) !== -1) {
+          const endPos = pos + normQuery.length;
+          if (wholeWord) {
+            const leftOk = pos === 0 || !WORD_CHAR_RE.test(norm[pos - 1]);
+            const rightOk = endPos === norm.length || !WORD_CHAR_RE.test(norm[endPos]);
+            if (!leftOk || !rightOk) {
+              pos += 1;
+              continue;
+            }
+          }
+          const origStart = map[pos];
+          const lastNormIdx = endPos - 1;
+          let origEnd = map[lastNormIdx] + 1;
+          while (origEnd < src.length) {
+            const cc = src.charCodeAt(origEnd);
+            if (cc >= 0x0300 && cc <= 0x036F) origEnd++;
+            else break;
+          }
+          ranges.push([origStart, origEnd]);
+          pos = endPos;
+        }
+        if (!ranges.length) continue;
+
+        const frag = document.createDocumentFragment();
+        let cursor = 0;
+        for (const [s, e] of ranges) {
+          if (s > cursor) frag.appendChild(document.createTextNode(src.slice(cursor, s)));
+          const mk = document.createElement("mark");
+          mk.className = "search-hit";
+          mk.textContent = src.slice(s, e);
+          frag.appendChild(mk);
+          marks.push(mk);
+          cursor = e;
+        }
+        if (cursor < src.length) frag.appendChild(document.createTextNode(src.slice(cursor)));
+        node.parentNode.replaceChild(frag, node);
+      }
+
+      let activeIdx = 0;
+      const hashEl = hashId ? document.getElementById(hashId) : null;
+      if (hashEl && marks.length) {
+        const afterIdx = marks.findIndex(
+          (mk) => Boolean(hashEl.compareDocumentPosition(mk) & Node.DOCUMENT_POSITION_FOLLOWING)
+        );
+        if (afterIdx !== -1) activeIdx = afterIdx;
+      }
+
+      function focusHit(idx, shouldScroll) {
+        if (!marks.length) return;
+        marks.forEach((m) => m.classList.remove("current-hit"));
+        activeIdx = (idx + marks.length) % marks.length;
+        const target = marks[activeIdx];
+        target.classList.add("current-hit");
+        if (shouldScroll) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        if (countSpan) countSpan.textContent = (activeIdx + 1) + " / " + marks.length;
+      }
+
+      const bar = document.createElement("div");
+      bar.className = "search-jump-bar";
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = "검색: «" + rawQuery + "» ";
+      const countSpan = document.createElement("strong");
+      countSpan.textContent = marks.length ? ("1 / " + marks.length) : "0건";
+      bar.appendChild(labelSpan);
+      bar.appendChild(countSpan);
+
+      if (marks.length > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.textContent = "▲";
+        prevBtn.title = "이전 결과";
+        prevBtn.onclick = () => focusHit(activeIdx - 1, true);
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.textContent = "▼";
+        nextBtn.title = "다음 결과";
+        nextBtn.onclick = () => focusHit(activeIdx + 1, true);
+        bar.appendChild(prevBtn);
+        bar.appendChild(nextBtn);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "×";
+      closeBtn.title = "하이라이트 닫기";
+      closeBtn.onclick = () => {
+        for (const mk of marks) {
+          if (mk.parentNode) mk.replaceWith(document.createTextNode(mk.textContent));
+        }
+        if (hashEl) hashEl.classList.remove("milestone-target");
+        bar.remove();
+        try {
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState(null, "", cleanUrl);
+        } catch (_) {}
+      };
+      bar.appendChild(closeBtn);
+      document.body.appendChild(bar);
+
+      if (marks.length) {
+        focusHit(activeIdx, false);
+        requestAnimationFrame(() => {
+          syncStickyMetrics();
+          if (hashEl) {
+            hashEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            marks[activeIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      } else if (hashEl) {
+        requestAnimationFrame(() => {
+          syncStickyMetrics();
+          hashEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    })();
   </script>
 </body>
 </html>

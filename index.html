@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plato’s Dialogues</title>
+  <title>Plato’s Dialogues - Complete Works</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -78,26 +78,141 @@
     }
 
     .search-box {
-      width: 280px;
+      width: 420px;
       max-width: 100%;
+      position: relative;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 0.35rem;
     }
 
     .search-box input {
-      width: 100%;
-      padding: 0.45rem 0.85rem;
+      flex: 1;
+      min-width: 0;
+      padding: 0.5rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
       color: var(--text);
-      font-size: 0.88rem;
-      font-family: inherit;
+      font-size: 0.9rem;
+      font-family: "Gentium Plus", "Noto Serif", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input::placeholder {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.84rem;
     }
 
     .search-box input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(44, 74, 110, 0.12);
+    }
+
+    .greek-mode-btn {
+      flex-shrink: 0;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      user-select: none;
+    }
+
+    .greek-mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .greek-mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .greek-keymap-hint {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.55rem;
+      margin-top: 0.35rem;
+      padding: 0.3rem 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .search-box.greek-on:focus-within .greek-keymap-hint {
+      display: flex;
+    }
+
+    .greek-keymap-hint b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .greek-keymap-hint .hint-sep {
+      color: #c5bfb2;
+    }
+
+    .latin-citations-hint {
+      display: none;
+      margin-top: 0.35rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+
+    .search-box.latin-on:focus-within .latin-citations-hint {
+      display: block;
+    }
+
+    .latin-citations-hint .citations-label {
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 0.35rem;
+    }
+
+    .cit-inline-link {
+      display: inline;
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 0;
+      color: var(--accent);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: inherit;
+      line-height: inherit;
+      cursor: pointer;
+    }
+
+    .cit-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .latin-citations-hint .cit-sep {
+      color: #c5bfb2;
+      margin: 0 0.25rem;
+      user-select: none;
     }
 
     .sources {
@@ -139,11 +254,275 @@
       text-decoration: underline;
     }
 
+    /* 전집 본문 검색 결과 패널 (검색어가 있을 때만 표시) */
+    .search-panel {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-panel.active {
+      display: block;
+    }
+
+    .search-bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .search-status {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .search-controls select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.28rem 0.55rem;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    .search-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.82rem;
+    }
+
+    .search-controls button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    .search-controls button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .title-matches-strip {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid #d5e1ee;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .title-matches-strip.visible {
+      display: flex;
+    }
+
+    .title-matches-label {
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.25rem;
+    }
+
+    .title-match-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--surface);
+      border: 1px solid #cddae8;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .title-match-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .title-match-chip .chip-grc {
+      font-family: "Noto Serif", "Gentium Plus", serif;
+      color: var(--text-muted);
+      font-size: 0.9em;
+    }
+
+    .search-doc-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-doc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid #ece8de;
+    }
+
+    .search-doc-title {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .search-doc-title:hover .doc-en {
+      text-decoration: underline;
+    }
+
+    .search-doc-title .doc-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .search-doc-title .doc-grc {
+      font-family: "Noto Serif", "Gentium Plus", serif;
+      font-size: 0.95rem;
+      color: var(--greek);
+    }
+
+    .search-doc-title .doc-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .search-doc-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .hit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .hit-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.12s ease;
+    }
+
+    .hit-link:hover {
+      background: #f5f3ec;
+    }
+
+    .hit-sec {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #5b9bd5;
+      background: #f3f8ff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .hit-snippet {
+      font-family: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", serif;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #24292f;
+      word-break: break-word;
+    }
+
+    .hit-snippet mark {
+      background: #fef08a;
+      color: #111111;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .load-more-btn {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      padding: 0.45rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .load-more-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .search-notice {
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
     .columns-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.15rem;
       align-items: start;
+    }
+
+    .columns-grid.hidden {
+      display: none;
     }
 
     .column {
@@ -371,6 +750,10 @@
       .source-label {
         min-width: auto;
       }
+      .hit-link {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
     }
   </style>
 </head>
@@ -379,11 +762,35 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>Plato’s Dialogues</h1>
+          <h1>Plato’s Dialogues - Complete Works</h1>
           <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
         </div>
-        <div class="search-box">
-          <input type="search" id="filterInput" placeholder="제목 / 그리스어 / TLG 검색..." aria-label="대화편 검색">
+        <div class="search-box greek-on" id="searchBox">
+          <div class="search-input-wrap">
+            <input type="search" id="filterInput" placeholder="전집 본문 검색 (알파벳→그리스어: w→ω, h→η, q→θ, 예: areth, 346d)..." aria-label="전집 본문 검색" autocomplete="off" spellcheck="false">
+            <button type="button" id="greekModeBtn" class="greek-mode-btn active" aria-pressed="true" title="라틴 알파벳 → 그리스어 자동 치환 (클릭하여 영문 입력으로 전환)">αβ</button>
+          </div>
+          <div class="latin-citations-hint" id="latinCitationsHint">
+            <span class="citations-label">본문 출처:</span>
+            <button type="button" class="cit-inline-link" data-query="Hom. Il." title="본문 출처 검색: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="본문 출처 검색: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="본문 출처 검색: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="본문 출처 검색: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="본문 출처 검색: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="본문 출처 검색: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="본문 출처 검색: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="본문 출처 검색: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="본문 출처 검색: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="본문 출처 검색: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="본문 출처 검색: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="본문 출처 검색: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="본문 출처 검색: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. fr. Antiope" title="본문 출처 검색: Eur. fr. Antiope">Eur. fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="본문 출처 검색: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="본문 출처 검색: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="본문 출처 검색: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="본문 출처 검색: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="본문 출처 검색: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="본문 출처 검색: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="본문 출처 검색: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="본문 출처 검색: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="본문 출처 검색: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="본문 출처 검색: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="본문 출처 검색: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="본문 출처 검색: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="본문 출처 검색: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="본문 출처 검색: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="본문 출처 검색: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="본문 출처 검색: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Frag. Adesp." title="본문 출처 검색: Lyr. Gr. Frag. Adesp.">Lyr. Gr. Frag. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="본문 출처 검색: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="본문 출처 검색: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="본문 출처 검색: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="본문 출처 검색: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="본문 출처 검색: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="본문 출처 검색: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="본문 출처 검색: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Frag. Adesp." title="본문 출처 검색: Trag. Gr. Frag. Adesp.">Trag. Gr. Frag. Adesp.</button>
+          </div>
+          <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true">
+            <span><b>h</b>=η</span>
+            <span><b>q</b>=θ</span>
+            <span><b>c</b>=ξ</span>
+            <span><b>u</b>=υ</span>
+            <span><b>f</b>=φ</span>
+            <span><b>x</b>=χ</span>
+            <span><b>y</b>=ψ</span>
+            <span><b>w</b>=ω</span>
+            <span class="hint-sep">|</span>
+            <span><b>)</b> ʼ</span>
+            <span><b>(</b> ʻ</span>
+            <span><b>/</b> ´</span>
+            <span><b>\</b> `</span>
+            <span><b>=</b> ˜</span>
+            <span><b>|</b> ͺ</span>
+          </div>
         </div>
       </div>
 
@@ -404,6 +811,22 @@
     </header>
 
     <main>
+      <section class="search-panel" id="searchPanel" aria-live="polite">
+        <div class="search-bar-meta">
+          <div class="search-status" id="searchStatus"></div>
+          <div class="search-controls">
+            <select id="searchDocFilter" aria-label="대화편 필터">
+              <option value="all">전체 대화편</option>
+            </select>
+            <label><input type="checkbox" id="optExact"> 악센트 구분</label>
+            <label><input type="checkbox" id="optWord"> 단어 일치</label>
+            <button type="button" id="clearSearchBtn">목록으로</button>
+          </div>
+        </div>
+        <div class="title-matches-strip" id="titleMatchesStrip"></div>
+        <div id="searchResults"></div>
+      </section>
+
       <div class="columns-grid" id="catalogue">
       <section class="column" id="early">
         <div class="column-header">
@@ -928,7 +1351,7 @@
     </main>
 
     <footer>
-      <span>Plato’s Dialogues · TLG 0059 · Πλάτωνος Ἅπαντα</span>
+      <span>Plato’s Dialogues - Complete Works · TLG 0059 · Πλάτωνος Ἅπαντα</span>
       <span>
         <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
         ·
@@ -941,31 +1364,714 @@
 
   <script>
     (function () {
+      const searchBox = document.getElementById("searchBox");
       const input = document.getElementById("filterInput");
+      const greekModeBtn = document.getElementById("greekModeBtn");
+      const catalogue = document.getElementById("catalogue");
       const columns = Array.from(document.querySelectorAll("section.column"));
       const emptyMsg = document.getElementById("emptyMsg");
+      const searchPanel = document.getElementById("searchPanel");
+      const searchStatus = document.getElementById("searchStatus");
+      const searchDocFilter = document.getElementById("searchDocFilter");
+      const optExact = document.getElementById("optExact");
+      const optWord = document.getElementById("optWord");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const titleMatchesStrip = document.getElementById("titleMatchesStrip");
+      const searchResults = document.getElementById("searchResults");
 
-      input.addEventListener("input", function () {
-        const q = this.value.trim().toLowerCase();
+      const WORD_CHAR_RE = /[A-Za-z0-9\u0370-\u03FF\u1F00-\u1FFF]/;
+      const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+      const APOSTROPHE_RE = /[\u02BC'\u2019\u1FBD\u1FBF]/;
+      const PAGE_SIZE = 120;
+
+      // Perseus / TLG Beta Code 표준 라틴→그리스어 키맵 (w→ω, h→η, q→θ, c→ξ, u→υ, f→φ, x→χ, y→ψ)
+      const BETA_LETTER_MAP = {
+        a: "α", b: "β", c: "ξ", d: "δ", e: "ε", f: "φ", g: "γ", h: "η",
+        i: "ι", j: "ς", k: "κ", l: "λ", m: "μ", n: "ν", o: "ο", p: "π",
+        q: "θ", r: "ρ", s: "σ", t: "τ", u: "υ", v: "ϝ", w: "ω", x: "χ",
+        y: "ψ", z: "ζ",
+        A: "Α", B: "Β", C: "Ξ", D: "Δ", E: "Ε", F: "Φ", G: "Γ", H: "Η",
+        I: "Ι", J: "Σ", K: "Κ", L: "Λ", M: "Μ", N: "Ν", O: "Ο", P: "Π",
+        Q: "Θ", R: "Ρ", S: "Σ", T: "Τ", U: "Υ", V: "Ϝ", W: "Ω", X: "Χ",
+        Y: "Ψ", Z: "Ζ"
+      };
+      const BETA_DIACRITIC_MAP = {
+        ")": "\u0313", // smooth breathing (psili)
+        "(": "\u0314", // rough breathing (dasia)
+        "/": "\u0301", // acute (oxia)
+        "\\": "\u0300", // grave (varia)
+        "=": "\u0342", // circumflex (perispomeni)
+        "+": "\u0308", // diaeresis
+        "|": "\u0345"  // iota subscript (ypogegrammeni)
+      };
+      const GREEK_VOWEL_BASES = new Set(["α", "ε", "η", "ι", "ο", "υ", "ω", "Α", "Ε", "Η", "Ι", "Ο", "Υ", "Ω"]);
+      const IOTA_SUB_BASES = new Set(["α", "η", "ω", "Α", "Η", "Ω"]);
+      const COMBINING_ORDER = {
+        "\u0313": 1, "\u0314": 1, "\u0308": 1,
+        "\u0301": 2, "\u0300": 2, "\u0342": 2,
+        "\u0345": 3
+      };
+
+      const PLACEHOLDER_GREEK = "전집 본문 검색 (알파벳→그리스어: w→ω, h→η, q→θ, 예: areth, 346d)...";
+      const PLACEHOLDER_LATIN = "영문 출처 · 제목 · TLG 검색 (예: Hom. Il., Hom. Od., Simonides, 346d)...";
+
+      let greekInputEnabled = true;
+      let isComposing = false;
+
+      function tryCombineGreekDiacritic(prevChar, mark) {
+        if (!prevChar) return null;
+        const nfd = prevChar.normalize("NFD");
+        const base = nfd[0];
+        if (mark === "\u0345" && !IOTA_SUB_BASES.has(base)) return null;
+        if ((mark === "\u0313" || mark === "\u0314") && !(GREEK_VOWEL_BASES.has(base) || base === "ρ" || base === "Ρ")) {
+          return null;
+        }
+        if ((mark === "\u0301" || mark === "\u0300" || mark === "\u0342" || mark === "\u0308") && !GREEK_VOWEL_BASES.has(base)) {
+          return null;
+        }
+        const marks = Array.from(nfd.slice(1));
+        const rank = COMBINING_ORDER[mark] || 2;
+        const filtered = marks.filter((m) => (COMBINING_ORDER[m] || 2) !== rank);
+        filtered.push(mark);
+        filtered.sort((a, b) => (COMBINING_ORDER[a] || 2) - (COMBINING_ORDER[b] || 2));
+        return (base + filtered.join("")).normalize("NFC");
+      }
+
+      function convertBetaInputWithSelection(str, selStart, selEnd) {
+        const outChars = [];
+        let newStart = selStart;
+        let newEnd = selEnd;
+
+        function recordPos(origIdx) {
+          if (origIdx === selStart) newStart = outChars.length;
+          if (origIdx === selEnd) newEnd = outChars.length;
+        }
+
+        for (let i = 0; i < str.length; i++) {
+          recordPos(i);
+          const ch = str[i];
+
+          // 스테파누스 절 번호(예: 346d, 17a)의 숫자 뒤 a-e는 라틴 문자 그대로 유지
+          const prevOut = outChars.length ? outChars[outChars.length - 1] : "";
+          if (/[a-eA-E]/.test(ch) && /[0-9]/.test(prevOut)) {
+            outChars.push(ch);
+            continue;
+          }
+
+          if (Object.prototype.hasOwnProperty.call(BETA_LETTER_MAP, ch)) {
+            outChars.push(BETA_LETTER_MAP[ch]);
+            continue;
+          }
+
+          if (Object.prototype.hasOwnProperty.call(BETA_DIACRITIC_MAP, ch) && outChars.length > 0) {
+            const combined = tryCombineGreekDiacritic(prevOut, BETA_DIACRITIC_MAP[ch]);
+            if (combined !== null) {
+              outChars[outChars.length - 1] = combined;
+              continue;
+            }
+          }
+
+          outChars.push(ch);
+        }
+        recordPos(str.length);
+
+        // 어말 시그마 자동 보정: 앞이 그리스어 글자이고 뒤가 그리스어 글자가 아니면 σ→ς, 중간에 글자가 이어지면 ς→σ
+        for (let j = 0; j < outChars.length; j++) {
+          const cur = outChars[j];
+          if (cur !== "σ" && cur !== "ς") continue;
+          const prevIsGrk = j > 0 && GREEK_LETTER_RE.test(outChars[j - 1]);
+          const nextIsGrk = j + 1 < outChars.length && GREEK_LETTER_RE.test(outChars[j + 1]);
+          if (cur === "σ" && prevIsGrk && !nextIsGrk) {
+            outChars[j] = "ς";
+          } else if (cur === "ς" && nextIsGrk) {
+            outChars[j] = "σ";
+          }
+        }
+
+        return { text: outChars.join(""), start: newStart, end: newEnd };
+      }
+
+      function setGreekMode(on) {
+        greekInputEnabled = on;
+        greekModeBtn.classList.toggle("active", on);
+        greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        greekModeBtn.textContent = on ? "αβ" : "AB";
+        greekModeBtn.title = on
+          ? "라틴 알파벳 → 그리스어 자동 치환 켜짐 (클릭하여 영문 입력으로 전환)"
+          : "영문/기본 입력 모드 (클릭하여 라틴→그리스어 자동 치환 켜기)";
+        searchBox.classList.toggle("greek-on", on);
+        searchBox.classList.toggle("latin-on", !on);
+        input.placeholder = on ? PLACEHOLDER_GREEK : PLACEHOLDER_LATIN;
+      }
+
+      let indexState = "idle"; // idle | loading | ready | error
+      let indexPromise = null;
+      let normCacheFold = null;
+      let normCacheExact = null;
+      let lastMatches = [];
+      let lastQueryRaw = "";
+      let shownLimit = PAGE_SIZE;
+      let debounceTimer = null;
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeFold(str) {
+        return String(str || "")
+          .replace(/[\u02BC'\u2019\u1FBD\u1FBF]/g, "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036F]/g, "")
+          .toLowerCase()
+          .replace(/\u03C2/g, "\u03C3")
+          .replace(/\s+/g, " ");
+      }
+
+      function normalizeExact(str) {
+        return String(str || "")
+          .normalize("NFC")
+          .replace(/['\u2019\u1FBD\u1FBF]/g, "\u02BC")
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+      }
+
+      function buildNormWithMap(str, isExact) {
+        const src = isExact ? String(str || "").normalize("NFC") : String(str || "");
+        let norm = "";
+        const map = [];
+        let lastSpace = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (/\s/.test(ch)) {
+            if (!lastSpace) {
+              norm += " ";
+              map.push(i);
+              lastSpace = true;
+            }
+            continue;
+          }
+          if (isExact) {
+            lastSpace = false;
+            const mapped = APOSTROPHE_RE.test(ch) ? "\u02BC" : ch.toLowerCase();
+            norm += mapped;
+            map.push(i);
+          } else {
+            if (APOSTROPHE_RE.test(ch)) continue;
+            const decomp = ch.normalize("NFD");
+            for (let k = 0; k < decomp.length; k++) {
+              const code = decomp.charCodeAt(k);
+              if (code >= 0x0300 && code <= 0x036F) continue;
+              let c = decomp[k].toLowerCase();
+              if (c === "\u03C2") c = "\u03C3";
+              norm += c;
+              map.push(i);
+              lastSpace = false;
+            }
+          }
+        }
+        return { src, norm, map };
+      }
+
+      function ensureIndex() {
+        if (window.PLATO_SEARCH_INDEX && window.PLATO_SEARCH_INDEX.docs) {
+          indexState = "ready";
+          return Promise.resolve(window.PLATO_SEARCH_INDEX);
+        }
+        if (indexPromise) return indexPromise;
+        indexState = "loading";
+        indexPromise = new Promise((resolve, reject) => {
+          const sc = document.createElement("script");
+          sc.src = "search_index.js";
+          sc.async = true;
+          sc.onload = () => {
+            if (window.PLATO_SEARCH_INDEX && window.PLATO_SEARCH_INDEX.docs) {
+              indexState = "ready";
+              resolve(window.PLATO_SEARCH_INDEX);
+            } else {
+              indexState = "error";
+              reject(new Error("Invalid search_index.js"));
+            }
+          };
+          sc.onerror = () => {
+            indexState = "error";
+            reject(new Error("Failed to load search_index.js"));
+          };
+          document.head.appendChild(sc);
+        });
+        return indexPromise;
+      }
+
+      function getNormSections(data, isExact) {
+        if (!isExact) {
+          if (!normCacheFold) {
+            normCacheFold = data.sections.map((secs) => secs.map((s) => normalizeFold(s[1])));
+          }
+          return normCacheFold;
+        }
+        if (!normCacheExact) {
+          normCacheExact = data.sections.map((secs) => secs.map((s) => normalizeExact(s[1])));
+        }
+        return normCacheExact;
+      }
+
+      function findMatchesInNorm(normStr, normQ, wholeWord) {
+        const hits = [];
+        let pos = 0;
+        while ((pos = normStr.indexOf(normQ, pos)) !== -1) {
+          const end = pos + normQ.length;
+          if (wholeWord) {
+            const leftOk = pos === 0 || !WORD_CHAR_RE.test(normStr[pos - 1]);
+            const rightOk = end === normStr.length || !WORD_CHAR_RE.test(normStr[end]);
+            if (!leftOk || !rightOk) {
+              pos += 1;
+              continue;
+            }
+          }
+          hits.push([pos, end]);
+          pos = end;
+        }
+        return hits;
+      }
+
+      function buildHighlightedSnippet(rawText, normQ, isExact, wholeWord) {
+        const { src, norm, map } = buildNormWithMap(rawText, isExact);
+        const normHits = findMatchesInNorm(norm, normQ, wholeWord);
+        if (!normHits.length) {
+          return escHtml(src.length > 180 ? src.slice(0, 180) + "…" : src);
+        }
+
+        const origRanges = normHits.map(([ns, ne]) => {
+          const s = map[ns];
+          let e = map[ne - 1] + 1;
+          while (e < src.length) {
+            const cc = src.charCodeAt(e);
+            if (cc >= 0x0300 && cc <= 0x036F) e++;
+            else break;
+          }
+          return [s, e];
+        });
+
+        const firstStart = origRanges[0][0];
+        const firstEnd = origRanges[0][1];
+        let winStart = Math.max(0, firstStart - 62);
+        let winEnd = Math.min(src.length, firstEnd + 108);
+
+        if (winStart > 0) {
+          const sp = src.indexOf(" ", winStart);
+          if (sp !== -1 && sp < firstStart - 8) winStart = sp + 1;
+        }
+        if (winEnd < src.length) {
+          const sp = src.lastIndexOf(" ", winEnd);
+          if (sp > firstEnd + 10) winEnd = sp;
+        }
+
+        let htmlOut = winStart > 0 ? "…" : "";
+        let cursor = winStart;
+        for (const [s, e] of origRanges) {
+          if (e <= winStart) continue;
+          if (s >= winEnd) break;
+          const hs = Math.max(s, winStart);
+          const he = Math.min(e, winEnd);
+          if (hs > cursor) htmlOut += escHtml(src.slice(cursor, hs));
+          htmlOut += "<mark>" + escHtml(src.slice(hs, he)) + "</mark>";
+          cursor = he;
+        }
+        if (cursor < winEnd) htmlOut += escHtml(src.slice(cursor, winEnd));
+        if (winEnd < src.length) htmlOut += "…";
+        return htmlOut;
+      }
+
+      function makeSecAnchor(secLabel, customAnchor) {
+        if (customAnchor) return customAnchor;
+        if (!secLabel) return "";
+        const slug = ("sec-" + secLabel).toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        return slug || "sec";
+      }
+
+      function syncUrlQuery(q) {
+        try {
+          const url = new URL(window.location.href);
+          if (q) url.searchParams.set("q", q);
+          else url.searchParams.delete("q");
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+
+      function renderTitleMatches(docs, rawQ) {
+        const foldQ = normalizeFold(rawQ).trim();
+        if (!foldQ) {
+          titleMatchesStrip.classList.remove("visible");
+          titleMatchesStrip.innerHTML = "";
+          return;
+        }
+        const hits = docs.filter((d) => {
+          const hay = normalizeFold(d.en + " " + d.grc + " " + d.id);
+          return hay.includes(foldQ);
+        });
+        if (!hits.length) {
+          titleMatchesStrip.classList.remove("visible");
+          titleMatchesStrip.innerHTML = "";
+          return;
+        }
+        titleMatchesStrip.innerHTML =
+          '<span class="title-matches-label">제목 일치:</span>' +
+          hits
+            .map(
+              (d) =>
+                '<a class="title-match-chip" href="' +
+                escHtml(d.href) +
+                '"><span>' +
+                escHtml(d.en) +
+                '</span><span class="chip-grc" lang="grc">' +
+                escHtml(d.grc) +
+                "</span></a>"
+            )
+            .join("");
+        titleMatchesStrip.classList.add("visible");
+      }
+
+      function renderFallbackTitleFilter(rawQ) {
+        const foldQ = normalizeFold(rawQ).trim();
+        searchPanel.classList.add("active");
+        catalogue.classList.remove("hidden");
+        searchStatus.textContent = "search_index.js를 찾을 수 없어 제목 검색 모드로 동작 중입니다.";
+        searchResults.innerHTML = "";
+        titleMatchesStrip.classList.remove("visible");
+
         let totalVisible = 0;
-
-        columns.forEach(function (col) {
+        columns.forEach((col) => {
           const items = Array.from(col.querySelectorAll(".work-item"));
           let visibleInCol = 0;
-
-          items.forEach(function (li) {
-            const text = li.getAttribute("data-search") || "";
-            const match = !q || text.includes(q);
+          items.forEach((li) => {
+            const text = normalizeFold(li.getAttribute("data-search") || "");
+            const match = !foldQ || text.includes(foldQ);
             li.classList.toggle("hidden", !match);
             if (match) visibleInCol++;
           });
-
           col.classList.toggle("hidden", visibleInCol === 0);
           totalVisible += visibleInCol;
         });
-
         emptyMsg.style.display = totalVisible === 0 ? "block" : "none";
+      }
+
+      function showCatalogueView() {
+        searchPanel.classList.remove("active");
+        catalogue.classList.remove("hidden");
+        emptyMsg.style.display = "none";
+        columns.forEach((col) => {
+          col.classList.remove("hidden");
+          col.querySelectorAll(".work-item").forEach((li) => li.classList.remove("hidden"));
+        });
+        syncUrlQuery("");
+      }
+
+      function renderSearchResults(data) {
+        const selectedDoc = searchDocFilter.value;
+        const isExact = optExact.checked;
+        const wholeWord = optWord.checked;
+        const normQ = (isExact ? normalizeExact(lastQueryRaw) : normalizeFold(lastQueryRaw)).trim();
+
+        const filteredGroups =
+          selectedDoc === "all"
+            ? lastMatches
+            : lastMatches.filter((g) => String(g.docIdx) === selectedDoc);
+
+        let totalDocs = filteredGroups.length;
+        let totalSecs = 0;
+        let totalOccs = 0;
+        for (const g of filteredGroups) {
+          totalSecs += g.hits.length;
+          totalOccs += g.occCount;
+        }
+
+        if (!filteredGroups.length) {
+          searchStatus.textContent = "«" + lastQueryRaw + "» — 본문 검색 결과 없음";
+          searchResults.innerHTML = '<div class="search-notice">일치하는 본문 구절이 없습니다. 그리스어 어간(예: αρετ, δικαιοσυν, διασκοπ)이나 스테파누스 절(예: 346d)로 검색하거나, 오른쪽 <strong>AB</strong> 버튼으로 전환해 영문 출처(예: Hom. Il., Hom. Od., Simonides)를 검색해 보세요.</div>';
+          return;
+        }
+
+        searchStatus.textContent =
+          "«" + lastQueryRaw + "» — " + totalDocs + "개 대화편 · " + totalSecs + "개 절 (" + totalOccs + "건)";
+
+        const qParams = new URLSearchParams();
+        qParams.set("q", lastQueryRaw);
+        if (isExact) qParams.set("exact", "1");
+        if (wholeWord) qParams.set("word", "1");
+        const querySuffix = "?" + qParams.toString();
+
+        let renderedCount = 0;
+        const groupHtmlParts = [];
+
+        for (const g of filteredGroups) {
+          if (renderedCount >= shownLimit) break;
+          const doc = data.docs[g.docIdx];
+          const remaining = shownLimit - renderedCount;
+          const slice = g.hits.slice(0, remaining);
+          renderedCount += slice.length;
+
+          const itemsHtml = slice
+            .map((hit) => {
+              const secArr = data.sections[g.docIdx][hit.secIdx];
+              const secLabel = secArr[0];
+              const rawText = secArr[1];
+              const anchor = makeSecAnchor(secLabel, secArr[2]);
+              const href = doc.href + querySuffix + (anchor ? "#" + encodeURIComponent(anchor) : "");
+              const snippetHtml = hit.secOnly
+                ? escHtml(rawText.length > 175 ? rawText.slice(0, 175) + "…" : rawText)
+                : buildHighlightedSnippet(rawText, normQ, isExact, wholeWord);
+              const badgeHtml = secLabel ? '<span class="hit-sec">{' + escHtml(secLabel) + "}</span>" : "";
+              return (
+                '<li><a class="hit-link" href="' +
+                escHtml(href) +
+                '">' +
+                badgeHtml +
+                '<span class="hit-snippet" lang="grc">' +
+                snippetHtml +
+                "</span></a></li>"
+              );
+            })
+            .join("");
+
+          groupHtmlParts.push(
+            '<div class="search-doc-group">' +
+              '<div class="search-doc-head">' +
+                '<a class="search-doc-title" href="' + escHtml(doc.href + querySuffix) + '">' +
+                  '<span class="doc-en">' + escHtml(doc.en) + "</span>" +
+                  '<span class="doc-grc" lang="grc">' + escHtml(doc.grc) + "</span>" +
+                  (doc.id ? '<span class="doc-id">' + escHtml(doc.id) + "</span>" : "") +
+                "</a>" +
+                '<span class="search-doc-count">' + g.hits.length + "절 · " + g.occCount + "건</span>" +
+              "</div>" +
+              '<ul class="hit-list">' + itemsHtml + "</ul>" +
+            "</div>"
+          );
+        }
+
+        if (renderedCount < totalSecs) {
+          const nextStep = Math.min(PAGE_SIZE, totalSecs - renderedCount);
+          groupHtmlParts.push(
+            '<div class="load-more-wrap">' +
+              '<button type="button" class="load-more-btn" id="loadMoreBtn">더 보기 (+' + nextStep + "절 / 남은 " + (totalSecs - renderedCount) + "절)</button>" +
+            "</div>"
+          );
+        }
+
+        searchResults.innerHTML = groupHtmlParts.join("");
+        const moreBtn = document.getElementById("loadMoreBtn");
+        if (moreBtn) {
+          moreBtn.addEventListener("click", () => {
+            shownLimit += PAGE_SIZE;
+            renderSearchResults(data);
+          });
+        }
+      }
+
+      function populateDocFilter(data) {
+        const prevVal = searchDocFilter.value;
+        const opts = ['<option value="all">전체 대화편 (' + lastMatches.length + ")</option>"];
+        for (const g of lastMatches) {
+          const doc = data.docs[g.docIdx];
+          opts.push(
+            '<option value="' + g.docIdx + '">' + escHtml(doc.en) + " (" + g.hits.length + ")</option>"
+          );
+        }
+        searchDocFilter.innerHTML = opts.join("");
+        if (prevVal !== "all" && lastMatches.some((g) => String(g.docIdx) === prevVal)) {
+          searchDocFilter.value = prevVal;
+        } else {
+          searchDocFilter.value = "all";
+        }
+      }
+
+      async function runSearch() {
+        const rawQ = input.value.trim();
+        lastQueryRaw = rawQ;
+        if (!rawQ) {
+          showCatalogueView();
+          return;
+        }
+
+        syncUrlQuery(rawQ);
+        catalogue.classList.add("hidden");
+        emptyMsg.style.display = "none";
+        searchPanel.classList.add("active");
+
+        const isExact = optExact.checked;
+        const wholeWord = optWord.checked;
+        const normQ = (isExact ? normalizeExact(rawQ) : normalizeFold(rawQ)).trim();
+
+        if (!normQ) {
+          searchStatus.textContent = "검색어를 입력해 주세요.";
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQ);
+        if (normQ.length < 2 && !isStephanusQuery) {
+          searchStatus.textContent = "2글자 이상 입력하면 36편 전체 본문을 검색합니다.";
+          titleMatchesStrip.classList.remove("visible");
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        if (indexState !== "ready") {
+          searchStatus.textContent = "전집 검색 인덱스 불러오는 중...";
+          searchResults.innerHTML = "";
+        }
+
+        let data;
+        try {
+          data = await ensureIndex();
+        } catch (_) {
+          renderFallbackTitleFilter(rawQ);
+          return;
+        }
+
+        // 비동기 로드 도중 검색어가 바뀌었으면 중단
+        if (input.value.trim() !== rawQ) return;
+
+        renderTitleMatches(data.docs, rawQ);
+
+        const normSecsByDoc = getNormSections(data, isExact);
+        const groups = [];
+
+        for (let d = 0; d < data.docs.length; d++) {
+          const secs = data.sections[d];
+          const normSecs = normSecsByDoc[d];
+          const docHits = [];
+          let docOccs = 0;
+
+          for (let s = 0; s < secs.length; s++) {
+            const secLabel = (secs[s][0] || "").toLowerCase();
+            const occs = findMatchesInNorm(normSecs[s], normQ, wholeWord);
+            if (occs.length > 0) {
+              docHits.push({ secIdx: s, count: occs.length, secOnly: false });
+              docOccs += occs.length;
+            } else if (isStephanusQuery && secLabel && (secLabel === normQ || (normQ.length >= 2 && secLabel.startsWith(normQ)))) {
+              docHits.push({ secIdx: s, count: 1, secOnly: true });
+              docOccs += 1;
+            }
+          }
+
+          if (docHits.length > 0) {
+            groups.push({ docIdx: d, hits: docHits, occCount: docOccs });
+          }
+        }
+
+        lastMatches = groups;
+        shownLimit = PAGE_SIZE;
+        populateDocFilter(data);
+        renderSearchResults(data);
+      }
+
+      input.addEventListener("focus", () => {
+        if (indexState === "idle") ensureIndex().catch(() => {});
       });
+
+      function applyGreekTransformIfNeeded() {
+        if (!greekInputEnabled || isComposing) return;
+        const val = input.value;
+        if (!val) return;
+        const s0 = typeof input.selectionStart === "number" ? input.selectionStart : val.length;
+        const e0 = typeof input.selectionEnd === "number" ? input.selectionEnd : val.length;
+        const conv = convertBetaInputWithSelection(val, s0, e0);
+        if (conv.text !== val) {
+          input.value = conv.text;
+          try {
+            input.setSelectionRange(conv.start, conv.end);
+          } catch (_) {}
+        }
+      }
+
+      input.addEventListener("compositionstart", () => {
+        isComposing = true;
+      });
+
+      input.addEventListener("compositionend", () => {
+        isComposing = false;
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showCatalogueView();
+          return;
+        }
+        debounceTimer = setTimeout(runSearch, 160);
+      });
+
+      input.addEventListener("input", () => {
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showCatalogueView();
+          return;
+        }
+        debounceTimer = setTimeout(runSearch, 160);
+      });
+
+      greekModeBtn.addEventListener("click", () => {
+        setGreekMode(!greekInputEnabled);
+        input.focus();
+      });
+
+      const latinCitWrap = document.getElementById("latinCitationsHint");
+      if (latinCitWrap) {
+        latinCitWrap.addEventListener("click", (e) => {
+          const btn = e.target.closest(".cit-inline-link");
+          if (!btn) return;
+          const q = btn.getAttribute("data-query") || "";
+          setGreekMode(false);
+          input.value = q;
+          clearTimeout(debounceTimer);
+          runSearch();
+          btn.blur();
+          input.blur();
+        });
+      }
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          clearTimeout(debounceTimer);
+          runSearch();
+        } else if (e.key === "Escape") {
+          input.value = "";
+          showCatalogueView();
+        }
+      });
+
+      optExact.addEventListener("change", runSearch);
+      optWord.addEventListener("change", runSearch);
+      searchDocFilter.addEventListener("change", () => {
+        shownLimit = PAGE_SIZE;
+        if (window.PLATO_SEARCH_INDEX) renderSearchResults(window.PLATO_SEARCH_INDEX);
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        input.value = "";
+        showCatalogueView();
+        input.focus();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
+
+      // URL에 ?q=...가 있으면 (뒤로가기 등) 즉시 검색 복원
+      const initQ = new URLSearchParams(window.location.search).get("q");
+      if (initQ && initQ.trim()) {
+        const trimmedInit = initQ.trim();
+        if (/[A-Za-z]/.test(trimmedInit) && !GREEK_LETTER_RE.test(trimmedInit) && !/^\d{1,3}[a-e]?$/i.test(trimmedInit)) {
+          setGreekMode(false);
+        }
+        input.value = trimmedInit;
+        runSearch();
+      }
     })();
   </script>
 </body>
