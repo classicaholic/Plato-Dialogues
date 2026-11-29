@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v10)
+GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v11)
 - 단일 XML 파일 또는 폴더 전체 일괄 변환 지원 (+ index.html 목차 생성)
 - Perseus div 경계 rend="merge" 자동 병합 및 첫머리 중복 para-break 제거
 - 1차/중첩 발화 따옴표 제거 (명도 대비 + 화자 표기 + 중첩 내·외부 inquit 정확 처리)
@@ -657,6 +657,7 @@ class TEIHTMLConverter:
         self.last_nested_ended_with_comma: bool = False
         self.in_inferred_nested_turn: bool = False
         self.last_text_ended_with_punct: bool = False
+        self.last_text_ended_with_sentence_punct: bool = True
         self.last_word_norm: str = ""
         self.current_stephanus: str = ""
         self.doc_title: str = xml_path.stem
@@ -1037,6 +1038,7 @@ class TEIHTMLConverter:
 
     def _reset_last_text_state(self) -> None:
         self.last_text_ended_with_punct = False
+        self.last_text_ended_with_sentence_punct = True
         self.last_word_norm = ""
 
     def _update_last_text_state(self, text: str) -> None:
@@ -1044,11 +1046,29 @@ class TEIHTMLConverter:
         if not stripped:
             return
         self.last_text_ended_with_punct = stripped[-1] in ",;·—–―(."
+        self.last_text_ended_with_sentence_punct = stripped[-1] in ".;?!·"
         if self.last_text_ended_with_punct:
             self.last_word_norm = ""
         else:
             words = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF]+", stripped)
             self.last_word_norm = strip_greek_diacritics(words[-1]) if words else ""
+
+    def _should_highlight_inquit(self, said_depth: int, in_quote: bool) -> bool:
+        """
+        중첩 발화 내부 서술자 삽입구(ἔφη, ἦ δʼ ὅς 등) 검정 복원 여부 판정.
+        - 대화 주체가 main speaker(depth-1 서술자) 자신인 경우(추정 중첩 발화 포함)에는
+          굳이 색을 달리하지 않고 회색 유지.
+        - 대화 주체가 main speaker가 아닌 다른 인물인 경우에만 검정으로 복원.
+        """
+        if in_quote or not self.has_nested_said:
+            return False
+        if self.in_inferred_nested_turn or said_depth < 2:
+            return False
+        main_speaker = self.active_speaker_by_depth.get(1, "")
+        curr_speaker = self.active_speaker_by_depth.get(said_depth, "")
+        if main_speaker and curr_speaker == main_speaker:
+            return False
+        return True
 
     def _render_text(
         self,
@@ -1363,11 +1383,11 @@ class TEIHTMLConverter:
                     trail_split = split_trailing_fp_inquit_narration(sent)
                     if trail_split:
                         sp_part, nr_part = trail_split
-                        parts.append(self._render_text(sp_part, highlight_inquit=(not in_quote)))
+                        parts.append(self._render_text(sp_part, highlight_inquit=False))
                         self._close_inferred_turn(parts)
                         parts.append(" " + self._render_text(nr_part.lstrip(), highlight_inquit=False))
                         continue
-                    parts.append(self._render_text(sent, highlight_inquit=(not in_quote)))
+                    parts.append(self._render_text(sent, highlight_inquit=False))
                     continue
 
             # B. 서술문(검정) 상태
@@ -1406,7 +1426,7 @@ class TEIHTMLConverter:
                         reason="문두 1인칭 삽입구(ἦν δʼ ἐγώ·/ἔφην,) 뒤 연속 발화",
                         same_line=True,
                     )
-                    parts.append(self._render_text(rest_after.lstrip(), highlight_inquit=(not in_quote)))
+                    parts.append(self._render_text(rest_after.lstrip(), highlight_inquit=False))
                     continue
 
             # 원칙 3-A: 1인칭 발화 동사 + 방백(—...—) 또는 가운뎃점(·)/콜론(:)
@@ -1418,7 +1438,7 @@ class TEIHTMLConverter:
                     + self._render_text(intro_part.lstrip() if prefix_break else intro_part, highlight_inquit=False)
                 )
                 self._open_inferred_turn(parts, rule_key, reason="1인칭 발화 동사 뒤 발화")
-                parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=(not in_quote)))
+                parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=False))
                 continue
 
             # 원칙 3-B: 1인칭 발화 동사 + ὅτι recitativum
@@ -1432,7 +1452,7 @@ class TEIHTMLConverter:
                         + self._render_text(intro_part.lstrip() if prefix_break else intro_part, highlight_inquit=False)
                     )
                     self._open_inferred_turn(parts, "speech_intro_hoti", reason="1인칭 발화 동사 + ὅτι 직접화법")
-                    parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=(not in_quote)))
+                    parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=False))
                     continue
 
             # 원칙 3-C: 1인칭 발화 동사 + 쉼표(,) + 직접 발화 표지
@@ -1446,7 +1466,7 @@ class TEIHTMLConverter:
                         + self._render_text(intro_part.lstrip() if prefix_break else intro_part, highlight_inquit=False)
                     )
                     self._open_inferred_turn(parts, rule_key, reason="1인칭 발화 동사(,) 뒤 직접 발화")
-                    parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=(not in_quote)))
+                    parts.append(self._render_text(speech_part.lstrip(), highlight_inquit=False))
                     continue
 
             intro_later_in_peek = bool(
@@ -1461,13 +1481,13 @@ class TEIHTMLConverter:
                     self._open_inferred_turn(
                         parts, "parenthetical_inquit", reason="문말 1인칭 분사 삽입구(ἦν δʼ ἐγώ + 분사)"
                     )
-                    parts.append(self._render_text(sp_part.lstrip(), highlight_inquit=(not in_quote)))
+                    parts.append(self._render_text(sp_part.lstrip(), highlight_inquit=False))
                     self._close_inferred_turn(parts)
                     parts.append(" " + self._render_text(nr_part.lstrip(), highlight_inquit=False))
                     continue
 
                 self._open_inferred_turn(parts, "parenthetical_inquit", reason="삽입형 1인칭 동사(ἔφην/ἦν δʼ ἐγώ)")
-                parts.append(self._render_text(sent.lstrip(), highlight_inquit=(not in_quote)))
+                parts.append(self._render_text(sent.lstrip(), highlight_inquit=False))
                 continue
 
             # 원칙 4: 중첩 상대방 호격(ὦ Πρωταγόρα, ὦ Ἱππόκρατες 등) 포함
@@ -1477,7 +1497,7 @@ class TEIHTMLConverter:
                 and not is_narrative_opener(sent)
             ):
                 self._open_inferred_turn(parts, "nested_vocative", reason="중첩 상대방 호격(ὦ) 감지")
-                parts.append(self._render_text(sent.lstrip(), highlight_inquit=(not in_quote)))
+                parts.append(self._render_text(sent.lstrip(), highlight_inquit=False))
                 continue
 
             self._record_audit_if_borderline(sent)
@@ -1508,7 +1528,7 @@ class TEIHTMLConverter:
 
         if not self._is_active_fp_narrator():
             self._close_inferred_turn(parts)
-            parts.append(f"<span class='turn-break'></span>{self._render_text(piece.lstrip(), highlight_inquit=False)}")
+            parts.append(f"<span class='turn-break'></span>{self._render_text(rest.lstrip(), highlight_inquit=False)}")
             return
 
         # 1) 1인칭 발화 도입 동사 + 방백(—...—) 또는 가운뎃점(·)
@@ -1518,8 +1538,7 @@ class TEIHTMLConverter:
             self._close_inferred_turn(parts)
             parts.append(
                 f"<span class='turn-break'></span>"
-                f"<span class='orig-dash'>{esc(dash)}</span>"
-                f"{self._render_text(intro_part, highlight_inquit=False)}"
+                f"{self._render_text(intro_part.lstrip(), highlight_inquit=False)}"
             )
             self._open_inferred_turn(parts, rule_key, reason="1인칭 발화 동사 뒤 발화")
             self._process_narration_sentences(
@@ -1527,7 +1546,7 @@ class TEIHTMLConverter:
             )
             return
 
-        # 2) 3인칭 서술 도입(—καὶ ὃς...) 또는 짧은 3인칭 반응(—οὐκ ἔφη. / —καὶ τοῦτο συνέφη.)
+        # 2) 3인칭 서술 도입(—καὶ ὃς...) 또는 짧은 3인칭 반응(—ἔφη. / —οὐκ ἔφη. / —συνέφη ὁ Πρωταγόρας.)
         if is_narrative_opener(rest) or is_third_person_response(rest):
             self._close_inferred_turn(parts)
             self._reset_deeper_speakers(1)
@@ -1535,14 +1554,14 @@ class TEIHTMLConverter:
             self.pending_dash_after_nested = False
             self.last_nested_ended_with_comma = False
             self._process_narration_sentences(
-                parts, piece.lstrip(), peek_after=peek_after, force_break_first=True, in_quote=in_quote
+                parts, rest.lstrip(), peek_after=peek_after, force_break_first=True, in_quote=in_quote
             )
             return
 
         # 3) 외곽 청자 방백이면 서술문 유지
         if self._has_outer_vocative(rest) and not self._has_nested_vocative(rest):
             self._close_inferred_turn(parts)
-            parts.append(f"<span class='turn-break'></span>{self._render_text(piece.lstrip(), highlight_inquit=False)}")
+            parts.append(f"<span class='turn-break'></span>{self._render_text(rest.lstrip(), highlight_inquit=False)}")
             return
 
         # 4) 줄표 뒤 비태그 과거 발화 -> (1차화자) + 밝은 회색 본문 (직전 줄표 제거)
@@ -1662,9 +1681,13 @@ class TEIHTMLConverter:
         if not text:
             return
 
-        # 중첩 발화 내부(said_depth >= 2)의 일반 텍스트: 인용문이 아니면 서술자 inquit 검정 복원
+        # 중첩 발화 내부(said_depth >= 2)의 일반 텍스트: main speaker가 아닌 화자의 발화에서만 서술자 inquit 검정 복원
         if said_depth >= 2:
-            parts.append(self._render_text(text, highlight_inquit=(not in_quote)))
+            parts.append(
+                self._render_text(
+                    text, highlight_inquit=self._should_highlight_inquit(said_depth, in_quote)
+                )
+            )
             return
 
         if said_depth != 1 or not self.has_nested_said:
@@ -1682,9 +1705,14 @@ class TEIHTMLConverter:
             if idx == 0:
                 if self.after_para_milestone:
                     if not has_letters(piece):
+                        if LEADING_DASH_RE.match(piece):
+                            self.pending_dash_after_nested = True
                         parts.append(self._render_text(piece, highlight_inquit=False))
                         continue
                     self.after_para_milestone = False
+                    if LEADING_DASH_RE.match(piece):
+                        self._handle_dash_piece(parts, piece, peek_after=piece_peek, in_quote=in_quote)
+                        continue
                     if self._is_active_fp_narrator() and self._is_direct_speech_after_para(piece + piece_peek):
                         self._open_inferred_turn(parts, "para_start", reason="단락 전환 뒤 직접 발화 추정")
                         self._process_narration_sentences(
@@ -1713,6 +1741,10 @@ class TEIHTMLConverter:
                         peek_after=piece_peek,
                         in_quote=in_quote,
                     )
+                    continue
+
+                if LEADING_DASH_RE.match(piece) and self.last_text_ended_with_sentence_punct:
+                    self._handle_dash_piece(parts, piece, peek_after=piece_peek, in_quote=in_quote)
                     continue
 
                 self._process_narration_sentences(parts, piece, peek_after=piece_peek, in_quote=in_quote)
@@ -1755,10 +1787,15 @@ class TEIHTMLConverter:
             html_str,
         )
 
-        # 4) 연속된 중복 turn-break 정리
+        # 4) 연속된 중복 turn-break 및 para-break 직후 불필요한 turn-break 정리
         html_str = re.sub(
             r"(?:<span class='turn-break'></span>\s*){2,}",
             "<span class='turn-break'></span>",
+            html_str,
+        )
+        html_str = re.sub(
+            r"<span class='para-break'></span>\s*<span class='turn-break'></span>",
+            "<span class='para-break'></span>",
             html_str,
         )
 
@@ -1775,6 +1812,30 @@ class TEIHTMLConverter:
             "",
             html_str,
         )
+
+        # 6) 행의 첫글자로 남아 있는 대화 줄표(하이픈/대시) 제거 (문장 중간 삽입구 줄표는 유지)
+        line_start_boundary = (
+            r"(?:<p class='tei-p'>|<span class='(?:turn|para)-break'></span>"
+            r"|<span class='speech-anchor-head'[^>]*>[^<]*</span>"
+            r"|<h2 class='section-anchor-head'>[^<]*</h2>)"
+        )
+        line_start_prefix = (
+            r"(?:\s*(?:"
+            r"<span class='said-(?:l1|l2|l2-inferred|deep)'>"
+            r"|<span class='milestone'[^>]*>[^<]+</span>"
+            r"|<span class='speaker-(?:top|nested|deep|self-inferred)'[^>]*>[^<]+</span>"
+            r"))*\s*"
+        )
+        line_start_dash_re = re.compile(
+            rf"({line_start_boundary}{line_start_prefix})"
+            r"<span class='orig-dash'>[^<]+</span>\s*"
+        )
+        while True:
+            updated = line_start_dash_re.sub(r"\1", html_str)
+            if updated == html_str:
+                break
+            html_str = updated
+
         return html_str
 
     def _find_first(self, parent: ET.Element, path_names: list[str]) -> ET.Element | None:
@@ -2392,6 +2453,12 @@ class TEIHTMLConverter:
                     self.last_speaker_by_depth[2] = speaker
                     self._reset_deeper_speakers(2)
 
+                prev_active_d2 = self.active_speaker_by_depth.get(2)
+                if speaker:
+                    self.active_speaker_by_depth[2] = speaker
+                else:
+                    self.active_speaker_by_depth.pop(2, None)
+
                 self.after_nested_said = False
                 self.pending_dash_after_nested = False
                 self.after_para_milestone = False
@@ -2400,6 +2467,11 @@ class TEIHTMLConverter:
                 inner = strip_inner_edge_spaces(
                     self.render_children(elem, said_depth=2, in_quote=in_quote)
                 )
+
+                if prev_active_d2 is not None:
+                    self.active_speaker_by_depth[2] = prev_active_d2
+                else:
+                    self.active_speaker_by_depth.pop(2, None)
                 self.after_nested_said = True
                 self.pending_dash_after_nested = False
                 self.last_nested_ended_with_comma = full_text(elem).rstrip().endswith(",")
