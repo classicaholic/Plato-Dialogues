@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plato’s Dialogues - Complete Works</title>
+  <meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -21,6 +22,8 @@
       --num: #8c959f;
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       --shadow-hover: 0 3px 10px rgba(44, 74, 110, 0.10);
+      --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * {
@@ -36,7 +39,7 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--ui-font);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -78,8 +81,9 @@
     }
 
     .search-box {
-      width: 420px;
+      width: 490px;
       max-width: 100%;
+      margin-left: auto;
       position: relative;
     }
 
@@ -89,23 +93,42 @@
       gap: 0.35rem;
     }
 
-    .search-box input {
+    .search-field {
+      position: relative;
       flex: 1;
       min-width: 0;
-      padding: 0.5rem 0.85rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.72rem;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.52rem 0.85rem 0.52rem 2.15rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
       color: var(--text);
-      font-size: 0.9rem;
-      font-family: "Gentium Plus", "Noto Serif", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.92rem;
+      font-family: var(--greek-font);
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search-box input::placeholder {
-      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 0.84rem;
+      font-family: var(--ui-font);
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .search-box input:focus {
@@ -121,7 +144,7 @@
       background: var(--surface);
       color: var(--text-muted);
       font-family: "Noto Serif", Georgia, serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
@@ -139,16 +162,40 @@
       color: #ffffff;
     }
 
+    .search-submit-btn {
+      flex-shrink: 0;
+      padding: 0 0.8rem;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .search-submit-btn:hover {
+      background: #223b59;
+      border-color: #223b59;
+    }
+
     .greek-keymap-hint {
       display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      right: 0;
+      z-index: 50;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.25rem 0.55rem;
-      margin-top: 0.35rem;
-      padding: 0.3rem 0.55rem;
+      padding: 0.4rem 0.65rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       font-size: 0.72rem;
       color: var(--text-muted);
       line-height: 1.4;
@@ -170,15 +217,20 @@
 
     .latin-citations-hint {
       display: none;
-      margin-top: 0.35rem;
-      padding: 0.4rem 0.6rem;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0.45rem 0.65rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       font-size: 0.75rem;
       color: var(--text-muted);
       line-height: 1.65;
-      max-height: 155px;
+      max-height: 165px;
       overflow-y: auto;
     }
 
@@ -702,7 +754,7 @@
     }
 
     footer {
-      margin-top: 2rem;
+      margin-top: 2.25rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
@@ -710,7 +762,16 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: baseline;
       gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
     }
 
     footer a {
@@ -766,15 +827,35 @@
           <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
         </div>
         <div class="search-box greek-on" id="searchBox">
-          <div class="search-input-wrap">
-            <input type="search" id="filterInput" placeholder="전집 본문 검색 (알파벳→그리스어: w→ω, h→η, q→θ, 예: areth, 346d)..." aria-label="전집 본문 검색" autocomplete="off" spellcheck="false">
-            <button type="button" id="greekModeBtn" class="greek-mode-btn active" aria-pressed="true" title="라틴 알파벳 → 그리스어 자동 치환 (클릭하여 영문 입력으로 전환)">αβ</button>
+          <form class="search-input-wrap" id="searchForm">
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+              </svg>
+              <input
+                type="search"
+                id="filterInput"
+                placeholder="Search Greek text (w→ω, h→η, q→θ; e.g. areth, 346d)..."
+                aria-label="Search full text of Plato's Dialogues"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+            <button
+              type="button"
+              id="greekModeBtn"
+              class="greek-mode-btn active"
+              aria-pressed="true"
+              title="Greek Beta Code input ON (click to switch to Latin/English)"
+            >αβγ</button>
+            <button type="submit" class="search-submit-btn">Search</button>
+          </form>
+          <div class="latin-citations-hint" id="latinCitationsHint" onmousedown="event.preventDefault()">
+            <span class="citations-label">Citations:</span>
+            <button type="button" class="cit-inline-link" data-query="Hom. Il." title="Search citation: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="Search citation: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="Search citation: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="Search citation: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="Search citation: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="Search citation: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="Search citation: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="Search citation: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="Search citation: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="Search citation: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="Search citation: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="Search citation: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="Search citation: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr. Antiope" title="Search citation: Eur. Fr. Antiope">Eur. Fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="Search citation: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="Search citation: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="Search citation: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="Search citation: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="Search citation: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="Search citation: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="Search citation: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="Search citation: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="Search citation: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="Search citation: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="Search citation: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="Search citation: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="Search citation: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="Search citation: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="Search citation: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="Search citation: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Fr. Adesp." title="Search citation: Lyr. Gr. Fr. Adesp.">Lyr. Gr. Fr. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="Search citation: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="Search citation: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="Search citation: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="Search citation: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="Search citation: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="Search citation: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="Search citation: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Fr. Adesp." title="Search citation: Trag. Gr. Fr. Adesp.">Trag. Gr. Fr. Adesp.</button>
           </div>
-          <div class="latin-citations-hint" id="latinCitationsHint">
-            <span class="citations-label">본문 출처:</span>
-            <button type="button" class="cit-inline-link" data-query="Hom. Il." title="본문 출처 검색: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="본문 출처 검색: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="본문 출처 검색: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="본문 출처 검색: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="본문 출처 검색: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="본문 출처 검색: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="본문 출처 검색: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="본문 출처 검색: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="본문 출처 검색: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="본문 출처 검색: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="본문 출처 검색: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="본문 출처 검색: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="본문 출처 검색: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. fr. Antiope" title="본문 출처 검색: Eur. fr. Antiope">Eur. fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="본문 출처 검색: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="본문 출처 검색: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="본문 출처 검색: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="본문 출처 검색: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="본문 출처 검색: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="본문 출처 검색: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="본문 출처 검색: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="본문 출처 검색: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="본문 출처 검색: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="본문 출처 검색: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="본문 출처 검색: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="본문 출처 검색: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="본문 출처 검색: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="본문 출처 검색: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="본문 출처 검색: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="본문 출처 검색: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Frag. Adesp." title="본문 출처 검색: Lyr. Gr. Frag. Adesp.">Lyr. Gr. Frag. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="본문 출처 검색: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="본문 출처 검색: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="본문 출처 검색: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="본문 출처 검색: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="본문 출처 검색: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="본문 출처 검색: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="본문 출처 검색: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Frag. Adesp." title="본문 출처 검색: Trag. Gr. Frag. Adesp.">Trag. Gr. Frag. Adesp.</button>
-          </div>
-          <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true">
+          <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
             <span><b>h</b>=η</span>
             <span><b>q</b>=θ</span>
             <span><b>c</b>=ξ</span>
@@ -815,12 +896,12 @@
         <div class="search-bar-meta">
           <div class="search-status" id="searchStatus"></div>
           <div class="search-controls">
-            <select id="searchDocFilter" aria-label="대화편 필터">
-              <option value="all">전체 대화편</option>
+            <select id="searchDocFilter" aria-label="Filter by dialogue">
+              <option value="all">All dialogues</option>
             </select>
-            <label><input type="checkbox" id="optExact"> 악센트 구분</label>
-            <label><input type="checkbox" id="optWord"> 단어 일치</label>
-            <button type="button" id="clearSearchBtn">목록으로</button>
+            <label><input type="checkbox" id="optExact"> Exact diacritics</label>
+            <label><input type="checkbox" id="optWord"> Whole word</label>
+            <button type="button" id="clearSearchBtn">Back to Index</button>
           </div>
         </div>
         <div class="title-matches-strip" id="titleMatchesStrip"></div>
@@ -1305,7 +1386,7 @@
         </ol>
       </section>
       </div>
-      <p class="empty-msg" id="emptyMsg">검색 결과가 없습니다.</p>
+      <p class="empty-msg" id="emptyMsg">No results found.</p>
 
       <details class="source-list-details">
         <summary>Individual Perseus Source Texts (개별 원본 XML 출처 목록)</summary>
@@ -1351,20 +1432,24 @@
     </main>
 
     <footer>
-      <span>Plato’s Dialogues - Complete Works · TLG 0059 · Πλάτωνος Ἅπαντα</span>
-      <span>
-        <a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">Perseus Digital Library</a>
-        ·
-        <a href="https://github.com/PerseusDL/canonical-greekLit/tree/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL (tlg0059 @ 6d7829c)</a>
-        ·
-        <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">classicaholic/Plato-Dialogues</a>
-      </span>
+      <div class="footer-left">
+        <span><b>Related Sites :</b></span>
+        <a href="https://livrary.synology.me" target="_blank" rel="noopener noreferrer">Hellenikon Lexikon</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
     </footer>
   </div>
 
   <script>
     (function () {
       const searchBox = document.getElementById("searchBox");
+      const searchForm = document.getElementById("searchForm");
       const input = document.getElementById("filterInput");
       const greekModeBtn = document.getElementById("greekModeBtn");
       const catalogue = document.getElementById("catalogue");
@@ -1412,8 +1497,8 @@
         "\u0345": 3
       };
 
-      const PLACEHOLDER_GREEK = "전집 본문 검색 (알파벳→그리스어: w→ω, h→η, q→θ, 예: areth, 346d)...";
-      const PLACEHOLDER_LATIN = "영문 출처 · 제목 · TLG 검색 (예: Hom. Il., Hom. Od., Simonides, 346d)...";
+      const PLACEHOLDER_GREEK = "Search Greek text (w→ω, h→η, q→θ; e.g. areth, 346d)...";
+      const PLACEHOLDER_LATIN = "Search citations, titles, TLG (e.g. Hom. Il., Simonides)...";
 
       let greekInputEnabled = true;
       let isComposing = false;
@@ -1495,10 +1580,10 @@
         greekInputEnabled = on;
         greekModeBtn.classList.toggle("active", on);
         greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        greekModeBtn.textContent = on ? "αβ" : "AB";
+        greekModeBtn.textContent = on ? "αβγ" : "abc";
         greekModeBtn.title = on
-          ? "라틴 알파벳 → 그리스어 자동 치환 켜짐 (클릭하여 영문 입력으로 전환)"
-          : "영문/기본 입력 모드 (클릭하여 라틴→그리스어 자동 치환 켜기)";
+          ? "Greek Beta Code input ON (click to switch to Latin/English)"
+          : "Latin/English input mode (click to enable Greek Beta Code)";
         searchBox.classList.toggle("greek-on", on);
         searchBox.classList.toggle("latin-on", !on);
         input.placeholder = on ? PLACEHOLDER_GREEK : PLACEHOLDER_LATIN;
@@ -1718,7 +1803,7 @@
           return;
         }
         titleMatchesStrip.innerHTML =
-          '<span class="title-matches-label">제목 일치:</span>' +
+          '<span class="title-matches-label">Title matches:</span>' +
           hits
             .map(
               (d) =>
@@ -1738,7 +1823,7 @@
         const foldQ = normalizeFold(rawQ).trim();
         searchPanel.classList.add("active");
         catalogue.classList.remove("hidden");
-        searchStatus.textContent = "search_index.js를 찾을 수 없어 제목 검색 모드로 동작 중입니다.";
+        searchStatus.textContent = "search_index.js not found — falling back to title filter.";
         searchResults.innerHTML = "";
         titleMatchesStrip.classList.remove("visible");
 
@@ -1789,13 +1874,13 @@
         }
 
         if (!filteredGroups.length) {
-          searchStatus.textContent = "«" + lastQueryRaw + "» — 본문 검색 결과 없음";
-          searchResults.innerHTML = '<div class="search-notice">일치하는 본문 구절이 없습니다. 그리스어 어간(예: αρετ, δικαιοσυν, διασκοπ)이나 스테파누스 절(예: 346d)로 검색하거나, 오른쪽 <strong>AB</strong> 버튼으로 전환해 영문 출처(예: Hom. Il., Hom. Od., Simonides)를 검색해 보세요.</div>';
+          searchStatus.textContent = "«" + lastQueryRaw + "» — No matching passages";
+          searchResults.innerHTML = '<div class="search-notice">No matching passages found. Try a Greek stem (e.g. αρετ, δικαιοσυν) or Stephanus section (e.g. 346d), or click <strong>abc</strong> to search English citations (e.g. Hom. Il., Hom. Od., Hes. WD, Simonides).</div>';
           return;
         }
 
         searchStatus.textContent =
-          "«" + lastQueryRaw + "» — " + totalDocs + "개 대화편 · " + totalSecs + "개 절 (" + totalOccs + "건)";
+          "«" + lastQueryRaw + "» — " + totalDocs + (totalDocs === 1 ? " work · " : " works · ") + totalSecs + (totalSecs === 1 ? " section (" : " sections (") + totalOccs + (totalOccs === 1 ? " hit)" : " hits)");
 
         const qParams = new URLSearchParams();
         qParams.set("q", lastQueryRaw);
@@ -1844,7 +1929,7 @@
                   '<span class="doc-grc" lang="grc">' + escHtml(doc.grc) + "</span>" +
                   (doc.id ? '<span class="doc-id">' + escHtml(doc.id) + "</span>" : "") +
                 "</a>" +
-                '<span class="search-doc-count">' + g.hits.length + "절 · " + g.occCount + "건</span>" +
+                '<span class="search-doc-count">' + g.hits.length + (g.hits.length === 1 ? " sec · " : " secs · ") + g.occCount + (g.occCount === 1 ? " hit</span>" : " hits</span>") +
               "</div>" +
               '<ul class="hit-list">' + itemsHtml + "</ul>" +
             "</div>"
@@ -1855,7 +1940,7 @@
           const nextStep = Math.min(PAGE_SIZE, totalSecs - renderedCount);
           groupHtmlParts.push(
             '<div class="load-more-wrap">' +
-              '<button type="button" class="load-more-btn" id="loadMoreBtn">더 보기 (+' + nextStep + "절 / 남은 " + (totalSecs - renderedCount) + "절)</button>" +
+              '<button type="button" class="load-more-btn" id="loadMoreBtn">Load more (+' + nextStep + " / " + (totalSecs - renderedCount) + " remaining)</button>" +
             "</div>"
           );
         }
@@ -1872,7 +1957,7 @@
 
       function populateDocFilter(data) {
         const prevVal = searchDocFilter.value;
-        const opts = ['<option value="all">전체 대화편 (' + lastMatches.length + ")</option>"];
+        const opts = ['<option value="all">All dialogues (' + lastMatches.length + ")</option>"];
         for (const g of lastMatches) {
           const doc = data.docs[g.docIdx];
           opts.push(
@@ -1905,21 +1990,21 @@
         const normQ = (isExact ? normalizeExact(rawQ) : normalizeFold(rawQ)).trim();
 
         if (!normQ) {
-          searchStatus.textContent = "검색어를 입력해 주세요.";
+          searchStatus.textContent = "Enter a search query.";
           searchResults.innerHTML = "";
           return;
         }
 
         const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQ);
         if (normQ.length < 2 && !isStephanusQuery) {
-          searchStatus.textContent = "2글자 이상 입력하면 36편 전체 본문을 검색합니다.";
+          searchStatus.textContent = "Enter at least 2 characters to search all 36 works.";
           titleMatchesStrip.classList.remove("visible");
           searchResults.innerHTML = "";
           return;
         }
 
         if (indexState !== "ready") {
-          searchStatus.textContent = "전집 검색 인덱스 불러오는 중...";
+          searchStatus.textContent = "Loading corpus search index...";
           searchResults.innerHTML = "";
         }
 
@@ -2032,11 +2117,16 @@
         });
       }
 
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
           clearTimeout(debounceTimer);
           runSearch();
-        } else if (e.key === "Escape") {
+        });
+      }
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
           input.value = "";
           showCatalogueView();
         }
