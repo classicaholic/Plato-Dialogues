@@ -47,37 +47,62 @@
     .container {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 3.5rem;
-    }
-
-    header {
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 1.15rem;
-      margin-bottom: 1.5rem;
+      padding: 0 1.25rem 3.5rem;
     }
 
     .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 150;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem 1rem;
+      margin: 0 -1.25rem;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    header h1 {
+    .header-top.is-scrolled {
+      padding-top: 0.15rem;
+      padding-bottom: 0.55rem;
+      border-bottom-color: #d6d0c2;
+      box-shadow: 0 4px 14px rgba(31, 35, 40, 0.08);
+    }
+
+    .brand-home {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-home:hover h1 {
+      color: var(--accent);
+    }
+
+    .brand-home h1 {
       margin: 0;
       font-family: "Noto Serif", Georgia, "Times New Roman", serif;
       font-size: 1.9rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--text);
+      transition: color 0.14s ease, font-size 0.18s ease;
     }
 
-    header .subtitle {
+    .brand-home .subtitle {
       margin: 0.25rem 0 0;
       color: var(--text-muted);
       font-size: 0.94rem;
       font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .site-meta-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
     }
 
     .search-box {
@@ -268,9 +293,7 @@
     }
 
     .sources {
-      margin-top: 0.9rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
+      margin-top: 0.85rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
@@ -795,15 +818,62 @@
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 720px) {
       .container {
-        padding: 1.5rem 0.95rem 2.5rem;
+        padding: 0 0.95rem 2.5rem;
       }
-      header h1 {
-        font-size: 1.55rem;
+      .header-top {
+        margin: 0 -0.95rem;
+        padding: 0.55rem 0.95rem;
+        gap: 0.4rem;
+      }
+      .header-top.is-scrolled {
+        padding-top: 0.42rem;
+        padding-bottom: 0.42rem;
+      }
+      .brand-home h1 {
+        font-size: 1.24rem;
+        line-height: 1.2;
+      }
+      .brand-home .subtitle {
+        margin-top: 0.08rem;
+        font-size: 0.78rem;
+      }
+      .header-top.is-scrolled .brand-home .subtitle {
+        display: none;
       }
       .search-box {
         width: 100%;
+      }
+      .search-input-wrap {
+        gap: 0.28rem;
+      }
+      .search-icon {
+        left: 0.58rem;
+        width: 13px;
+        height: 13px;
+      }
+      .search-box input {
+        padding: 0.36rem 0.65rem 0.36rem 1.85rem;
+        font-size: 0.88rem;
+        border-radius: 7px;
+      }
+      .search-box input::placeholder {
+        font-size: 0.78rem;
+      }
+      .greek-mode-btn {
+        padding: 0 0.52rem;
+        font-size: 0.8rem;
+        border-radius: 7px;
+      }
+      .search-submit-btn {
+        padding: 0 0.62rem;
+        font-size: 0.79rem;
+        border-radius: 7px;
+      }
+      .site-meta-header {
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.1rem;
       }
       .columns-grid {
         grid-template-columns: 1fr;
@@ -820,61 +890,61 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="header-top">
-        <div>
-          <h1>Plato’s Dialogues - Complete Works</h1>
-          <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
+    <div class="header-top" id="headerTop">
+      <div class="brand-home" id="brandHome" role="button" tabindex="0" title="목록으로 돌아가기 및 검색 초기화">
+        <h1>Plato’s Dialogues - Complete Works</h1>
+        <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
+      </div>
+      <div class="search-box greek-on" id="searchBox">
+        <form class="search-input-wrap" id="searchForm">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+            </svg>
+            <input
+              type="search"
+              id="filterInput"
+              placeholder="Search Greek text (w→ω, h→η, q→θ; e.g. areth, 346d)..."
+              aria-label="Search full text of Plato's Dialogues"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button
+            type="button"
+            id="greekModeBtn"
+            class="greek-mode-btn active"
+            aria-pressed="true"
+            title="Greek Beta Code input ON (click to switch to Latin/English)"
+          >αβγ</button>
+          <button type="submit" class="search-submit-btn">Search</button>
+        </form>
+        <div class="latin-citations-hint" id="latinCitationsHint" onmousedown="event.preventDefault()">
+          <span class="citations-label">Citations:</span>
+          <button type="button" class="cit-inline-link" data-query="Hom. Il." title="Search citation: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="Search citation: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="Search citation: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="Search citation: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="Search citation: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="Search citation: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="Search citation: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="Search citation: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="Search citation: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="Search citation: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="Search citation: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="Search citation: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="Search citation: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr. Antiope" title="Search citation: Eur. Fr. Antiope">Eur. Fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="Search citation: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="Search citation: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="Search citation: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="Search citation: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="Search citation: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="Search citation: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="Search citation: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="Search citation: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="Search citation: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="Search citation: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="Search citation: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="Search citation: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="Search citation: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="Search citation: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="Search citation: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="Search citation: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Fr. Adesp." title="Search citation: Lyr. Gr. Fr. Adesp.">Lyr. Gr. Fr. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="Search citation: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="Search citation: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="Search citation: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="Search citation: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="Search citation: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="Search citation: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="Search citation: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Fr. Adesp." title="Search citation: Trag. Gr. Fr. Adesp.">Trag. Gr. Fr. Adesp.</button>
         </div>
-        <div class="search-box greek-on" id="searchBox">
-          <form class="search-input-wrap" id="searchForm">
-            <div class="search-field">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
-              </svg>
-              <input
-                type="search"
-                id="filterInput"
-                placeholder="Search Greek text (w→ω, h→η, q→θ; e.g. areth, 346d)..."
-                aria-label="Search full text of Plato's Dialogues"
-                autocomplete="off"
-                spellcheck="false"
-              >
-            </div>
-            <button
-              type="button"
-              id="greekModeBtn"
-              class="greek-mode-btn active"
-              aria-pressed="true"
-              title="Greek Beta Code input ON (click to switch to Latin/English)"
-            >αβγ</button>
-            <button type="submit" class="search-submit-btn">Search</button>
-          </form>
-          <div class="latin-citations-hint" id="latinCitationsHint" onmousedown="event.preventDefault()">
-            <span class="citations-label">Citations:</span>
-            <button type="button" class="cit-inline-link" data-query="Hom. Il." title="Search citation: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="Search citation: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="Search citation: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="Search citation: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="Search citation: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="Search citation: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="Search citation: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="Search citation: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="Search citation: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="Search citation: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="Search citation: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="Search citation: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="Search citation: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr. Antiope" title="Search citation: Eur. Fr. Antiope">Eur. Fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="Search citation: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="Search citation: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="Search citation: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="Search citation: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="Search citation: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="Search citation: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="Search citation: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="Search citation: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="Search citation: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="Search citation: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="Search citation: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="Search citation: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="Search citation: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="Search citation: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="Search citation: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="Search citation: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Fr. Adesp." title="Search citation: Lyr. Gr. Fr. Adesp.">Lyr. Gr. Fr. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="Search citation: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="Search citation: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="Search citation: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="Search citation: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="Search citation: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="Search citation: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="Search citation: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Fr. Adesp." title="Search citation: Trag. Gr. Fr. Adesp.">Trag. Gr. Fr. Adesp.</button>
-          </div>
-          <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
-            <span><b>h</b>=η</span>
-            <span><b>q</b>=θ</span>
-            <span><b>c</b>=ξ</span>
-            <span><b>u</b>=υ</span>
-            <span><b>f</b>=φ</span>
-            <span><b>x</b>=χ</span>
-            <span><b>y</b>=ψ</span>
-            <span><b>w</b>=ω</span>
-            <span class="hint-sep">|</span>
-            <span><b>)</b> ʼ</span>
-            <span><b>(</b> ʻ</span>
-            <span><b>/</b> ´</span>
-            <span><b>\</b> `</span>
-            <span><b>=</b> ˜</span>
-            <span><b>|</b> ͺ</span>
-          </div>
+        <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
+          <span><b>h</b>=η</span>
+          <span><b>q</b>=θ</span>
+          <span><b>c</b>=ξ</span>
+          <span><b>u</b>=υ</span>
+          <span><b>f</b>=φ</span>
+          <span><b>x</b>=χ</span>
+          <span><b>y</b>=ψ</span>
+          <span><b>w</b>=ω</span>
+          <span class="hint-sep">|</span>
+          <span><b>)</b> ʼ</span>
+          <span><b>(</b> ʻ</span>
+          <span><b>/</b> ´</span>
+          <span><b>\</b> `</span>
+          <span><b>=</b> ˜</span>
+          <span><b>|</b> ͺ</span>
         </div>
       </div>
+    </div>
 
+    <header class="site-meta-header">
       <div class="sources">
         <div class="source-row">
           <span class="source-label">Credit</span>
@@ -1434,7 +1504,7 @@
     <footer>
       <div class="footer-left">
         <span><b>Related Sites :</b></span>
-        <a href="https://classicaholic.synology.me" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+        <a href="https://livrary.synology.me" target="_blank" rel="noopener noreferrer">Hellenikon Lexikon</a>
       </div>
       <div class="footer-links">
         <span>ALEXANDREIA Press</span>
@@ -1448,7 +1518,17 @@
 
   <script>
     (function () {
+      const headerTop = document.getElementById("headerTop");
+      const brandHome = document.getElementById("brandHome");
       const searchBox = document.getElementById("searchBox");
+
+      function updateStickyHeaderState() {
+        if (!headerTop) return;
+        headerTop.classList.toggle("is-scrolled", window.scrollY > 8);
+      }
+
+      window.addEventListener("scroll", updateStickyHeaderState, { passive: true });
+      updateStickyHeaderState();
       const searchForm = document.getElementById("searchForm");
       const input = document.getElementById("filterInput");
       const greekModeBtn = document.getElementById("greekModeBtn");
@@ -2138,6 +2218,23 @@
         shownLimit = PAGE_SIZE;
         if (window.PLATO_SEARCH_INDEX) renderSearchResults(window.PLATO_SEARCH_INDEX);
       });
+
+      function goHome() {
+        clearTimeout(debounceTimer);
+        input.value = "";
+        showCatalogueView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (brandHome) {
+        brandHome.addEventListener("click", goHome);
+        brandHome.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            goHome();
+          }
+        });
+      }
 
       clearSearchBtn.addEventListener("click", () => {
         input.value = "";
